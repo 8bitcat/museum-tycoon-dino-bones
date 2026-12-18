@@ -1,0 +1,104 @@
+<title>Dino Bones i två stilar</title>
+<meta name="claude:search" content="Grafikprov för ett mobilspel om att gräva fram dinosauriefossil och ställa ut skeletten i ett museum. Samma två skärmar, grävplatsen och museet, visas sida vid sida i två pixelstilar: en grov och varm stil och en detaljerad, skulpterad stil. Flikar växlar mellan skärmarna. Liknar en stiljämförelse eller en mockup av ett pixelart-tycoonspel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1c1e;--bg2:#3a2620;--ink:#fff8ec;--mute:#e0c890;--acc:#f6d050;--line:#56321e}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(30px,5vw,48px)/1.05 "Pixelify Sans",system-ui,sans-serif;margin:0 0 8px}
+.under{color:var(--mute);margin:0;max-width:62ch}
+.flikar{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.flikar button{font:600 17px "Pixelify Sans",system-ui,sans-serif;min-height:44px;padding:8px 20px;border-radius:6px;border:2px solid var(--line);background:var(--bg2);color:var(--mute);cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.flikar button[aria-pressed=true]{background:var(--acc);color:#3a2620;border-color:#a87020;box-shadow:0 3px 0 #a87020}
+.flikar button:focus-visible{outline:3px solid #9cd8d0;outline-offset:2px}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-top:24px}
+.stil h2{font:600 clamp(17px,2.4vw,22px)/1.2 "Pixelify Sans",system-ui,sans-serif;margin:0 0 4px;color:var(--acc)}
+.stil p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.ram{position:relative;margin:0 auto}
+.tel{position:absolute;left:0;top:0;width:390px;height:844px;overflow:hidden;border-radius:44px;box-shadow:0 0 0 6px #120c0e,0 0 0 8px #4a3a34;transform-origin:0 0}
+.tel canvas{position:absolute;left:0;top:0;width:390px;height:844px;image-rendering:pixelated}
+.lager{position:absolute;inset:0;pointer-events:none}
+.tx{position:absolute;font-family:"Pixelify Sans",monospace;white-space:nowrap;line-height:1.1}
+.notch{position:absolute;left:50%;top:11px;width:120px;height:34px;transform:translateX(-50%);background:#000;border-radius:20px}
+.hem{position:absolute;left:50%;bottom:8px;width:134px;height:5px;transform:translateX(-50%);background:#120c0e;border-radius:3px;opacity:.8}
+.jmf{display:grid;gap:2px;margin-top:8px}
+.jmf div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.jmf div:first-child{color:var(--acc);font-family:"Pixelify Sans",system-ui,sans-serif;font-size:17px}
+.jmf span:first-child{color:var(--mute)}
+h3{font:600 22px "Pixelify Sans",system-ui,sans-serif;margin:0 0 4px}
+.not{color:var(--mute);font-size:13px;margin-top:14px}
+@media(max-width:600px){.jmf div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:2px}.jmf span:first-child{grid-column:1/-1;font-size:13px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Dino Bones i två stilar</h1>
+  <p class="under">Grävplatsen och museet i Museum Tycoon: Dino Bones, ritade direkt ur spelets kod i båda pixelstilarna. Välj skärm. Stilarna står bredvid varandra.</p>
+  <div class="flikar" role="group" aria-label="Skärm">
+    <button id="f-grav" aria-pressed="true">Grävplatsen</button>
+    <button id="f-museet" aria-pressed="false">Museet</button>
+  </div>
+  <div class="par">
+    <div class="stil">
+      <h2>Drömgården-stilen</h2>
+      <p>Grov, platt och varm. Samma figurer som i Farm Dreams.</p>
+      <div class="ram" data-s="grav"><div class="tel" id="dg1"><canvas width="390" height="844"></canvas><div class="lager"></div><div class="notch"></div><div class="hem"></div></div></div>
+      <div class="ram" data-s="museet" hidden><div class="tel" id="dg2"><canvas width="390" height="844"></canvas><div class="lager"></div><div class="notch"></div><div class="hem"></div></div></div>
+    </div>
+    <div class="stil">
+      <h2>Pixel Heroes-stilen</h2>
+      <p>Skulpterad och målad, med fler toner och mer ljus.</p>
+      <div class="ram" data-s="grav"><div class="tel" id="ph1"><canvas width="234" height="506"></canvas><div class="notch"></div><div class="hem"></div></div></div>
+      <div class="ram" data-s="museet" hidden><div class="tel" id="ph2"><canvas width="234" height="506"></canvas><div class="notch"></div><div class="hem"></div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h3>Skillnaden i korthet</h3>
+  <div class="jmf">
+    <div><span></span><span>Drömgården</span><span>Pixel Heroes</span></div>
+    <div><span>Pixelstorlek på telefonen</span><span>2 punkter</span><span>cirka 1,7 punkter</span></div>
+    <div><span>Toner per material</span><span>3–5, platta ytor</span><span>5–6, skiftar mot gult och lila</span></div>
+    <div><span>Kontur</span><span>Brun sel-out, 1 bildpunkt</span><span>Mörk, följer formen</span></div>
+    <div><span>Figurer</span><span>Färdiga: Ruth och besökarna byggs med klädval</span><span>Skulpteras en och en</span></div>
+    <div><span>Text</span><span>Pixelify Sans</span><span>Pixel Heroes eget pixeltypsnitt</span></div>
+    <div><span>Arbete per nytt djur</span><span>Mindre</span><span>Mer</span></div>
+  </div>
+  <p class="not">Allt är ritat i kod, utan bildfiler och utan bildmodeller. Siffrorna i spelet (mynt, spadar, ben) är exempel.</p>
+</div></section>
+
+<script src="dromgarden/kit.js"></script>
+<script src="dromgarden/figur.js"></script>
+<script src="dromgarden/prov-dg.js"></script>
+<script>
+{
+  const visa = s => {
+    document.querySelectorAll('.ram').forEach(r => { r.hidden = r.dataset.s !== s; });
+    document.getElementById('f-grav').setAttribute('aria-pressed', s === 'grav');
+    document.getElementById('f-museet').setAttribute('aria-pressed', s === 'museet');
+    passa();
+  };
+  const passa = () => {
+    document.querySelectorAll('.ram').forEach(r => {
+      const w = r.parentElement.clientWidth, s = Math.min(1, w / 390);
+      r.style.width = 390 * s + 'px'; r.style.height = 844 * s + 'px';
+      r.firstElementChild.style.transform = 'scale(' + s + ')';
+    });
+  };
+  document.getElementById('f-grav').addEventListener('click', () => { history.replaceState(null, '', '#grav'); visa('grav'); });
+  document.getElementById('f-museet').addEventListener('click', () => { history.replaceState(null, '', '#museet'); visa('museet'); });
+  addEventListener('hashchange', () => visa(location.hash === '#museet' ? 'museet' : 'grav'));
+  const ro = new ResizeObserver(passa); ro.observe(document.querySelector('.par'));
+  visa(location.hash === '#museet' ? 'museet' : 'grav');
+  const k = id => [document.querySelector('#' + id + ' canvas'), document.querySelector('#' + id + ' .lager')];
+  const dgRita = () => { try { PROV_DG.gravplats(...k('dg1')); PROV_DG.museum(...k('dg2')); } catch (e) { console.error(e); } };
+  (document.fonts && document.fonts.load ? document.fonts.load('16px "Pixelify Sans"').catch(() => {}) : Promise.resolve()).then(dgRita);
+}
+</script>
+<script type="module">
+  import('./pixelheroes/prov-ph.js').then(m => m.rita()).catch(e => console.error(e));
+</script>
