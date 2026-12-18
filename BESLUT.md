@@ -13,3 +13,4 @@
   spadkorg 20). Plats 1 är bestämd och lätt (4 ben, glitter syns direkt, stenar går sönder på ett slag, penseln 2 drag).
   Plats 2+ slumpas med djupare lager och hårdare sten. Spadarna fylls på var 30:e sekund i provet (6 min i spelet).
   Guiden pekar på riktiga knappar och går vidare först när spelaren trycker. Testas med `node spel/testa.cjs`.
+  Spelbar artefakt (privat): https://claude.ai/artifact/P2zRMyjevrBNLYPnEto38d (källa `spel/artefakt.html`).
