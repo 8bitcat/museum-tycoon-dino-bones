@@ -22,7 +22,9 @@ Det spelbara provet är klart och väntar på att Carl testar det och säger vad
 - Genomspelningen körs med `node spel/testa.cjs`. Den använder Playwright med Edge i måtten 390×844 och sparar bilderna i `spel/bilder/`, som git ignorerar.
 - Senaste körningen gick igenom hela loopen: guide, käken, fyra ben, museet, kassan (41 mynt), butiken, hackan som går sönder och plats 2.
   Inga fel syntes utom favicon-404.
-- Ändringen att plats 2 och senare tar 3 saknade delar först (`nyPlats`, `slice(0,3)`) är inte testad efter den sista justeringen.
+- 2026-12-19 14:05: ändringen att plats 2 och senare tar 3 saknade delar först (`nyPlats`, `slice(0,3)`) är testad.
+  Museet hade käke, revben, hals och ben, och plats 2 gav svans, bäcken och armar plus ett barnfynd. Den hade 12 stenar.
+  `node spel/testa.cjs` gick igenom med 2 × 404 (favicon före och efter omladdningen) och inga andra fel.
 
 ## Nästa steg (när Carl har testat)
 1. Rätta det Carl tycker efter testet. Kör sedan `node spel/testa.cjs` och publicera om artefakten med samma `url`.
