@@ -14,3 +14,16 @@
   Plats 2+ slumpas med djupare lager och hårdare sten. Spadarna fylls på var 30:e sekund i provet (6 min i spelet).
   Guiden pekar på riktiga knappar och går vidare först när spelaren trycker. Testas med `node spel/testa.cjs`.
   Spelbar artefakt (privat): https://claude.ai/artifact/P2zRMyjevrBNLYPnEto38d (källa `spel/artefakt.html`).
+- 2026-12-20: Väckt utan svar från Carl på provet → rekommenderat val: bygg 1.0 och skicka in. **En stil: Pixel Heroes-stilen**
+  (provet var redan i den, och App Store-läget kräver en enda pixelstil utan blandning). «Gör både och» blir alltså inte ett
+  stilval i inställningarna; Drömgården-provet ligger kvar i `prov/` som referens.
+- 2026-12-20: Innehåll i 1.0: tre platser och djur (Klippkusten/T. rex, Röda öknen/Triceratops 6★, Träsket/Stegosaurus 12★),
+  Glaciären och Vulkanön syns låsta som «kommande uppdatering». Varje djur 8 delar, skelett och fynd ritade i kod (`djur.js`).
+  Spadar: 40 st, en ny var 4:e minut (konceptet sa 6 min; kortare för att «första veckan ska ge gott om tag»), +8 när en
+  grop är tömd. Guiden har 6 steg (tidigare 10). Myntsänkor: Bygg ut museet (skyltar, kassa, guide, souvenirbutik).
+  Dagens fynd (7-dagarscykel, förlåtande svit: en missad dag bryter inte). Köpen i appen (priserna från konceptets butik):
+  Fältväska 12 kr (startpaket, från session 3 efter 4 ben, 72 h), Spadkorg ×60 29 kr, Dubbla spadar 49 kr (engång),
+  Myntkista 79 kr, Expeditionskista 119 kr (Bäst värde), Hela Bonevale 249 kr (engång, Allt). Ljudsonden och Glaciärsalen
+  ur konceptet blev inte köp: sonden finns för mynt, och Glaciären kommer först i en uppdatering.
+- 2026-12-20: Likhetskoll (4.3) mot alla tycoon-spel, Pixel Heroes och Dino Zoo: högst 22 % (Pixel Heroes, gemensamt
+  typsnitt och form.js), under gränsen 30 %.
