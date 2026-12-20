@@ -4,3 +4,13 @@ dist/
 build/
 *.log
 spel/bilder/
+# iOS-appen (Capacitor) och servern
+app/www/
+app/out/
+app/ios/App/build/
+app/ios/App/App/public/
+app/ios/App/App/capacitor.config.json
+app/ios/App/App/config.xml
+app/store/skarmbilder/
+server/.wrangler/
+__pycache__/
