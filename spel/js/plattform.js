@@ -3,7 +3,8 @@
 //   ?testkop=1   låtsas köpa (proven)      ?testnotis=1   låtsas att notiser finns (proven)
 import { L, LANG } from './i18n.js';
 import { known } from './font.js';
-import { VERSION, WEB, APP_STORE_ID, BUNDLE, STATS_APP, SERVER } from './config.js';
+import { VERSION, WEB, APP_STORE_ID, BUNDLE, STATS_APP } from './config.js';
+import { vanner } from './vanner.js';
 
 const Q = (() => { try { return new URLSearchParams(location.search); } catch { return new URLSearchParams(); } })();
 const native = () => { try { return !!window.Capacitor?.isNativePlatform?.(); } catch { return false; } };
@@ -104,7 +105,7 @@ export function betygKnapp(){ try { st8()?.betyg('knapp'); } catch { /* ok */ } 
 
 // ---------- länkar, «Fler spel» och delning ----------
 export function oppna(url){ try { window.open(url, '_blank'); } catch { /* ok */ } }
-export const integritetUrl = () => WEB + 'privacy.html';
+export const integritetUrl = () => WEB + 'spel/privacy.html';
 const RESERV = [
   { id: '6818844405', sv: 'Pixelcity: Familj & husdjur', en: 'Pixelcity: Life Sim' },
   { id: '6844266864', sv: 'Add & Conquer', en: 'Add & Conquer' },
@@ -156,8 +157,9 @@ export function notisPlan(t = Date.now()){
   if(s.spadarFulla && s.spadarFulla > t + 20 * 60e3) ut.push({ id: IDS.spadar, prio: 0, t: s.spadarFulla, body: L(['Your shovels are full. {0} is waiting for you!', 'Spadarna är fulla. {0} väntar på dig!'], s.platsNamn) });
   if(s.kassaFull && s.kassaFull > t + 30 * 60e3) ut.push({ id: IDS.kassa, prio: 1, t: s.kassaFull, body: L(['The museum till is full of coins from your visitors.', 'Museets kassa är full av mynt från besökarna.']) });
   ut.push({ id: IDS.gava, prio: 1, t: kl(1, tim, 5), body: s.saknas ? L(['Your {0} is missing only {1} bones. Ruth thinks they are close!', 'Din {0} saknar bara {1} ben. Ruth tror att de ligger nära!'], s.saknas.djur, s.saknas.antal) : L(['A new find of the day is waiting in the museum.', 'Dagens fynd väntar i museet.']) });
-  ut.push({ id: IDS.tre, prio: 2, t: kl(3, tim, 10), body: L(['The visitors are asking about new dinosaurs. Time for a dig?', 'Besökarna frågar efter nya dinosaurier. Dags för en utgrävning?']) });
-  ut.push({ id: IDS.sju, prio: 2, t: kl(7, tim, 10), body: L(['Ruth found a map of a new dig site. Come and have a look!', 'Ruth har hittat en karta till en ny grävplats. Kom och titta!']) });
+  const server = !!(N.token && !N.av);
+  if(!server) ut.push({ id: IDS.tre, prio: 2, t: kl(3, tim, 10), body: L(['The visitors are asking about new dinosaurs. Time for a dig?', 'Besökarna frågar efter nya dinosaurier. Dags för en utgrävning?']) });
+  if(!server) ut.push({ id: IDS.sju, prio: 2, t: kl(7, tim, 10), body: L(['Ruth found a map of a new dig site. Come and have a look!', 'Ruth har hittat en karta till en ny grävplats. Kom och titta!']) });
   for(const n of ut){ n.t = tillat(n.t); n.title = 'Museum Tycoon'; }
   const perDag = new Map(), beh = [];
   for(const n of ut.sort((a, b) => a.prio - b.prio)){ const d = new Date(n.t).toDateString(), c = perDag.get(d) || 0; if(c < 2){ perDag.set(d, c + 1); beh.push(n); } }
@@ -171,10 +173,16 @@ async function schemalagg(){
   catch(e){ console.warn('notiser:', e?.message || e); }
 }
 let serverInfo = () => ({});
+// «jag är här» till museum.8bitcat.io: språk, pushkod (null = notiser av), stjärnor och svit. Servern skickar
+// kom tillbaka-push efter 3/7/14 dagar och «din kompis gräver nu» till kompisarna. Kastar aldrig.
+let senastDag = '';
 export function tillServern(){
   try {
-    const kropp = { app: STATS_APP, sprak: LANG, version: VERSION, ...serverInfo(), ...(N.token ? { token: N.av ? null : N.token } : {}) };
-    fetch(SERVER + '/api/reg', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(kropp), keepalive: true }).catch(() => {});
+    const i = serverInfo() || {};
+    vanner.reg({ sprak: LANG, token: N.token && !N.av ? N.token : null, rang: i.stjarnor | 0, streak: i.svit | 0 }).then(() => {
+      if(i.idag > 0){ const d = new Date(), dag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const nyckel = dag + ':' + i.idag; if(nyckel !== senastDag){ senastDag = nyckel; vanner.rapportera({ dag, stjarnor: Math.min(99, i.idag), streak: i.svit | 0, rang: i.stjarnor | 0 }); } }
+    }).catch(() => {});
   } catch { /* inget nät */ }
 }
 async function registreraPush(){ const pn = PN(); if(!pn) return; try { const p = await pn.checkPermissions(); if(p?.receive === 'prompt') await pn.requestPermissions(); if((await pn.checkPermissions())?.receive === 'granted') await pn.register(); } catch { /* ok */ } }

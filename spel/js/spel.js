@@ -228,6 +228,7 @@ function slutSpadar(){
 const fyndMitt = f => { const F = FOSS[f.foss]; return [GX + f.x * RUTA + F.w * 12, GY + f.y * RUTA + F.h * 12]; };
 function taUpp(f){
   f.tagen = true; S.vaska.push({ typ: f.typ, djur: f.djur, del: f.del, sprickor: f.sprickor }); ljud('mynt');
+  if(f.typ === 'ben'){ const d = idag(); if(S.dag.fyndDag !== d){ S.dag.fyndDag = d; S.dag.fynd = 0; } S.dag.fynd++; }
   const [x, y] = fyndMitt(f); puff(x, y, [0xfff8ec, 0xffe890], 10, 30);
   T.flyg.push({ ik: FOSS[f.foss].im, x0: x - 10, y0: y - 8, x1: 14, y1: 422, t: 0, life: 0.6 });
   flytText(L(['In the bag', 'I väskan']), x, y - 12, '#9cd8d0'); if(!S.sett.fynd1){ S.sett.fynd1 = 1; P.h('forsta_fynd'); } platsKoll();
@@ -764,7 +765,7 @@ P.startaNotiser({
     const nastan = DJUR.map(d => ({ d, n: 8 - antalBen(d.id) })).find(x => oppen(x.d.plats) && x.n > 0 && x.n <= 3);
     return { spadarFulla: fulla, kassaFull, platsNamn: platsNamn(S.platsId), saknas: nastan ? { djur: djurNamn(nastan.d.id), antal: nastan.n } : null };
   },
-  serverInfo: () => ({ stjarnor: stjarnor(), ben: totBen(), svit: S.dag.svit }),
+  serverInfo: () => ({ stjarnor: stjarnor(), ben: totBen(), svit: S.dag.svit, idag: S.dag.fyndDag === idag() ? S.dag.fynd | 0 : 0 }),
   oppnad: () => { if(S.vy !== 'museum') gaTill('museum'); },
 });
 nySession();
