@@ -11,13 +11,16 @@ BUNDLE = 'io.eightbitcat.museumtycoondinobones'
 # - kompiskoden skickar ett slumpat installations-id, smeknamnet ur spelets lista och dagens fynd till
 #   museum.8bitcat.io = USER_ID + GAMEPLAY_CONTENT, appens funktion
 # - pushkoden (servernotiser) = DEVICE_ID, appens funktion
-# - stats8 (anonym statistik) = PRODUCT_INTERACTION + DEVICE_ID, Analytics. Efter `satt`: kör
-#   ruby D:/GamesProjects/stats-server/tools/privacy-statistik.rb <bundle> lagg-till (OTHER_DIAGNOSTIC_DATA, PURCHASE_HISTORY)
+# - stats8 (anonym statistik) = PRODUCT_INTERACTION + DEVICE_ID + OTHER_DIAGNOSTIC_DATA + PURCHASE_HISTORY, Analytics
+#   (samma som D:/GamesProjects/stats-server/tools/privacy-statistik.rb <bundle> lagg-till ger)
 DEKLARATION = [
   { 'category' => 'GAMEPLAY_CONTENT', 'purposes' => %w[APP_FUNCTIONALITY], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
   { 'category' => 'USER_ID', 'purposes' => %w[APP_FUNCTIONALITY], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
   { 'category' => 'DEVICE_ID', 'purposes' => %w[APP_FUNCTIONALITY ANALYTICS], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
   { 'category' => 'PRODUCT_INTERACTION', 'purposes' => %w[ANALYTICS], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
+  # stats8 format 2 (privacy-statistik.rb lagg-till, 2026-12-20): feltexter och köphändelser
+  { 'category' => 'OTHER_DIAGNOSTIC_DATA', 'purposes' => %w[ANALYTICS], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
+  { 'category' => 'PURCHASE_HISTORY', 'purposes' => %w[ANALYTICS], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
 ].freeze
 
 IDFIL = File.join(Dir.home, '.secrets', 'apple-id.txt')
