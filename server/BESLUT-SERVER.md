@@ -1,0 +1,10 @@
+# Museum Tycoon: Dino Bones – beslut om servern
+
+En rad per beslut (serveragenten, Carl frågas inte). Huvudsessionens beslut står i [../BESLUT.md](../BESLUT.md).
+
+- 2026-12-20 Servern är Cloudflare Worker `museum` på https://museum.8bitcat.io (custom domain) + https://museum.pixelcity-kbk-push.workers.dev, kopierad från Dawnkeep Heroes (heroes-tycoon/server): SQLite-Durable Object `Hub` (migration `v1`), ingen D1, ingen cron (`crons = []`, kontots fem gratis cron-triggers är slut): kom tillbaka-pushen körs av hubbens larm varje timme. Gratisnivån, ingen ny kostnad.
+- 2026-12-20 Kontraktet är oförändrat från Dawnkeep, så att klientskalet heroes-tycoon/js/vanner.js + notify.js kan kopieras med bara SERVER/namn bytta. `stjarnor` betyder här **ben hittade i dag** och kläms till 0–99 (var 0–9 för uppdrag). `/lana`, `/tack`, `/tack/hamta` ligger kvar oanvända.
+- 2026-12-20 Pushtexterna på 15 språk: «{namn} is digging right now and has found {n} bones today. Your museum is waiting!» och «Fresh bones are waiting under the ground, and your museum needs a new skeleton. Come back and dig!». Polska utan genus («ma dziś na koncie … znalezione kości»). Tysta timmar 21–08, kom tillbaka 17–20 efter 3/7/14 dagar. Standardsmeknamn «Curator».
+- 2026-12-20 Landningssidan `/v/<kod>` i museets färger (#1c2240, guld #f2c14e) med knappen `museumtycoon://v/<kod>` och App Store-id 6849155141.
+- 2026-12-20 Hemligheter satta med `bash tools/server-deploy.sh --secrets`: APNS_KEY = teamnyckeln LSUKCX663J, TEST_NYCKEL ny slumpad i `C:\Users\palss\.secrets\museum-test.txt`. Variabler: TEAM_ID GYTVJ3CTBJ, TOPIC io.eightbitcat.museumtycoondinobones, APNS_KEY_ID LSUKCX663J. Version 024c63a9.
+- 2026-12-20 Verifierat: lokalt (`wrangler dev`) 90 OK / 2 FEL bara av miljön (ingen APNS_KEY lokalt, Origin skrivs om). Driftsatt: `QM_SERVER=https://museum.pixelcity-kbk-push.workers.dev node server/test.mjs` → SERVERTEST GODKÄNT, 93 kontroller, Apple svarar BadDeviceToken (nyckeln godtas). museum.8bitcat.io svarar 200 via Cloudflare (den lokala DNS-cachen hade ännu inte domänen).
