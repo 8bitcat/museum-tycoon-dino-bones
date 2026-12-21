@@ -1,50 +1,44 @@
-# Överlämning – Museum Tycoon: Dino Bones (2026-12-19 14:10)
+# Överlämning – Museum Tycoon: Dino Bones (2026-12-21 11:25)
 
 ## Läget nu
-Inget arbete pågår. Apple, byggkön och grafikkortet har inget jobb för spelet.
-Spelet finns inte i App Store Connect än, utom det reserverade namnet (Apple ID 6849155141, bundle-id
-io.eightbitcat.museumtycoondinobones).
-Det spelbara provet är klart och testat och väntar på att Carl testar det och säger vad han tycker.
-Det går inte att skicka in något förrän iOS-appen finns.
+Version 1.0 bygge 1 och sex köp är inskickade till App Review som inskick `75ec6915-0d34-48c9-b76b-356bb32aca70`.
+Inskicket och alla delar står som WAITING_FOR_REVIEW. Versionen släpps när den är godkänd (AFTER_APPROVAL).
+Inget arbete pågår. Inget väntar i byggkön eller på grafikkortet.
+**Det enda som väntar är Apples granskning.**
 
 ## Klart
-- **Grafikprov i båda stilarna:** `prov/` har 4 telefonskärmar i Drömgården- och Pixel Heroes-stilen.
-  Jämförelsesidan finns som artefakt: https://claude.ai/artifact/9Hndh24EL4izU21bYhLLqA (commit 3623822)
-- **Spelbart prov i Pixel Heroes-stilen** (`spel/`, commit 89002e7 och 80a4a2b). Det har:
-  - **Grävplatsen:** spade, pensel och hacka. Pensel och hacka går att uppgradera.
-  - **Hackan:** stenblock måste hackas bort, och hackan slits och går sönder.
-  - **Museet:** «Pussla in», besökare som betalar entré i kassan och bonusmynt.
-  - **Fältbutiken:** laga hackan 25, stålhacka 120, pensel nivå 2 för 60 och nivå 3 för 180, ljudsond 150, spadkorg 20.
-  - **Platserna:** den första är fast och lätt. Från plats 2 slumpas de och blir svårare, och de ger 3 skelettdelar
-    som saknas i museet först.
-  - **Guide** i 10 steg som går vidare när spelaren trycker på rätt sak.
-  - **Sparning** i webbläsaren.
-  - Spelbar artefakt: https://claude.ai/artifact/P2zRMyjevrBNLYPnEto38d
-- Regler, priser och siffror står i `BESLUT.md` under 2026-12-19.
+- **Spelet 1.0 (commit 1909297 m.fl.):**
+  - tre djur och platser: Klippkusten/T-rex, Röda öknen/Triceratops, Träsket/Stegosaurus
+  - guide i 6 steg, Dagens fynd, Bygg ut och sex köp
+  - lokala notiser och push från servern (museum.8bitcat.io), betygsfråga, Fler spel, dela och anonym statistik
+  - 15 språk (7ebfb2a)
+  - musik och effekter från den lokala AI:n (ef403c3)
+  - ikon och startbild ritade i kod (fde2697)
+- **App Store Connect:**
+  - texterna på 15 språk (ef11b91, 0595f10)
+  - 7 skärmbilder per språk i 6,9 och 6,5 tum
+  - köpen med granskningsbild och priser 0,99–24,99 $
+  - App Privacy, åldersgräns 4+, alla länder utom Kina
+- **Bygge 1:** VALID och inskickskollen gav 0 fel. Carl är INSTALLED i TestFlight (gruppen Intern).
+- **Avbockat före inskick:** APPLE-FEL.md och grundreglerna 0–10. Likhetskollen gav högst 21 % (gränsen är 30 %), och inga prisord finns i undertitlar, reklamtexter, nyckelord eller köpnamn.
 
-## Väntar
-- **På Carl:** att han testar provet och svarar på frågorna nedan.
-- Inget väntar på Apple, byggkön eller grafikkortet.
+## När tornet väcker mig (Apples läge ändras)
+- **Godkänd:**
+  - Kör `node asc/asc-app.mjs koll` och kontrollera att 1.0 står som READY_FOR_SALE.
+  - Kör klart.mjs `--typ slappt`.
+  - Gör sedan bonusen enligt grundreglerna 11–15: In-App Event, Game Center och PPO.
+- **Avslag:**
+  - Läs mejlet och rätta det som går att rätta.
+  - Har avslaget regeln 4.3: svara inte och skicka inte in igen förrän Carl har sett en plan.
+  - Skicka annars om med `node asc/asc-app.mjs skicka`, som markerar avslaget som åtgärdat.
+
+## Öppet (inte stopp)
+- Carl bör lyssna på musiken i TestFlight-bygget (APPLE-FEL C, status 0-fällan). Koden tål status 0.
+- Effekten `hacka` är 0,08 s lång. Gör om den med `tools/ljud` (se README där) om den låter tunn.
+- Kompislistan har inget gränssnitt i 1.0 (servern stöder den). Den kan komma i 1.1.
+- Självuppdateringen saknar `app/paket.mjs`. Kopiera den från heroes-tycoon när det första OTA-paketet behövs.
 
 ## Bevis
-- Genomspelningen körs med `node spel/testa.cjs`. Den använder Playwright med Edge i måtten 390×844 och sparar bilderna i
-  `spel/bilder/`, som git ignorerar.
-- Körningen 2026-12-19 14:05 gick igenom hela loopen: guide, käken, fyra ben, museet, kassan (41 mynt), butiken, hackan som
-  går sönder och plats 2.
-  - Plats 2 gav svans, bäcken och armar, som saknades i museet, plus ett barnfynd. Den hade 12 stenar.
-  - De enda felen var 2 × 404 på favicon, före och efter omladdningen. Commit a5ed716.
-
-## Nästa steg (när Carl har testat)
-1. Rätta det Carl tycker efter testet. Kör sedan `node spel/testa.cjs` och publicera om artefakten med samma `url`.
-2. Ändra spadarnas påfyllning tillbaka till 6 minuter (`SPAD_SEK` i `spel/js/spel.js`, 30 s i provet).
-3. Stilen: Carl sa «gör både och» (BESLUT.md 2026-12-18). Tolkningen är att båda stilarna ska finnas som val i inställningarna.
-4. Bygg vidare mot appen:
-   - riktiga ljud och fler besökaranimationer;
-   - fler dinosaurier än T-rex och de låsta platserna på kartan;
-   - de sex köpen i appen (KONCEPT.md);
-   - guiden på alla språk;
-   - iOS-bygget hemma via xtool, sedan TestFlight (Carls inbjudan) och inskick (se `~/.claude/rules/appstore.md`).
-
-## Öppna frågor till Carl
-- Är första platsen lagom lätt, och går hackan sönder lagom ofta?
-- Stämmer tolkningen av «gör både och», alltså båda stilarna som val i inställningarna?
+- Genomspelning: `node spel/testa.cjs [--lang de]` gav inga konsolfel på sv och de.
+- Skärmbilderna: `node tools/storebilder.cjs`. App Store-texterna: `app/appstore*.md`. Köpen: `asc/asc-iap.mjs` och `app/iap-*.json`.
+- Besluten står i BESLUT.md under 2026-12-21.
