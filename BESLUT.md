@@ -27,3 +27,11 @@
   ur konceptet blev inte köp: sonden finns för mynt, och Glaciären kommer först i en uppdatering.
 - 2026-12-20: Likhetskoll (4.3) mot alla tycoon-spel, Pixel Heroes och Dino Zoo: högst 22 % (Pixel Heroes, gemensamt
   typsnitt och form.js), under gränsen 30 %.
+
+## 2026-12-21 – 1.0 till App Store (rekommenderade val, utan att fråga)
+- Bygge 1 (1.0) byggt hemma med xtool och VALID. Inskickskollen gav 0 fel. Carl är INSTALLED i TestFlight.
+- Likhetskollen på slutkoden: högst 21 % (mot pixel-heroes, utan hjälpfiler). Gränsen är 30 %.
+- Köpen ligger i ASC med dollarpriserna från spelets butik: 0,99 / 2,99 / 4,99 / 7,99 / 11,99 / 24,99. De följer med 1.0 i samma inskick.
+- Namnet är «Museum Tycoon: Dino Bones» på alla språk, eftersom museum, tycoon, dino och bones är ord folk söker på. Undertiteln är översatt per språk.
+- Kompislistan får inget gränssnitt i 1.0. Servern används för kom tillbaka-push efter 3, 7 och 14 dagar, och då stängs de lokala 3- och 7-dagarsnotiserna av.
+- Myntvaran i Fältbutiken heter «Spadknippe» på svenska, så att den inte förväxlas med köpet «Spadkorg».
