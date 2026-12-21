@@ -305,7 +305,7 @@ function varor(){
   v.push(S.pensel < 3 ? { ik: IK.pensel, namn: L(['Brush level {0}', 'Pensel nivå {0}'], S.pensel + 1), text: S.pensel === 1 ? L(['Fewer strokes per layer, and glitter shows one layer earlier.', 'Färre drag per lager, och glittret syns ett lager tidigare.']) : L(['One stroke per layer: the gold brush.', 'Ett drag per lager: guldpenseln.']),
     pris: S.pensel === 1 ? 60 : 180, kop: () => { S.pensel++; } } : { ik: IK.pensel, namn: L(['Gold brush', 'Guldpensel']), text: L(['The best brush. One stroke per layer.', 'Bästa penseln. Ett drag per lager.']), pris: 0, klar: L(['Owned', 'Köpt']) });
   v.push({ ik: IK.sond, namn: L(['Sound probe', 'Ljudsond']), text: L(['Tap a square with it: shows how many finds lie around it.', 'Tryck med den på en ruta: visar hur många fynd som ligger runt.']), pris: 150, klar: S.sond ? L(['Owned', 'Köpt']) : null, kop: () => { S.sond = true; } });
-  v.push({ ik: IK.korg, namn: L(['Shovel basket', 'Spadkorg']), text: L(['10 shovels right away, so you can keep digging.', '10 spadar direkt, så du kan gräva vidare.']), pris: 20, kop: () => { S.spadar += 10; } });
+  v.push({ ik: IK.korg, namn: L(['Shovel basket', 'Spadknippe']), text: L(['10 shovels right away, so you can keep digging.', '10 spadar direkt, så du kan gräva vidare.']), pris: 20, kop: () => { S.spadar += 10; } });
   return v;
 }
 function kopMynt(v, y){
@@ -771,4 +771,4 @@ P.startaNotiser({
 nySession();
 document.addEventListener('visibilitychange', () => { if(document.hidden) spara(); });
 requestAnimationFrame(loop);
-window.SPEL = { S: () => S, T, PLATSER, ny: () => { S = nyttLage(); T.modal = null; T.besok = []; T.placera = []; T.bonus = []; T.visaMynt = S.mynt; }, satt: (f) => { f(S); } };
+window.SPEL = { S: () => S, T, PLATSER, ny: () => { S = nyttLage(); T.modal = null; T.besok = []; T.placera = []; T.bonus = []; T.visaMynt = S.mynt; }, satt: (f) => { f(S); }, nyPlats: (id) => { S.gravning[id] = nyPlats(id, 1); } };

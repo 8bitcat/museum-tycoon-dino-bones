@@ -18,7 +18,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6849155141';   // Museum Tycoon: Dino Bones
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 1242×2208 (spelsessionen tar den)
-const REVIEW = '';   // skrivs när butiken finns: var butiken öppnas, vad varje köp ger, att allt går att nå gratis, Återställ köp
+const REVIEW = 'Open the game, tap "Shop" in the bottom bar and choose the "Treasure" tab. Each purchase is delivered at once (shovels, coins or tools shown at the top). Double Shovels and All of Bonevale are non-consumable and come back with "Restore purchases" (bottom of the Shop and in the menu at the top right). Nothing has to be bought: shovels refill for free and coins come from museum visitors.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -44,7 +44,14 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 // ---------- köpen (1.0, betalplanen i PLAN.md). Namn ≤ 30, beskrivning ≤ 45 tecken. usd = pris i USA (basland). ----------
 const PFX = 'io.eightbitcat.museumtycoondinobones.';
 // { sku: PFX + '<nyckel>', typ: 'CONSUMABLE' | 'NON_CONSUMABLE', usd: 0.99, loc: { 'en-US': [namn ≤ 30, beskrivning ≤ 45], sv: [...] } }
-const PRODUKTER = [];
+const PRODUKTER = [
+  { sku: PFX + 'faltvaska', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Field Bag', 'Steel pick, 30 shovels, 1,000 coins'], sv: ['Fältväska', 'Stålhacka, 30 spadar, 1 000 mynt'] } },
+  { sku: PFX + 'spadkorg', typ: 'CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Shovel Crate', '60 shovels right away'], sv: ['Spadkorg', '60 spadar direkt'] } },
+  { sku: PFX + 'dubbla', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['Double Shovels', '80 shovels, refill twice as fast'], sv: ['Dubbla spadar', '80 spadar, fylls på dubbelt så fort'] } },
+  { sku: PFX + 'myntkista', typ: 'CONSUMABLE', usd: 7.99, loc: { 'en-US': ['Coin Chest', '6,000 coins for tools and upgrades'], sv: ['Myntkista', '6 000 mynt till verktyg och utbyggnad'] } },
+  { sku: PFX + 'expedition', typ: 'CONSUMABLE', usd: 11.99, loc: { 'en-US': ['Expedition Chest', 'Gold brush, 200 shovels, 10,000 coins'], sv: ['Expeditionskista', 'Guldpensel, 200 spadar, 10 000 mynt'] } },
+  { sku: PFX + 'bonevale', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['All of Bonevale', 'Double shovels, best tools, 20,000 coins'], sv: ['Hela Bonevale', 'Dubbla spadar, bästa verktygen, 20 000 mynt'] } },
+];
 // övriga språk: app/iap-<ASC-språk>.json { "<nyckel>": [namn, beskrivning] } (skrivs av spelsessionen med översättningarna)
 const IAPDIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'app');
 for (const f of fs.readdirSync(IAPDIR).filter((f) => /^iap-.+\.json$/.test(f))) {
