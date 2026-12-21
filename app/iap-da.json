@@ -1,0 +1,26 @@
+{
+  "faltvaska": [
+    "Feltaske",
+    "Stålhakke, 30 spader, 1.000 mønter"
+  ],
+  "spadkorg": [
+    "Spadekasse",
+    "60 spader med det samme"
+  ],
+  "dubbla": [
+    "Dobbelte spader",
+    "80 spader, fyldes dobbelt så hurtigt"
+  ],
+  "myntkista": [
+    "Møntkiste",
+    "6.000 mønter til redskaber og udbygning"
+  ],
+  "expedition": [
+    "Ekspeditionskiste",
+    "Guldpensel, 200 spader, 10.000 mønter"
+  ],
+  "bonevale": [
+    "Hele Bonevale",
+    "Dobbelte spader, topredskaber, 20.000 mønter"
+  ]
+}

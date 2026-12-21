@@ -1,0 +1,52 @@
+# Museum Tycoon: Dino Bones – App Store page (fi)
+
+Read by `node asc/asc-app.mjs` (the code blocks under each bold heading). Translated from `app/appstore-en.md`.
+
+**Name** (max 30)
+```
+Museum Tycoon: Dino Bones
+```
+
+**Subtitle** (max 30)
+```
+Kaiva fossiilit, rakenna museo
+```
+
+**Promotional Text** (max 170)
+```
+Kaiva dinosaurusten luita esiin lapiolla, hakulla ja harjalla, kokoa luurangot ja tee pikku museostasi maailman kuuluisin fossiilisali.
+```
+
+**Description** (max 4,000)
+```
+Paleontologi Ruth on löytänyt kartan täynnä ristejä. Jokainen risti on dinosaurus, joka odottaa maan alla – ja sinä kaivat sen esiin.
+
+KAIVA KERROS KERRALTAAN
+Jokainen kaivauspaikka on ruudukko multaa ja kiveä. Poista multa lapiolla, riko kova kallio hakulla ja käytä harjaa itse fossiiliin. Jos lyöt luuta liian kovaa, se halkeaa, joten ota rauhallisesti. Maasta löytyy myös meripihkaa ja simpukoita.
+
+KOKOA LUURANKO
+Vie löytösi kotiin museoon ja katso, kun jokainen luu liukuu paikalleen. Kallo, leuka, kylkiluut, jalat ja häntä: kun kaikki kahdeksan osaa ovat paikallaan, luuranko on valmis ja kävijöitä virtaa sisään.
+
+KOLME DINOSAURUSTA, KOLME KAIVAUSPAIKKAA
+• Kalliorannikko – Tyrannosaurus rex
+• Punaerämaa – Triceratops
+• Suo – Stegosaurus
+Kartalla on jo merkitty lisää paikkoja: Jäätikkö ja Tulivuorisaari ovat tulossa.
+
+LAAJENNA MUSEOTA
+Kävijät maksavat ovella, ja kassa täyttyy sillä aikaa, kun kaivat. Käytä kolikot kyltteihin, isompaan kassaan, oppaaseen ja lahjapuotiin sekä parempiin työkaluihin: teräshakkuun, hienompaan harjaan ja luotaimeen, joka näyttää, missä luut ovat.
+
+SYY PALATA
+Päivän löytö ja 7 päivän putki, joka antaa anteeksi yhden väliin jääneen päivän, lapiot, jotka täyttyvät poissa ollessasi, ja seuraava luuranko aina yhden luun lähempänä.
+
+Käsin piirretty pikseligrafiikka, lyhyitä pelihetkiä yhdellä kädellä pystyasennossa ja rauhallinen, kodikas tahti.
+
+Ilmainen pelata, ei mainoksia, ei loot boxeja eikä seurantaa. Jokaisen dinosauruksen voi koota maksamatta. Vapaaehtoiset ostot: Kenttälaukku, Lapiolaatikko, Tuplalapiot, Kolikkoarkku, Retkiarkku ja Koko Bonevale.
+
+Saatavilla 15 kielellä.
+```
+
+**Keywords** (max 100, commas without spaces)
+```
+dinosaurus,kaivaus,arkeologia,luuranko,luut,trex,jura,paleontologia,keräily,idle,pikseli
+```

@@ -1,0 +1,26 @@
+{
+  "faltvaska": [
+    "Mochila",
+    "Pico de acero, 30 palas, 1000 monedas"
+  ],
+  "spadkorg": [
+    "Lote de palas",
+    "60 palas al instante"
+  ],
+  "dubbla": [
+    "Palas dobles",
+    "80 palas, se recargan el doble de rápido"
+  ],
+  "myntkista": [
+    "Cofre de oro",
+    "6000 monedas para herramientas y mejoras"
+  ],
+  "expedition": [
+    "Cofre de expedición",
+    "Pincel de oro, 200 palas, 10 000 monedas"
+  ],
+  "bonevale": [
+    "Todo Bonevale",
+    "Palas dobles, mejor equipo, 20 000 monedas"
+  ]
+}
