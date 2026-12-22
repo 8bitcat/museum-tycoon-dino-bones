@@ -557,7 +557,7 @@ function ritaButik(){
       yta(164, y + 12, 54, 27, () => kopMynt(v, y + 10), 1);
     });
   } else {
-    const lista = appVaror(), rader = lista.map(k => FONT.wrap(L(P.PRODUKTER[k].text), 112).length), beh = rader.map(n => 19 + n * 9), lucka = Math.max(1, Math.min(4, Math.floor((264 - beh.reduce((s, h) => s + Math.max(h, 38), 0)) / Math.max(1, lista.length))));
+    const lista = appVaror(), rader = lista.map(k => FONT.wrap(L(P.PRODUKTER[k].text), 112).length), lh = rader.reduce((m, n) => m + Math.max(38, 19 + n * 9) + 1, 0) > 264 ? 8 : 9, beh = rader.map(n => 19 + n * lh), lucka = Math.max(1, Math.min(4, Math.floor((264 - beh.reduce((s, h) => s + Math.max(h, 38), 0)) / Math.max(1, lista.length))));
     let y = 115;
     if(k_tid()) text(c, L(['Starter offer ends in {0}', 'Starterbjudandet slutar om {0}'], k_tid()), 221, 103, { align: 'r', color: '#ffc090' });
     lista.forEach((k, i) => {
@@ -567,7 +567,7 @@ function ritaButik(){
       nisch(c, 15, y + 5, 25, 25); put(c, ik, 15 + Math.round((25 - ik.width) / 2), y + 5 + Math.round((25 - ik.height) / 2));
       text(c, L(p.namn), 46, y + 5, MORK);
       if(p.marke){ const ms = L(p.marke), mw = FONT.textW(ms) + 6, mx = 46 + FONT.textW(L(p.namn)) + 5; if(mx + mw < 162){ fill(c, mx, y + 3, mw, 11, 0x8c2636); fill(c, mx, y + 3, mw, 10, 0xc8443a); text(c, ms, mx + 3, y + 5, { color: '#fff8ec' }); } }
-      FONT.para(c, L(p.text), 46, y + 16, 112, { color: BR, lh: 9 });
+      FONT.para(c, L(p.text), 46, y + (lh === 8 ? 15 : 16), 112, { color: BR, lh });
       knappRad(162, y + Math.floor((h - 21) / 2), 56, 21, T.svar === 'vantar' ? '…' : P.prisText(k), 0xe8783c, () => kopApp(k, 'butik'));
       y += h + lucka;
     });

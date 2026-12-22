@@ -2,41 +2,31 @@
 <script src="../spel/js/kit.js"></script>
 <script type="module">
 // Appikonen (1024×1024) och startbilden (2732×2732) i spelets Pixel Heroes-stil, ritade i kod på en logisk bild om
-// 128×128 bildpunkter som förstoras 8 gånger utan utjämning. Motiv: en T. rex-skalle som grävs fram ur jordlagren,
-// penseln bredvid och glitter. tools/ikon.mjs sparar dem som RGB utan alfa.
+// 128×128 bildpunkter som förstoras 8 gånger utan utjämning. Motiv: spelets T. rex-skalle, stor och med öppet gap, på väg
+// upp ur jorden framför himlen vid Klippkusten. tools/ikon.cjs sparar dem som RGB utan alfa.
 import { Form, ramp, brus } from '../spel/js/form.js';
-import { A, BONE, GOLD, WOOD, SOIL, CLAY, DEEP, NAT, GUL, glimt, fill, text } from '../spel/js/grafik.js';
-const r5 = (c, o) => ramp(c, 5, o), r6 = (c, o) => ramp(c, 6, o), HOL = r5(0x2e2224);
-const tone = (R, l) => R[Math.max(0, Math.min(R.length - 1, Math.floor((0.9 - l) / 1.5 * R.length)))];
+import { A, BONE, SOIL, CLAY, DEEP, STONE, tone, vn, fbm, glimt, text, himmel, moln, tuva } from '../spel/js/grafik.js';
+import { rexSkalle, rexKake, HOL } from '../spel/js/djur.js';
+// ritar en figur förstorad i former (inte i bildpunkter), så att pixelstorleken är densamma i hela ikonen
+function skala(F, s, ox, oy, kake){ const X = x => ox + x * s, Y = y => oy + y * s, O = (o = {}, R) => R === HOL ? { ...o, l: -0.1, bev: 0, f: () => 0 } : o.f ? { ...o, f: (x, y) => { const v = (y - oy) / s; return (vn(x, y, 8, 3) - 0.5) * 0.22 + (kake ? (38 - v) * 0.03 : (12 - v) * 0.018); } } : o;
+  return { part: o => F.part(o), poly: (p, R, o) => F.poly(p.map(([x, y]) => [X(x), Y(y)]), R, O(o, R)), ell: (x, y, a, b, R, o = {}) => R === HOL ? F.poly(Array.from({ length: 20 }, (_, i) => { const v = i / 20 * Math.PI * 2, u = Math.cos(v) * a, w = Math.sin(v) * b, r = o.rot || 0; return [X(x + u * Math.cos(r) - w * Math.sin(r)), Y(y + u * Math.sin(r) + w * Math.cos(r))]; }), R, O({}, R)) : F.ell(X(x), Y(y), a * s, b * s, R, O(o)), cap: (x0, y0, x1, y1, a, b, R, o) => F.cap(X(x0), Y(y0), X(x1), Y(y1), a * s, b * s, R, O(o)),
+    addLine: (x0, y0, x1, y1, d) => { F.addLine(X(x0), Y(y0), X(x1), Y(y1), d); F.addLine(X(x0), Y(y0) + 1, X(x1), Y(y1) + 1, d * 0.6); }, pxs: () => {} }; }
 function motiv(){
-  const N = 128, cv = document.createElement('canvas'); cv.width = N; cv.height = N; const c = cv.getContext('2d');
-  const P = A.Pix(N, N);
-  const HIM = [0x5a86c4, 0x6c9ad0, 0x86b0dc, 0xa2c6e6, 0xc2dcee];
-  for(let y = 0; y < N; y++) for(let x = 0; x < N; x++){
-    const v = Math.min(HIM.length - 1, (y / 42) * (HIM.length - 1)), i = Math.floor(v), fr = v - i;
-    P.px(x, y, fr > 0.6 && (x + y) % 2 === 0 ? HIM[Math.min(HIM.length - 1, i + 1)] : HIM[i]);
-  }
-  // jordlagren
-  const lag = [[40, SOIL, 0.3], [62, CLAY, 0.15], [92, DEEP, 0.05]];
-  for(const [y0, R, l] of lag) for(let x = 0; x < N; x++){ const t = Math.round(y0 + Math.sin(x * 0.09 + y0) * 2.5);
-    for(let y = t; y < N; y++){ const d = y - t; P.px(x, y, tone(R, (d < 2 ? l + 0.45 : l) + (A.hash(x, y, y0) - 0.5) * 0.35 + ((y + Math.floor(A.hash(x, 1, y0) * 3)) % 8 === 0 ? -0.3 : 0))); } }
-  // gropen runt skallen
-  for(let y = 46; y < 116; y++) for(let x = 10; x < 120; x++){ const e = Math.hypot((x - 64) / 54, (y - 80) / 32); if(e < 1){ const l = -0.15 - (1 - e) * 0.25 + (A.hash(x, y, 4) - 0.5) * 0.25; P.px(x, y, tone(DEEP, e > 0.92 ? 0.5 : l)); } }
+  const N = 128, cv = document.createElement('canvas'); cv.width = N; cv.height = N; const c = cv.getContext('2d'), P = A.Pix(N, N);
+  himmel(P, N, 96, [0x2e62a8, 0x3f7cc0, 0x5c98d6, 0x86b8e6, 0xb8dcf2]); moln(P, 22, 30, 0.6, 3); moln(P, 112, 22, 0.55, 5); moln(P, 106, 70, 0.5, 7);
+  const GR = ramp(0x6e9e48, 6, { cool: 210 });
+  for(let x = 0; x < N; x++){ const t = Math.round(88 + Math.sin(x * 0.07 + 1) * 2 + vn(x, 1, 9, 4) * 3);
+    for(let y = t; y < N; y++){ const d = y - t, R = d < 13 ? SOIL : d < 24 ? CLAY : DEEP; let l = (d < 13 ? 0.25 : d < 24 ? 0.12 : 0) + (fbm(x, y * 1.4, 5) - 0.5) * 0.6; if(d === 13 || d === 24) l -= 0.4; if(d === 14 || d === 25) l += 0.25;
+      P.px(x, y, d < 4 + A.hash(x, 5, 2) * 3 ? tone(GR, d === 0 ? 0.85 : 0.5 - d * 0.15) : tone(R, l)); }
+    if(x % 5 === 0) tuva(P, x, t, GR, 2, 5); }
+  // gropen som skallen ligger i
+  for(let y = 84; y < 126; y++) for(let x = 2; x < 126; x++){ const e = Math.hypot((x - 64) / 60, (y - 100) / 23) + (vn(x, y, 7, 3) - 0.5) * 0.12; if(e < 1) P.px(x, y, tone(DEEP, e > 0.93 ? 0.5 : -0.25 + (vn(x, y, 6, 8) - 0.5) * 0.4)); }
   c.drawImage(P.canvas(), 0, 0);
-  // skallen (samma form som fyndet i spelet, förstorad)
-  const F = Form(N, N), s = 2.35, X = x => 8 + (x - 154) * s, Y = y => 34 + (y - 16) * s;
-  F.part(); F.poly([[156, 30], [162, 23], [172, 21], [186, 24], [196, 29], [199, 33], [198, 42], [190, 44], [168, 45], [160, 47], [155, 40]].map(([x, y]) => [X(x), Y(y)]), BONE, { l: 0.62, bev: 0.3, f: brus(0.14, 4) });
-  F.ell(X(161), Y(34), 2 * s, 3.2 * s, HOL); F.ell(X(168.5), Y(29), 2.6 * s, 3.6 * s, HOL); F.poly([[174, 31], [184, 29], [188, 36], [181, 40], [174, 38]].map(([x, y]) => [X(x), Y(y)]), HOL, { l: -0.2, bev: 0 }); F.ell(X(195), Y(33), 1.4 * s, 1.2 * s, HOL);
-  F.addLine(X(158), Y(42), X(196), Y(40), -0.45); F.addLine(X(163), Y(24), X(190), Y(26), 0.3);
-  F.part({ shadow: false }); for(let x = 167; x < 197; x += 2.6){ const l = (Math.round(x) % 3) ? 2 : 3; F.cap(X(x), Y(44.5), X(x - 0.3), Y(44.5 + l), 0.9 * s * 0.6, 0.25 * s, BONE, { dl: 0.25 }); }
-  // käken under
-  F.part(); F.poly([[160, 49], [170, 48], [196, 47], [194, 52], [180, 56], [166, 56], [159, 53]].map(([x, y]) => [X(x), Y(y)]), BONE, { l: 0.5, bev: 0.3, f: brus(0.14, 6) });
-  // penseln
-  F.part(); F.cap(112, 120, 92, 96, 2.4, 2.6, WOOD); F.part(); F.cap(92, 96, 87, 90, 3.2, 3.2, GOLD); F.part(); F.ell(82, 84, 6, 4.6, r5(0xe8d8b0, { mid: 1 }), { rot: -0.85 });
-  c.drawImage(F.bake().canvas(), 0, 0);
-  // damm och glitter
-  for(const [x, y, st] of [[30, 30, 4], [104, 52, 3], [72, 22, 2], [20, 92, 2], [78, 78, 3]]) glimt(c, x, y, st);
-  c.fillStyle = 'rgba(255,240,208,0.55)'; for(let i = 0; i < 26; i++){ const a = A.hash(i, 1, 9) * Math.PI, r = 6 + A.hash(i, 2, 9) * 14; c.fillRect(Math.round(80 - Math.cos(a) * r), Math.round(84 - Math.sin(a) * r * 0.6), 1, 1); }
+  const F = Form(N, N); rexKake(skala(F, 2.24, 5, 13, true), BONE, true); rexSkalle(skala(F, 2.24, 5, 13), BONE, true); c.drawImage(F.bake().canvas(), 0, 0);
+  // jorden framför, med stenar
+  const J = Form(N, N); for(const [x, y, r] of [[10, 122, 11], [30, 125, 10], [52, 128, 11], [76, 128, 12], [100, 125, 10], [120, 121, 11]]){ J.part({ line: false }); J.ell(x, y, r * 1.3, r * 0.75, SOIL, { f: brus(0.35, 3, 2, 2) }); }
+  for(const [x, y, r] of [[22, 117, 3.4], [92, 119, 4], [110, 114, 2.6]]){ J.part(); J.ell(x, y, r * 1.2, r, STONE); } c.drawImage(J.bake().canvas(), 0, 0);
+  for(const [x, y, st] of [[118, 48, 3], [8, 44, 2], [66, 9, 3]]) glimt(c, x, y, st);
   return cv;
 }
 function ikon(){ const m = motiv(), cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(m, 0, 0, 1024, 1024); return cv; }

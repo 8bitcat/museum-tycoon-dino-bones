@@ -5,7 +5,8 @@ import { Form, ramp, brus } from './form.js';
 import { A, BONE, STEEL, GOLD, AMBER, SHELL, DEEP, VIT, spr } from './bas.js';
 
 const r5 = (c, o) => ramp(c, 5, o);
-const HOL = r5(0x3a2626), TAND = r5(0xf8f0d8, { mid: 1, cool: 40 });
+export const HOL = r5(0x3a2626);
+const TAND = r5(0xf8f0d8, { mid: 1, cool: 40 });
 const SIL = Array(6).fill(0x1e2234);
 export const SAL_X = 10, SAL_Y = 210, SAL_W = 206, SAL_H = 132;
 
@@ -28,7 +29,7 @@ const tander = (F, pts, ner, ben) => { if(!ben) return; F.part({ shadow: false }
 
 // ---------- T. rex ----------
 // skallen och käken i egna koordinater (52×46), så att fyndet i marken är samma skalle som i salen
-function rexSkalle(F, R, ben){
+export function rexSkalle(F, R, ben){
   F.part(); F.poly([[1, 29], [2, 13], [5, 7], [11, 3], [18, 1], [22, 2.4], [26, 2], [31, 5], [40, 7], [47, 10], [51, 14.6], [52, 20], [50, 25], [44, 27], [34, 28], [24, 26], [15, 27], [10, 32], [5, 33]], R, { l: 0.5, bev: 0.3, f: ben ? (x, y) => brus(0.14, 4, 2, 2)(x, y) + (y > 21 ? -0.12 : y < 7 ? 0.14 : 0) : null });
   if(!ben) return;
   F.ell(18.6, 9.6, 3.4, 3.2, HOL); F.poly([[17, 11], [21, 11], [20, 18], [18.4, 18]], HOL, { l: -0.1, bev: 0 });                       // ögonhålan
@@ -38,7 +39,7 @@ function rexSkalle(F, R, ben){
   F.addLine(27, 4, 45, 9.6, 0.35); F.addLine(24, 22.6, 48, 23.4, -0.32); F.addLine(14, 5, 22, 3.6, 0.3); F.addLine(38, 9, 40, 20, -0.25); F.pxs(VIT, 20, 2, 21, 2, 33, 7, 34, 7);
   tander(F, [[24, 26.6, 3], [27, 27.4, 5], [30, 28, 6], [33.4, 28, 5], [36.6, 28, 6.4], [40, 27.6, 5], [43.4, 27, 4.4], [46.6, 26, 3.6], [49.4, 25, 2.6]], true, ben);
 }
-function rexKake(F, R, ben){
+export function rexKake(F, R, ben){
   F.part(); F.poly([[1, 32], [6, 30], [12, 32.6], [20, 35], [32, 37.6], [44, 37], [48, 38.4], [48.6, 41], [44, 44.6], [32, 46], [19, 43.6], [8, 39], [2, 36]], R, { l: 0.38, bev: 0.3, f: ben ? brus(0.14, 7, 2, 2) : null });
   if(!ben) return; F.ell(14.4, 37, 2.8, 1.3, HOL, { rot: 0.3 }); F.addLine(20, 41, 44, 42.4, -0.35); F.addLine(6, 31.4, 20, 36, 0.3);
   tander(F, [[24, 36.6, 3], [27.4, 37.4, 4], [31, 38, 4.6], [34.6, 38, 4], [38, 37.6, 4.6], [41.6, 37.4, 3.6], [45, 38, 2.8]], false, ben);
