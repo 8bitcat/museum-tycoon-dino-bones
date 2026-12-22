@@ -44,7 +44,7 @@ Inget arbete pågår. Inget väntar i byggkön eller på grafikkortet.
 - Besluten står i BESLUT.md under 2026-12-21.
 
 ## Omritningen 2026-12-22
-- Klar och ihopslagen till master (grenen `omritning`), men inte pushad till GitHub. Bygge 2 av 1.0 är för TestFlight.
+- Klar och ihopslagen till master (grenen `omritning`), men inte pushad till GitHub. Bygge 2 av 1.0 är VALID och IN_BETA_TESTING, och Carl är INSTALLED. Inskicket har kvar bygge 1.
 - **När 1.0 är godkänd:**
   1. Skicka ut omritningen som självuppdatering. `app/paket.mjs` saknas, så kopiera den från heroes-tycoon först.
   2. Gör en ny appversion med nya App Store-bilder (`node tools/storebilder.cjs`) och den nya appikonen. En självuppdatering kan inte byta dem.
