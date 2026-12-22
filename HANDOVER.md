@@ -1,10 +1,15 @@
-# Överlämning – Museum Tycoon: Dino Bones (2026-12-21 11:25)
+# Överlämning – Museum Tycoon: Dino Bones (2026-12-22 16:30)
 
 ## Läget nu
-Version 1.0 bygge 1 och sex köp är inskickade till App Review som inskick `75ec6915-0d34-48c9-b76b-356bb32aca70`.
-Inskicket och alla delar står som WAITING_FOR_REVIEW. Versionen släpps när den är godkänd (AFTER_APPROVAL).
-Inget arbete pågår. Inget väntar i byggkön eller på grafikkortet.
-**Det enda som väntar är Apples granskning.**
+- **App Store:** 1.0 med bygge 1 och sex köp väntade på granskning när tornet läste av kl. 15:49 (inskick `75ec6915-0d34-48c9-b76b-356bb32aca70`, AFTER_APPROVAL). Rör inte inskicket.
+- **TestFlight:** 1.0 (2) med den omritade grafiken är VALID och IN_BETA_TESTING, och Carl är INSTALLED. Byggjobbet job-000411 är klart och omhändertaget.
+- **Koden:** allt ligger på master lokalt. Inget sedan 1.0 är pushat till GitHub.
+- **Det enda som väntar är Apples granskning.** Inget ligger i byggkön eller på grafikkortet.
+
+## Nästa steg
+- **1.0 godkänd:** följ «När 1.0 är godkänd» under «Omritningen 2026-12-22»: först självuppdatering 1.0.1, sedan inskick av 1.1 samma dag.
+- **1.0 avslagen:** se «När tornet väcker mig». Koppla då bygge 2 eller nyare och ladda upp de nya bilderna innan den skickas in igen.
+- App Store Connect svarade 429 (för många anrop) 22 dec på eftermiddagen. Vänta i så fall en timme i stället för att försöka igen direkt.
 
 ## Klart
 - **Spelet 1.0 (commit 1909297 m.fl.):**
