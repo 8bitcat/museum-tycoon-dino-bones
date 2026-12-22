@@ -1,0 +1,114 @@
+// Grävplatsen: jordlagren i gropen, stenarna, lägret och bakgrunden bakom.
+import { brus, strimma } from './form.js';
+import { A, W, H, FONT, r5, r6, K, VIT, BONE, STONE, GOLD, WOOD, DARKW, LEATHER, STEEL, CANVAS, NAT, GUL, SOIL, CLAY, DEEP, tone, vn, fbm, spr, put, fill, text, skugga } from './bas.js';
+import { landskap, kaktus, vass, tuva, LH } from './landskap.js';
+
+export const RUTA = 24, GX = 9, GY = 186, N = 9;
+// jord = översta lagret, lera = mitten, botten = där fynden ligger
+export const TEMA = {
+  kust: { mark: 0x6e9e48, jord: SOIL, lera: CLAY, botten: DEEP, sten: r6(0x9a9084, { cool: 265 }) },
+  oken: { mark: 0xdca868, jord: r6(0xd09050, { cool: 320 }), lera: r6(0xb8583a, { cool: 325 }), botten: r6(0x7c4030, { cool: 300 }), sten: r6(0xa8806c, { cool: 290 }) },
+  trask: { mark: 0x5a7a3e, jord: r6(0x7a6040, { cool: 285 }), lera: r6(0x7c8468, { cool: 230 }), botten: r6(0x443a34, { cool: 270 }), sten: r6(0x7e8478, { cool: 220 }) },
+};
+// Lagren är målade som en enda sammanhängande yta: mönstret följer platsen i gropen och inte rutan.
+const RUTOR = new Map();
+export function ruta(m, k, r, t = 'kust'){
+  const nyckel = t + m + (r * N + k); let im = RUTOR.get(nyckel); if(im) return im;
+  const M = TEMA[t][m], S = TEMA[t].sten, P = A.Pix(RUTA, RUTA), ox = k * RUTA, oy = r * RUTA, fro = { jord: 51, lera: 61, botten: 71 }[m];
+  const bas = m === 'jord' ? 0.3 : m === 'lera' ? 0.18 : -0.02;
+  for(let y = 0; y < RUTA; y++) for(let x = 0; x < RUTA; x++){ const X = ox + x, Y = oy + y;
+    let l = bas + (fbm(X, Y * 1.3, fro) - 0.5) * 0.5 + (vn(X, Y, 4, fro + 5) - 0.5) * 0.22;
+    if(m === 'lera'){ const v = Y + vn(X, 0, 18, 9) * 8; l += v % 8 < 1 ? -0.3 : v % 8 < 2 ? 0.2 : 0; }        // leran är skiktad
+    if(m === 'botten' && (X + Math.floor(vn(X, Y, 9, 3) * 9)) % 13 === 0 && vn(X, Y, 12, 8) > 0.5) l -= 0.3;      // fuktsprickor
+    P.px(x, y, tone(M, l)); }
+  // småsten, rötter och glimmer: få och samlade
+  const h = i => A.hash(k * 13 + i, r * 7 + i * 3, fro);
+  const kisel = (x, y, s) => { if(s){ P.rect(x, y, 3, 2, S[1]); P.px(x, y, S[0]); P.px(x + 1, y, S[0]); P.px(x + 3, y + 1, S[3]); P.rect(x, y + 2, 4, 1, M[4]); P.px(x + 2, y + 1, S[2]); } else { P.px(x, y, S[1]); P.px(x + 1, y, S[2]); P.px(x, y + 1, M[4]); P.px(x + 1, y + 1, M[4]); } };
+  if(m === 'jord'){ for(let i = 0; i < 3; i++) if(h(i) < 0.6) kisel(3 + Math.floor(h(i + 10) * 16), 3 + Math.floor(h(i + 20) * 16), h(i + 30) < 0.35);
+    if(h(5) < 0.22){ let x = 4 + Math.floor(h(6) * 12), y = 5 + Math.floor(h(7) * 10); for(let i = 0; i < 7; i++){ P.px(x, y, M[4]); P.px(x, y - 1, M[1]); x++; if(h(i + 40) < 0.4) y += h(i + 50) < 0.5 ? 1 : -1; } } }
+  else if(m === 'lera'){ if(h(1) < 0.4) kisel(4 + Math.floor(h(2) * 14), 4 + Math.floor(h(3) * 14), false); }
+  else for(let i = 0; i < 2; i++) if(h(i) < 0.5){ const x = 3 + Math.floor(h(i + 10) * 17), y = 3 + Math.floor(h(i + 20) * 17); P.px(x, y, M[0]); P.px(x + 1, y, M[1]); P.px(x, y + 1, M[4]); }
+  // rutmarkering: bara i hörnen, så att ytan hänger ihop men rutorna syns
+  const L = tone(M, bas + 0.62), D = tone(M, bas - 0.55);
+  for(let i = 0; i < 4; i++){ for(const [x, y] of [[i, 0], [0, i]]) P.px(x, y, L); for(const [x, y] of [[23 - i, 23], [23, 23 - i]]) P.px(x, y, D); }
+  for(let i = 6; i < 20; i += 4){ P.px(i, 23, D); P.px(23, i, D); }
+  im = P.canvas(); RUTOR.set(nyckel, im); return im;
+}
+// skärningen som syns när grannen norrut ligger högre: skiktad jord med ojämn underkant (24×14)
+const VAGGAR = new Map();
+export function vagg(m, t = 'kust', k = 0){
+  const n = t + m + (k % 4); let im = VAGGAR.get(n); if(im) return im;
+  const P = A.Pix(RUTA, 15), M = TEMA[t][m] || TEMA[t].jord, S = TEMA[t].sten;
+  for(let x = 0; x < RUTA; x++) for(let y = 0; y < 15; y++){ let l = -0.12 - y * 0.02 + (vn(x + k * 24, y * 2, 5, 11) - 0.5) * 0.4; if(y === 0) l = 0.65; else if((y + Math.floor(vn(x + k * 24, 1, 6, 5) * 3)) % 5 === 0) l -= 0.4; P.px(x, y, tone(M, l)); }
+  for(let i = 0; i < 2; i++){ const x = 3 + Math.floor(A.hash(k, i, 5) * 17), y = 3 + i * 5; P.px(x, y, S[1]); P.px(x + 1, y, S[2]); P.px(x, y + 1, S[4]); P.px(x + 1, y + 1, S[4]); }
+  im = P.canvas(); VAGGAR.set(n, im); return im;
+}
+// stenar: huggna block med plana ytor. v = variant, stor = kräver två slag (malmådra)
+const STENAR = new Map();
+export function stenbild(t, v, stor){
+  const n = t + v + (stor ? 's' : ''); let im = STENAR.get(n); if(im) return im;
+  const S = stor ? r6(0x8c8c9c, { cool: 250 }) : TEMA[t].sten, MO = r5(t === 'oken' ? 0xe0b070 : 0x7c9a4c);
+  im = spr(24, 22, F => {
+    const f = [[[3, 12], [6, 5], [13, 3], [19, 6], [21, 13], [18, 19], [6, 19]], [[2, 13], [5, 7], [10, 6], [15, 3], [20, 9], [22, 15], [17, 19], [5, 19]], [[3, 14], [4, 8], [9, 3], [16, 4], [21, 11], [20, 18], [7, 19]]][v % 3];
+    const top = [[[6, 6], [13, 4], [17, 7], [13, 11], [6, 11]], [[5, 8], [10, 7], [15, 4], [18, 8], [12, 12], [6, 12]], [[5, 8], [9, 4], [15, 5], [17, 9], [11, 12], [5, 12]]][v % 3];
+    F.part(); F.poly(f, S, { l: -0.08, bev: 0.25, f: brus(0.22, 3 + v, 2, 2) });
+    F.part({ line: false, shadow: false }); F.poly(top, S, { l: 0.52, bev: 0.25, f: brus(0.2, 6 + v, 2, 2) });
+    F.part({ line: false, shadow: false }); F.poly([[top[3][0], top[3][1]], [top[4][0], top[4][1]], [12, 19], [18, 19], [21, 13]], S, { l: -0.38, bev: 0.1, f: brus(0.2, 8, 2, 2) });
+    F.addLine(top[4][0], top[4][1], 9, 18, -0.4); F.pxs(VIT, 8, 6, 9, 5);
+    if(stor){ for(const [x, y] of [[9, 14], [10, 13], [11, 14], [12, 13], [15, 11], [16, 12], [17, 11]]) F.px(x, y, (x + y) % 2 ? GUL[1] : GUL[2]); F.px(10, 13, GUL[0]); }
+    else if(v % 3 !== 1 && t !== 'oken') for(const [x, y] of [[4, 12], [5, 11], [5, 13], [6, 12], [4, 14], [16, 5], [17, 6], [18, 7]]) F.px(x, y, MO[(x + y) % 3]);
+    if(v % 3 === 9){ for(let a = 0; a < 9; a += 0.3){ const q = 0.4 + a * 0.32; F.px(11 + Math.cos(a) * q, 15 + Math.sin(a) * q * 0.8, a % 1 < 0.5 ? BONE[1] : S[4]); } }   // ett litet fossil i stenen
+  }); STENAR.set(n, im); return im;
+}
+const pil = spr(12, 26, F => { F.part(); F.rect(4, 4, 4, 20, WOOD, { rund: 'x', f: strimma(0.3, 3, 4, true) }); F.part(); F.poly([[4, 4], [6, 1], [8, 4]], WOOD, { l: 0.6, bev: 0.2 }); F.part(); F.rect(3, 6, 6, 3, r5(0xf0e4cc, { mid: 1 }), { rund: 'x' }); F.part(); F.rect(3, 14, 6, 2, r5(0xc23e3a), { rund: 'x' }); });
+export const pinne = pil;
+// repet runt gropen: tvinnat, med skugga på jorden
+export function rep(c){ const x0 = GX - 2, y0 = GY - 2, L = N * RUTA + 4;
+  for(let i = 0; i < L; i++){ const a = i % 4, col = a < 2 ? 0xf6ead0 : a === 2 ? 0xd4bc90 : 0x9c7e58; fill(c, x0 + i, y0, 1, 1, col); fill(c, x0 + i, y0 + 1, 1, 1, a === 0 ? 0xd4bc90 : 0x8a6a48); fill(c, x0 + i, y0 + L - 2, 1, 1, col); fill(c, x0 + i, y0 + L - 1, 1, 1, 0x6a4c36); fill(c, x0, y0 + i, 1, 1, col); fill(c, x0 + 1, y0 + i, 1, 1, 0x9c7e58); fill(c, x0 + L - 2, y0 + i, 1, 1, col); fill(c, x0 + L - 1, y0 + i, 1, 1, 0x6a4c36); }
+  fill(c, x0 + 2, y0 + 2, L - 4, 1, 'rgba(30,15,20,0.35)'); }
+// dammoln
+export const damm = spr(30, 22, F => { const D = r5(0xeedcb4, { mid: 1, cool: 30 }); for(const [x, y, r] of [[9, 13, 5.5], [17, 9, 4.5], [21, 14, 4.2], [13, 17, 3.4], [25, 9, 2.4]]){ F.part({ shadow: false, line: false }); F.ell(x, y, r, r, D); } });
+
+// ---------- lägret: tältet är fältbutiken ----------
+const talt = () => spr(66, 54, F => { const T = r6(0xdcc894, { mid: 1, cool: 300 }), I = r5(0x4a3430);
+  F.part(); F.cap(33, 2, 33, 9, 0.8, 0.8, WOOD); F.part({ shadow: false }); F.poly([[34, 1], [43, 3.6], [34, 6.6]], r5(0xc8443a), { l: 0.3, bev: 0.3 });
+  F.part(); F.poly([[33, 7], [61, 45], [56, 50], [10, 50], [5, 45]], T, { l: 0.28, bev: 0.3, f: (x, y) => (x > 33 ? -0.32 : 0.12) + ((x - 33) / Math.max(4, y - 6) * 5 % 1 > 0.82 ? -0.22 : 0) });
+  F.part({ line: false, shadow: false }); F.poly([[5, 45], [61, 45], [57, 50], [9, 50]], r5(0xb0884c), { l: 0.1, bev: 0.25 });
+  F.part(); F.poly([[33, 15], [43, 50], [23, 50]], I, { l: -0.35, bev: 0 });
+  F.part({ shadow: false }); F.ell(33, 29, 2.4, 3, r5(0xffd870, { mid: 1 }), { dl: 0.3 }); F.px(33, 25, 0x2a1c1e); F.px(33, 24, 0x2a1c1e);                                           // lyktan
+  F.part(); F.rect(26, 41, 14, 8, WOOD, { l: 0.25, f: strimma(0.3, 3, 4) }); F.part({ shadow: false }); F.rect(28, 38, 3, 3, r5(0x4a8a80), { l: 0.3 }); F.ell(35, 39.4, 1.8, 1.8, GOLD);                        // disken
+  F.part(); F.poly([[33, 15], [24, 50], [15, 50], [30, 21]], T, { l: 0.5, bev: 0.3 }); F.part(); F.poly([[33, 15], [42, 50], [51, 50], [36, 21]], T, { l: 0.02, bev: 0.3 });
+  F.part(); F.cap(5, 46, 0.6, 52, 0.4, 0.4, r5(0xe8dcc0, { mid: 1 })); F.cap(61, 46, 65, 52, 0.4, 0.4, r5(0xe8dcc0, { mid: 1 })); });
+const lador = () => spr(44, 34, F => { const L2 = r5(0xa87444); const lada = (x, y, w, h) => { F.part(); F.rect(x, y, w, h, L2, { l: 0.2, f: strimma(0.3, 5, 4) }); F.part({ shadow: false }); F.rect(x, y, 2, h, WOOD, { l: 0.3, bev: 0.2 }); F.rect(x + w - 2, y, 2, h, WOOD, { l: 0.05, bev: 0.2 }); for(let i = 0; i < Math.min(w, h) - 2; i++) F.add(x + 2 + i * (w - 4) / (h - 2), y + 1 + i, -0.35); };
+  lada(20, 17, 21, 15); lada(2, 19, 19, 13);
+  F.part(); F.kedja([[23, 14, 1.6], [35, 11, 1.5]], BONE); F.ell(22, 12.6, 1.9, 1.9, BONE); F.ell(22.4, 15.6, 1.9, 1.9, BONE); F.ell(36, 9.6, 1.9, 1.9, BONE); F.ell(36.6, 12.6, 1.9, 1.9, BONE);
+  F.part(); F.cap(6, 18, 11, 4, 0.8, 0.8, WOOD); F.part(); F.poly([[9, 3], [11, 0.6], [15, 2], [13, 7], [10, 7]], STEEL, { l: 0.35 }); F.part(); F.ell(14.5, 15.6, 3, 3.4, r5(0x4e7a8a)); F.rect(13, 11, 4, 1, DARKW, { l: 0.3 }); });
+// t = platsens tema (TEMA), skylt = texten på skylten vid tältet (på spelarens språk)
+export function faltBakgrund(t = 'kust', skylt = 'Shop'){
+  const TM = TEMA[t], cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), P = A.Pix(W, H), L = landskap(t);
+  fill(c, 0, 0, W, H, NAT[4]);
+  for(let y = 0; y < LH; y++) for(let x = 0; x < W; x++) P.px(x, y, L.get(x, y));
+  // marken framför: gräs eller sand, med en upptrampad stig till tältet
+  const M = r6(TM.mark, { cool: 215 }), ST = r6(t === 'oken' ? 0xc08850 : 0xb08a58, { mid: 2, cool: 300 });
+  for(let y = 158; y < H; y++) for(let x = 0; x < W; x++){ const k = 162 + Math.round((fbm(x, 9, 31) - 0.5) * 10); if(y < k) continue;
+    const st = Math.abs(y - (181 - Math.max(0, x - 40) * 0.02 + Math.sin(x * 0.06) * 1.5)) < 3.4 + vn(x, y, 6, 4) * 3 && x > 14 && x < 176;
+    P.px(x, y, st ? tone(ST, 0.35 + (vn(x, y * 2, 6, 6) - 0.5) * 0.6) : tone(M, (y === k ? 0.75 : 0.3) + (fbm(x, y * 1.7, 33) - 0.5) * 1.1)); }
+  if(t !== 'oken'){ for(let i = 0; i < 46; i++){ const x = Math.floor(A.hash(i, 1, 60) * W), y = 166 + Math.floor(A.hash(i, 2, 60) * 238); if(y > 182 && x > 5 && x < 228) continue; tuva(P, x, y, M, 3, 5); }
+    for(let i = 0; i < 9; i++){ const x = 38 + Math.floor(A.hash(i, 3, 61) * 96), y = 168 + Math.floor(A.hash(i, 4, 61) * 9), F1 = t === 'kust' ? [0xfff8ec, 0xf6d050, 0xf0a0b8][i % 3] : 0xe8d8f0; P.px(x, y - 1, F1); P.px(x - 1, y, F1); P.px(x + 1, y, F1); P.px(x, y, 0xf6d050); P.px(x, y + 1, M[4]); P.px(x, y + 2, M[3]); } }
+  else for(let i = 0; i < 9; i++){ const x = 44 + Math.floor(A.hash(i, 3, 61) * 86), y = 168 + Math.floor(A.hash(i, 4, 61) * 10); P.px(x, y, 0x9c5a3c); P.px(x + 1, y, 0xd8905c); P.px(x, y + 1, 0x7a3e2c); P.px(x + 1, y + 1, 0x7a3e2c); }
+  // gropens kant: trampad jord med ljus överkant
+  for(let y = GY - 5; y < GY + N * RUTA + 5; y++) for(let x = GX - 5; x < GX + N * RUTA + 5; x++){ const e = Math.min(x - GX + 5, y - GY + 5, GX + N * RUTA + 4 - x, GY + N * RUTA + 4 - y), q = e - vn(x, y, 5, 8) * 1.6; if(q < 0) continue; P.px(x, y, tone(TM.jord, (q < 1 ? 0.7 : 0.15) + (vn(x, y, 5, 9) - 0.5) * 0.5)); }
+  put(c, P.canvas(), 0, 0);
+  if(t === 'oken'){ const kk = kaktus(); for(const [x, y] of [[44, 134], [102, 138]]){ skugga(c, x + 13, y + 38, 9, 2, 0.28); put(c, kk, x, y); }
+    const kr = spr(24, 14, F => { F.part(); F.poly([[6, 5], [12, 3], [17, 6], [15, 11], [9, 12]], BONE, { l: 0.5, bev: 0.3 }); F.part(); F.kedja([[7, 5, 1.3], [2, 4, 1], [1, 1, 0.4]], BONE); F.part(); F.kedja([[16, 6, 1.3], [21, 5, 1], [22, 2, 0.4]], BONE); F.pxs(0x4a3028, 9, 7, 10, 7, 14, 7, 13, 7); }); skugga(c, 86, 176, 8, 2, 0.28); put(c, kr, 74, 164); }
+  if(t === 'trask'){ const v = vass(); put(c, v, 42, 142); put(c, v, 90, 146);
+    const sv = spr(18, 14, F => { for(const [x, y, r] of [[5, 5, 4], [12, 8, 3]]){ F.part(); F.cap(x, y, x, 13, 1.2, 1.5, r5(0xe8dcc0, { mid: 1 })); F.part(); F.clip = (a, b) => b <= y + 0.5; F.ell(x, y, r, r, r5(0xb84848)); F.clip = null; F.px(x - 1, y - 2, VIT); F.px(x + 1, y - 1, VIT); } }); put(c, sv, 72, 160); }
+  skugga(c, 202, 182, 30, 3); put(c, talt(), 168, 132);
+  // skylten vid tältet
+  const sw = Math.max(44, FONT.textW(skylt) + 14), sx = Math.min(W - sw - 2, 158 - Math.round(sw / 2));
+  const sk = spr(sw, 26, F => { F.part(); F.cap(6, 0, 6, 6, 0.5, 0.5, LEATHER); F.cap(sw - 7, 0, sw - 7, 6, 0.5, 0.5, LEATHER); F.part(); F.rect(1, 4, sw - 2, 15, WOOD, { l: 0.3, f: strimma(0.25, 2, 6) }); F.part({ shadow: false, line: false }); F.rect(3, 6, sw - 6, 11, DARKW, { l: -0.1, bev: -0.2 }); for(const x of [2, sw - 3]) F.pxs(GUL[1], x, 5, x, 17); });
+  const bj = spr(sw + 6, 34, F => { F.part(); F.rect(2, 2, 3, 31, WOOD, { rund: 'x' }); F.part(); F.rect(0, 2, sw + 6, 3, WOOD, { l: 0.35 }); });
+  put(c, bj, sx - 3, 120); put(c, sk, sx, 124); skugga(c, 146, 181, 21, 3); put(c, lador(), 124, 150); text(c, skylt, sx + sw / 2, 132, { align: 'c', color: '#fff0a0', shadow: '#1c1218' });
+  return cv;
+}
+void GOLD; void STONE; void CANVAS; void K; void brus;
