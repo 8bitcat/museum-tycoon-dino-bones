@@ -42,3 +42,11 @@ Inget arbete pågår. Inget väntar i byggkön eller på grafikkortet.
 - Genomspelning: `node spel/testa.cjs [--lang de]` gav inga konsolfel på sv och de.
 - Skärmbilderna: `node tools/storebilder.cjs`. App Store-texterna: `app/appstore*.md`. Köpen: `asc/asc-iap.mjs` och `app/iap-*.json`.
 - Besluten står i BESLUT.md under 2026-12-21.
+
+## Omritningen 2026-12-22
+- Klar och ihopslagen till master (grenen `omritning`), men inte pushad till GitHub. Bygge 2 av 1.0 är för TestFlight.
+- **När 1.0 är godkänd:**
+  1. Skicka ut omritningen som självuppdatering. `app/paket.mjs` saknas, så kopiera den från heroes-tycoon först.
+  2. Gör en ny appversion med nya App Store-bilder (`node tools/storebilder.cjs`) och den nya appikonen. En självuppdatering kan inte byta dem.
+- Bilder: `bash tools/omritning/kor.sh [språk]`. Tornsidan: `python tools/omritning/sida.py "<läge>"`. Före-bilderna finns bara i `tools/out/` (utanför git) och på tornsidan.
+- Grafikens moduler: `bas.js`, `ikoner.js`, `figurer.js`, `landskap.js`, `mark.js`, `sal.js`, `djur.js`. `grafik.js` samlar dem.

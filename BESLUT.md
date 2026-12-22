@@ -35,3 +35,10 @@
 - Namnet är «Museum Tycoon: Dino Bones» på alla språk, eftersom museum, tycoon, dino och bones är ord folk söker på. Undertiteln är översatt per språk.
 - Kompislistan får inget gränssnitt i 1.0. Servern används för kom tillbaka-push efter 3, 7 och 14 dagar, och då stängs de lokala 3- och 7-dagarsnotiserna av.
 - Myntvaran i Fältbutiken heter «Spadknippe» på svenska, så att den inte förväxlas med köpet «Spadkorg».
+
+## 2026-12-22 – Omritningen (Carls uppdrag, OMRITNING.md, Opus 5.6)
+- All grafik är omritad i kod i Pixel Heroes-stilen: platserna, gropen, museet, skeletten, figurerna, ikonerna, rutorna, appikonen och startbilden.
+- Före och efter (23 vyer): https://kingensdator.taildec823.ts.net/rapport/museum-tycoon-dino-bones-omritning/
+- 1.0 väntade på granskning. Omritningen går därför som bygge 2 av 1.0 till TestFlight. Inskicket har kvar bygge 1.
+- Knapparna är minst 44 punkter höga. Butikskorten får tätare rader på språk med lång text (nederländska och tyska).
+- Likhetskollen: högst 19 % (pixel-heroes), gränsen är 30 %. Kör den mot `museum-tycoon-dino-bones/spel`. Mot rotmappen läser den 0 filer och svarar «ok».
