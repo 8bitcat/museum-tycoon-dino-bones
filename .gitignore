@@ -11,7 +11,7 @@ app/ios/App/build/
 app/ios/App/App/public/
 app/ios/App/App/capacitor.config.json
 app/ios/App/App/config.xml
-app/store/skarmbilder/
+app/store/skarmbilder*/
 server/.wrangler/
 __pycache__/
 tools/out/
