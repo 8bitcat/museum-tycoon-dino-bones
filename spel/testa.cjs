@@ -47,20 +47,20 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   let s = await S(); if(s.modal) { console.log('ruta i museet:', s.modal); await bild('ruta-' + s.modal); await p.evaluate(() => { window.SPEL.T.modal = null; }); }
   await tap(205, 366, 400); await bild('kassan-tommd'); console.log('efter kassan:', await S());
   // bygg ut
-  await tap(...nav(2, 4), 300); await bild('bygg-ut'); await tap(189, 112 + 28, 300); await bild('bygg-kopt'); await tap(205, 88, 200);
+  await tap(...nav(2, 4), 300); await bild('bygg-ut'); await tap(189, 109 + 29, 300); await bild('bygg-kopt'); await tap(214, 90, 200);
   // butiken: verktyg och skatter
-  await tap(...nav(3, 4), 300); await bild('butik-verktyg'); await tap(170, 85, 200); await bild('butik-skatter');
-  await tap(192, 114 + 21, 400); console.log('efter testköp spadkorg:', await S()); await p.evaluate(() => { window.SPEL.T.modal = null; });
+  await tap(...nav(3, 4), 300); await bild('butik-verktyg'); await tap(153, 87, 200); await bild('butik-skatter');
+  await tap(190, 115 + 19, 400); console.log('efter testköp spadkorg:', await S()); await p.evaluate(() => { window.SPEL.T.modal = null; });
   // kartan
   await tap(...nav(1, 4), 300); await bild('karta');
   await p.evaluate(() => { window.SPEL.T.modal = null; });
   // menyn och fler spel
-  await tap(220, 46, 300); await bild('meny'); await tap(117, 90 + 5 * 28 + 10, 400); await bild('fler-spel'); await p.evaluate(() => { window.SPEL.T.modal = null; });
+  await tap(220, 46, 300); await bild('meny'); await tap(117, 90 + 5 * 29 + 12, 400); await bild('fler-spel'); await p.evaluate(() => { window.SPEL.T.modal = null; });
   // T-rex hel → Röda öknen öppnas
   await p.evaluate(() => { const s = window.SPEL.S(); for(const d of ['skalle', 'armar', 'backen', 'svans']) s.nya.push({ typ: 'ben', djur: 'trex', del: d, sprickor: 0 }); s.vy = 'museum'; window.SPEL.T.modal = null; });
   await tap(60, 451); await p.waitForTimeout(4500); await bild('trex-hel'); s = await S(); console.log('trex hel:', s);
-  await tap(117, 256, 400); await p.waitForTimeout(400); s = await S(); await bild('ny-plats-' + s.modal);
-  await tap(162, 258, 800); await bild('roda-oknen'); console.log('öknen:', await S());
+  await tap(117, 274, 400); await p.waitForTimeout(400); s = await S(); if(s.modal !== 'oppnad') fel.push('knappen Härligt eller rutan om ny plats svarar inte: ' + s.modal); await bild('ny-plats-' + s.modal);
+  await tap(164, 273, 800); s = await S(); if(s.plats !== 'oken' || s.vy !== 'grav') fel.push('Åk dit tog inte spelaren till öknen'); await bild('roda-oknen'); console.log('öknen:', await S());
   await p.evaluate(() => { const s = window.SPEL.S(); s.museum.sal = 'trike'; for(const d of ['skalle', 'horn', 'krage', 'hals', 'revben', 'framben', 'bakben', 'svans']) s.museum.delar.trike[d] = { sprickor: 0 }; s.museum.hela.trike = true; s.vy = 'museum'; });
   await p.waitForTimeout(500); await bild('trike-hel');
   await p.evaluate(() => { const s = window.SPEL.S(); s.museum.sal = 'stego'; for(const d of ['skalle', 'plattor', 'hals', 'revben', 'framben', 'bakben', 'svans', 'taggar']) s.museum.delar.stego[d] = { sprickor: 0 }; s.museum.hela.stego = true; window.SPEL.T.modal = null; window.SPEL.T.nyPlats = null; });
@@ -69,7 +69,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   await p.waitForTimeout(300); await bild('stego-halv');
   await p.evaluate(() => { const s = window.SPEL.S(); s.platsId = 'trask'; s.gravning.trask = null; window.SPEL.T.modal = null; window.SPEL.T.nyPlats = null; });
   await p.evaluate(() => { const s = window.SPEL.S(); s.oppnade.trask = true; });
-  await tap(...nav(1, 4), 300); await bild('karta-alla'); await tap(173, 96 + 2 * 52 + 14, 800); await bild('trasket'); console.log('träsket:', await S());
+  await tap(...nav(1, 4), 300); await bild('karta-alla'); await tap(140, 85 + 2 * 61 + 41, 800); s = await S(); if(s.plats !== 'trask' || s.vy !== 'grav') fel.push('Gräv här tog inte spelaren till träsket'); await bild('trasket'); console.log('träsket:', await S());
   // slut på spadar
   await p.evaluate(() => { window.SPEL.S().spadar = 0; window.SPEL.S().verktyg = 'spade'; window.SPEL.T.modal = null; }); await tap(...cell(0, 0), 400); await bild('slut-pa-spadar');
   // dagens fynd och erbjudandet

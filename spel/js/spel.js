@@ -3,13 +3,13 @@
 // besökarna betalar entré i kassan → köp bättre verktyg i Fältbutiken och bygg ut museet → nya platser och djur öppnas
 // med stjärnorna. Tre djur i 1.0: T. rex (Klippkusten), Triceratops (Röda öknen) och Stegosaurus (Träsket).
 import * as G from './grafik.js';
-import { DJUR, DJUR_AV, skelett, NYA_FYND, SAL_X, SAL_Y } from './djur.js';
+import { DJUR, DJUR_AV, skelett, FYND, SAL_X, SAL_Y } from './djur.js';
 import { L, LANG, LANGS, setLang, langName } from './i18n.js';
 import { ljudStart, ljud, musik, installning, satt as sattLjud } from './ljud.js';
 import * as P from './plattform.js';
 import { VERSION as VERSION_TEXT } from './config.js';
-const { A, W, H, FONT, fill, put, text, panel, pergament, knapp, stapel, bubbla, IK, glimt, skugga, figur, NAT, GUL, K, BONE, FOSS, RUTA, GX, GY, N } = G;
-Object.assign(FOSS, NYA_FYND);
+const { A, W, H, FONT, fill, put, text, panel, pergament, kort, nisch, knapp, stapel, bubbla, IK, glimt, skugga, figur, NAT, GUL, K, BONE, FOSS, RUTA, GX, GY, N } = G;
+Object.assign(FOSS, FYND);
 
 // ---------- skärmen ----------
 const cv = document.getElementById('spel'); cv.width = W; cv.height = H;
@@ -31,7 +31,6 @@ const PLATSER = [
 ];
 const PLATS = Object.fromEntries(PLATSER.map(p => [p.id, p]));
 const BG = {}, bakgrund = id => BG[id] || (BG[id] = G.faltBakgrund(id, L(['Shop', 'Butik'])));
-const BG_MUS = G.museumBakgrund();
 const RUTH_PEKA = G.RUTH('peka'), RUTH_PENSEL = G.RUTH('pensel'), RUTH_MUS = G.RUTH('peka', true);
 
 // ---------- regler ----------
@@ -390,33 +389,36 @@ function ritaSprickor(x, y, w, h, n, seed){
     for(let i = 0; i < h * 0.5; i++){ fill(c, cx, cy + i, 1, 1, 0x4a2a22); if(A.hash(i, s, seed) < 0.4) cx += A.hash(i, s, seed + 3) < 0.5 ? -1 : 1; } }
 }
 function ritaGrop(){
-  const p = grav(), R = RUTA, t = S.platsId;
-  for(let r = 0; r < N; r++) for(let k = 0; k < N; k++) if(!cellAv(k, r).L.length) put(c, G.ruta('botten', (k * 7 + r * 3) % 4, t), GX + k * R, GY + r * R);
+  const p = grav(), R = RUTA, t = S.platsId, TM = G.TEMA[t];
+  for(let r = 0; r < N; r++) for(let k = 0; k < N; k++) if(!cellAv(k, r).L.length) put(c, G.ruta('botten', k, r, t), GX + k * R, GY + r * R);
   p.fynd.forEach((f, i) => { if(f.tagen || f.trasig) return; const F = FOSS[f.foss], x = GX + f.x * R + Math.round((F.w * R - F.im.width) / 2), y = GY + f.y * R + Math.round((F.h * R - F.im.height) / 2);
-    put(c, F.im, x, y); if(f.sprickor) ritaSprickor(x, y, F.im.width, F.im.height, f.sprickor, i); });
+    skugga(c, x + F.im.width / 2, y + F.im.height - 3, Math.round(F.im.width * 0.46), 3, 0.3); put(c, F.im, x, y); if(f.sprickor) ritaSprickor(x, y, F.im.width, F.im.height, f.sprickor, i); });
+  const ytan = (k, r) => { const Ls = cellAv(k, r).L; let i = Ls.length - 1; while(i >= 0 && Ls[i].m === 'sten') i--; return i < 0 ? 'botten' : Ls[i].m; };
   for(let r = 0; r < N; r++) for(let k = 0; k < N; k++){
-    const cell = cellAv(k, r), Ls = cell.L; if(!Ls.length) continue; const x = GX + k * R, y = GY + r * R, topp = Ls[Ls.length - 1];
-    const bas = topp.m === 'sten' ? (Ls.length > 1 ? Ls[Ls.length - 2].m : 'botten') : topp.m;
-    put(c, G.ruta(bas, (k * 5 + r * 3 + Ls.length) % 4, t), x, y);
-    if(Ls.length >= 2 && topp.m !== 'sten') fill(c, x + 1, y + 1, R - 2, 1, 'rgba(255,240,210,0.18)');
-    if(cell.drag){ c.fillStyle = 'rgba(255,240,210,' + (0.1 + 0.12 * cell.drag) + ')'; for(let i = 0; i < cell.drag * 3; i++) c.fillRect(x + 3 + (i * 7) % 18, y + 4 + ((i * 5) % 16), 4, 1); }
+    const cell = cellAv(k, r); if(!cell.L.length) continue; const x = GX + k * R, y = GY + r * R;
+    put(c, G.ruta(ytan(k, r), k, r, t), x, y);
+    if(cell.drag){ for(let i = 0; i < 5 + cell.drag * 3; i++) fill(c, x + 3 + (i * 7) % 16, y + 4 + ((i * 5) % 16), 4 - (i % 2), 1, i % 3 ? 'rgba(255,240,210,0.35)' : 'rgba(60,30,24,0.3)'); }
   }
+  // kanterna mellan nivåerna: skärning mot norr, skugga från väster och ljus läpp på det högre
   for(let r = 0; r < N; r++) for(let k = 0; k < N; k++){
-    const n = hojd(k, r), nn = hojd(k, r - 1), wn = hojd(k - 1, r), x = GX + k * R, y = GY + r * R;
-    if(nn > n){ const hh = Math.min(12, 4 * (nn - n)), m = r === 0 ? 'jord' : (cellAv(k, r - 1).L[n] || { m: 'jord' }).m; c.drawImage(G.vagg(m === 'sten' ? 'jord' : m, t), 0, 0, R, hh, x, y, R, hh); fill(c, x, y + hh, R, 1, 'rgba(30,15,10,0.45)'); }
-    if(wn > n) fill(c, x, y, 2, R, 'rgba(30,15,10,0.35)');
+    const n = hojd(k, r), nn = hojd(k, r - 1), wn = hojd(k - 1, r), on = hojd(k + 1, r), x = GX + k * R, y = GY + r * R;
+    if(wn > n){ fill(c, x, y, 1, R, 'rgba(28,14,18,0.6)'); fill(c, x + 1, y, 2, R, 'rgba(28,14,18,0.3)'); for(let i = 1; i < R; i += 3) if(A.hash(k, r * R + i, 4) < 0.5) fill(c, x + 3, y + i, 1, 2, 'rgba(28,14,18,0.3)'); }
+    if(on > n){ fill(c, x + R - 1, y, 1, R, 'rgba(28,14,18,0.45)'); if(k < N - 1) fill(c, x + R, y, 1, R, A.css(TM[ytan(k + 1, r)][0])); }
+    if(nn > n){ const hh = Math.min(13, 3 + 4 * (nn - n)), m = r === 0 ? 'jord' : ytan(k, r - 1); c.drawImage(G.vagg(m, t, k), 0, 0, R, hh, x, y, R, hh);
+      for(let i = 0; i < R; i++){ const d = A.hash(x + i, r, 9) < 0.35 ? 1 : 0; fill(c, x + i, y + hh + d - 1, 1, 1, A.css(A.mix(TM[m][4], K, 0.4))); fill(c, x + i, y + hh + d, 1, 3 - d, 'rgba(28,14,18,0.34)'); }
+      if(wn > n) fill(c, x, y, 1, hh, 'rgba(28,14,18,0.5)'); }
   }
   for(let r = 0; r < N; r++) for(let k = 0; k < N; k++){
     const cell = cellAv(k, r), Ls = cell.L, x = GX + k * R, y = GY + r * R, topp = Ls[Ls.length - 1];
-    if(topp && topp.m === 'sten'){ skugga(c, x + 12, y + 19, 9, 2.5); const big = topp.hp >= 2; put(c, big ? G.storsten : G.sten, x + 1, y + (big ? 1 : 3)); if(topp.hp === 1 && p.nr + PLATS[t].svar > 1) ritaSprickor(x + 4, y + 4, 14, 14, 1, k * 9 + r); }
+    if(topp && topp.m === 'sten'){ skugga(c, x + 13, y + 20, 11, 3); const stor = topp.hp >= 2; put(c, G.stenbild(t, k * 5 + r * 3, stor), x, y); if(topp.hp === 1 && p.nr + PLATS[t].svar > 1) ritaSprickor(x + 4, y + 4, 14, 14, 1, k * 9 + r); }
     if(cell.f >= 0 && Ls.length && Ls.length <= hintDjup()){ const f = p.fynd[cell.f]; if(!f.tagen && !f.trasig){
       const ph = (T.tid * 1.4 + A.hash(k, r, 3) * 3) % 1.8; if(ph < 0.9) glimt(c, x + 5 + Math.floor(A.hash(k, r, 5) * 14), y + 5 + Math.floor(A.hash(k, r, 6) * 12), Ls.length === 1 ? 3 : 2); } }
     if(cell.sond != null && Ls.length){ text(c, String(cell.sond), x + 12, y + 8, { align: 'c', color: cell.sond ? '#fff0a0' : '#c0c8d8', outline: '#2a1c1e' }); }
   }
   for(const f of p.fynd) if(f.syns && !f.tagen && !f.trasig){ const [fx, fy] = fyndMitt(f), ph = (T.tid * 2) % 1; if(ph < 0.5) glimt(c, fx - 8 + Math.round(ph * 30), fy - 6, 2);
     fill(c, fx - 1, fy - 18 - Math.round(Math.abs(Math.sin(T.tid * 5)) * 3), 3, 3, 0xfff0a0); }
-  c.fillStyle = '#efe4cc'; c.fillRect(GX - 1, GY - 1, N * R + 2, 1); c.fillRect(GX - 1, GY + N * R, N * R + 2, 1); c.fillRect(GX - 1, GY - 1, 1, N * R + 2); c.fillRect(GX + N * R, GY - 1, 1, N * R + 2);
-  for(const [x, y] of [[GX - 4, GY - 12], [GX + N * R - 4, GY - 12], [GX - 4, GY + N * R - 10], [GX + N * R - 4, GY + N * R - 10]]) put(c, G.pinne, x, y);
+  G.rep(c);
+  for(const [x, y] of [[GX - 7, GY - 17], [GX + N * R - 5, GY - 17], [GX - 7, GY + N * R - 20], [GX + N * R - 5, GY + N * R - 20]]) put(c, G.pinne, x, y);
   yta(GX, GY, N * R, N * R, (x, y) => gravCell(Math.min(N - 1, Math.floor((x - GX) / R)), Math.min(N - 1, Math.floor((y - GY) / R))));
 }
 function ritaFalt(){
@@ -451,7 +453,7 @@ function ritaFaltPanel(){
 }
 // djurets åtta delar som en rad: på plats (ben), i väskan (guld), saknas (mörk)
 function ritaDelRad(dj, x0, tx, steg, bw, vaska){
-  fill(c, x0, 416, 22, 18, NAT[4]); put(c, IK.skalle, x0, 417); text(c, djurNamn(dj), tx, 416, { color: '#f6d050' });
+  put(c, IK.skalle, x0, 417); text(c, djurNamn(dj), tx, 416, { color: '#f6d050' });
   const iV = del => vaska.some(v => v.djur === dj && v.del === del) || S.nya.some(v => v.djur === dj && v.del === del);
   DJUR_AV[dj].delId.forEach((d, i) => { const x = tx + i * steg, pa = harDel(dj, d), va = iV(d);
     fill(c, x, 427, bw, 6, K); fill(c, x + 1, 428, bw - 2, 4, pa ? BONE[1] : va ? GUL[2] : 0x4a3a40); if(pa) fill(c, x + 1, 428, bw - 2, 1, BONE[0]); if(va && !pa) fill(c, x + 1, 428, bw - 2, 1, GUL[0]); });
@@ -459,7 +461,7 @@ function ritaDelRad(dj, x0, tx, steg, bw, vaska){
 }
 function nav(k){
   fill(c, 0, 467, W, 1, GUL[2]);
-  k.forEach(([ik, s, fn], i) => { const r = navRect(i, k.length), cx = r.x + r.w / 2; put(c, IK[ik], cx - 8, 471); text(c, s, cx, 488, { align: 'c', color: '#f6d050', shadow: '#1c2240' }); yta(r.x, r.y, r.w, r.h, fn); });
+  k.forEach(([ik, s, fn], i) => { const r = navRect(i, k.length), cx = r.x + r.w / 2; put(c, IK[ik], cx - 11, 469); text(c, s, cx, 490, { align: 'c', color: '#f6d050', shadow: '#1c2240' }); yta(r.x, r.y, r.w, r.h, fn); });
 }
 function ritaHud(){
   panel(c, 0, 36, W, 22);
@@ -473,11 +475,12 @@ function ritaHud(){
 }
 
 // ---------- ritning: museet ----------
+function ritaDisk(){ skugga(c, 208, 399, 26, 3); put(c, G.disk, 180, 350); for(let i = 0; i < ub('souvenir'); i++) put(c, G.gosedino[i], 184 + i * 16, 382); }
 function ritaMuseum(){
-  put(c, BG_MUS, 0, 0);
   const dj = S.museum.sal, D = DJUR_AV[dj], B = skelett(dj), las = !oppen(D.plats);
+  put(c, G.museumBakgrund(dj, D.plats), 0, 0);
   // affischer på väggen, en per nivå av Skyltar och affischer
-  for(let i = 0; i < ub('skyltar'); i++){ const x = 8 + i * 13, y = 166; fill(c, x, y, 11, 14, 0x3a2a26); fill(c, x + 1, y + 1, 9, 12, [0xc8443a, 0x4aa8a0, 0xe8a83a, 0x55669c, 0x8c5aa8][i]); fill(c, x + 3, y + 4, 5, 3, 0xfff4dc); }
+  for(let i = 0; i < ub('skyltar'); i++)put(c, G.affisch[i], i % 2 ? W - 16 : 1, 92 + Math.floor(i / 2) * 24 + (i % 2 ? 0 : 0));
   put(c, B.stall, SAL_X, SAL_Y);
   const vantar = d => T.placera.some(p => p.djur === dj && p.del === d && p.t < 0);
   for(const [del, fn] of D.ordning) if(!harDel(dj, del) || vantar(del)){ put(c, B.sil[fn], SAL_X, SAL_Y); if(!las) put(c, B.kant[fn], SAL_X, SAL_Y); }
@@ -488,15 +491,15 @@ function ritaMuseum(){
   const saknas = D.delId.filter(d => !harDel(dj, d));
   const s = las ? L(['Dig at {0} to find it', 'Gräv vid {0} för att hitta den'], platsNamn(D.plats)) : saknas.length > 1 ? L(['Missing: {0} and {1} more', 'Saknas: {0} och {1} till'], delNamn(dj, saknas[0]), saknas.length - 1) : saknas.length ? L(['Missing: {0}', 'Saknas: {0}'], delNamn(dj, saknas[0])) : L(['{0} is complete!', '{0} är hel!'], djurNamn(dj));
   const tw = FONT.textW(s) + 10; pergament(c, 117 - tw / 2, 196, tw, 13); text(c, s, 117, 199, { align: 'c', color: saknas.length ? '#3a2620' : '#8a5a10' });
-  skugga(c, 30, 398, 15, 3); put(c, G.monter, 13, 354);
-  if(S.museum.barn) put(c, FOSS.barn.im, 16, 361); if(S.museum.snacka) put(c, FOSS.snacka.im, 26, 364);
+  skugga(c, 38, 402, 19, 3); put(c, G.monter, 20, 354);
+  if(S.museum.barn) put(c, IK.barn, 25, 364); if(S.museum.snacka) put(c, IK.snacka, 39, 364);
   T.besok.sort((a, b) => a.y - b.y);
-  for(const b of T.besok){ const Bs = G.BESOKARE[b.typ], fr = Math.floor(T.tid * 6 + b.typ) % 2;
-    const im = b.lage === 'titta' ? Bs.titta : (b.lage === 'ut' ? Bs.v[fr] : Bs.h[fr]); figur(c, im, Math.round(b.x), b.y - (b.lage !== 'titta' && fr ? 1 : 0)); }
+  for(const b of T.besok){ const Bs = G.BESOKARE[b.typ], fr = Math.floor(T.tid * 7 + b.typ) % 4;
+    const im = b.lage === 'titta' ? ((T.tid * 0.5 + b.typ * 0.37) % 1 < 0.6 ? Bs.titta : Bs.sta) : (b.lage === 'ut' ? Bs.v[fr] : Bs.h[fr]); figur(c, im, Math.round(b.x), b.y - (b.lage !== 'titta' && fr % 2 ? 1 : 0)); }
   figur(c, RUTH_MUS, 212, 374);
-  put(c, G.disk, 184, 350);
+  ritaDisk();
   const n = Math.min(10, Math.ceil(S.museum.kassa / Math.max(1, kassaMax() / 10)));
-  for(let i = 0; i < n; i++) put(c, IK.litetMynt, 187 + (i % 5) * 5, 352 - Math.floor(i / 5) * 3);
+  for(let i = 0; i < n; i++) put(c, IK.litetMynt, 181 + (i % 5) * 4, 356 - Math.floor(i / 5) * 4);
   if(S.museum.kassa >= kassaMax() && Math.floor(T.tid * 2) % 2) text(c, L(['Full!', 'Full!']), 207, 340, { align: 'c', color: '#ff9a7a', outline: '#2a1c1e' });
   else if(S.museum.kassa >= 1 && Math.floor(T.tid * 1.5) % 3 === 0) glimt(c, 196, 350, 2);
   yta(KASSA_RECT.x, KASSA_RECT.y, KASSA_RECT.w, KASSA_RECT.h, tomKassa);
@@ -511,91 +514,99 @@ function ritaMuseumPanel(){
   panel(c, 0, 410, W, 96, { guld: false }); fill(c, 0, 410, W, 1, GUL[2]);
   fill(c, 4, 414, 226, 22, NAT[3]); fill(c, 4, 414, 226, 1, NAT[1]);
   const dj = S.museum.sal;
-  fill(c, 6, 416, 22, 18, NAT[4]); put(c, IK.skalle, 6, 417); text(c, djurNamn(dj), 32, 416, { color: '#f6d050' }); text(c, L(['{0} of 8 bones', '{0} av 8 ben'], antalBen(dj)), 228, 416, { align: 'r' });
+  put(c, IK.skalle, 6, 417); text(c, djurNamn(dj), 32, 416, { color: '#f6d050' }); text(c, L(['{0} of 8 bones', '{0} av 8 ben'], antalBen(dj)), 228, 416, { align: 'r' });
   DJUR_AV[dj].delId.forEach((d, i) => { const x = 32 + i * 24, pa = harDel(dj, d), va = S.nya.some(v => v.djur === dj && v.del === d); fill(c, x, 427, 22, 6, K); fill(c, x + 1, 428, 20, 4, pa ? BONE[1] : va ? GUL[2] : 0x4a3a40); if(pa) fill(c, x + 1, 428, 20, 1, BONE[0]); });
   const ny = S.nya.length, bl = Math.floor(T.tid * 3) % 2;
   knapp(c, 4, 440, 112, 22, ny ? 0xe8783c : 0x4a4a5a, { ram: ny ? (bl ? '#fff0a0' : true) : false }); put(c, IK.ben, 8, 445); text(c, L(['Fit bones ({0})', 'Pussla in ({0})'], ny), 66, 447, { align: 'c', color: ny ? '#fff8ec' : '#9a90a8', shadow: ny ? '#2a1c1e' : null });
   yta(4, 440, 112, 22, pusslaIn);
   knapp(c, 120, 440, 110, 22, 0x4aa8a0); put(c, IK.mynt, 124, 444); text(c, L(['Till {0}', 'Kassan {0}'], Math.floor(S.museum.kassa)), 180, 447, { align: 'c', shadow: '#2a1c1e' });
   yta(120, 440, 110, 22, tomKassa);
-  nav([['spade', L(['Dig', 'Gräv']), () => gaTill('grav')], ['karta', L(['Map', 'Karta']), () => oppnaModal('karta')], ['museum', L(['Build', 'Bygg ut']), () => oppnaModal('bygg')], ['butik', L(['Shop', 'Butik']), () => oppnaButik('museum')]]);
+  nav([['grav', L(['Dig', 'Gräv']), () => gaTill('grav')], ['karta', L(['Map', 'Karta']), () => oppnaModal('karta')], ['museum', L(['Build', 'Bygg ut']), () => oppnaModal('bygg')], ['butik', L(['Shop', 'Butik']), () => oppnaButik('museum')]]);
 }
 
 // ---------- rutor ovanpå ----------
 function dimma(a = 0.6){ c.fillStyle = 'rgba(12,10,24,' + a + ')'; c.fillRect(0, 0, W, H); }
-function stang(x, y){ knapp(c, x, y, 16, 15, 0x8c3038); put(c, IK.kryss, x + 2, y + 1); yta(x - 6, y - 6, 28, 27, () => { T.modal = null; ljud('klick'); }, 1); }
-function ruta(x, y, w, h, titel){ dimma(); yta(0, 0, W, H, () => { T.modal = null; }, 1); yta(x, y, w, h, () => {}, 1); panel(c, x, y, w, h); text(c, titel, x + w / 2, y + 7, { align: 'c', color: '#f6d050', shadow: '#1c2240' }); stang(x + w - 21, y + 4); }
-function knappRad(x, y, w, h, s, bas, fn, o = {}){ knapp(c, x, y, w, h, bas, o); text(c, s, x + w / 2, y + Math.floor((h - 7) / 2), { align: 'c', shadow: '#1c2240', color: o.color || '#fff8ec' }); yta(x, y - 2, w, h + 4, fn, 1); }
+function stang(x, y){ knapp(c, x, y, 18, 17, 0xb03c44); put(c, IK.kryss, x + 3, y + 2); yta(x - 6, y - 6, 30, 29, () => { T.modal = null; ljud('klick'); }, 1); }
+// en stor ruta: panel med guldlist och en träskylt med rubriken
+function titelSkylt(s, cx, y, scale = 1){ const w = FONT.textW(s) * scale + 22, h = 8 * scale + 8, x = Math.round(cx - w / 2); fill(c, x + 1, y + h, w - 2, 2, 'rgba(10,8,20,0.5)');
+  fill(c, x, y, w, h, 0x2a1810); fill(c, x + 1, y + 1, w - 2, h - 2, 0x8e5a36); fill(c, x + 1, y + 1, w - 2, 1, 0xd8a068); fill(c, x + 1, y + h - 2, w - 2, 1, 0x54301e); for(let i = 4; i < h - 3; i += 4) for(let k = x + 4 + (i * 7) % 9; k < x + w - 10; k += 17) fill(c, k, y + i, 8, 1, 0x744628);
+  for(const nx of [x + 3, x + w - 5]){ fill(c, nx, y + h / 2 - 1, 2, 2, GUL[2]); fill(c, nx, y + h / 2 - 1, 1, 1, GUL[0]); } text(c, s, cx, y + 4 + (scale > 1 ? 1 : 0), { align: 'c', color: '#fff0b0', shadow: '#3a2014', scale }); }
+function ruta(x, y, w, h, titel){ dimma(); yta(0, 0, W, H, () => { T.modal = null; }, 1); yta(x, y, w, h, () => {}, 1); panel(c, x, y, w, h); titelSkylt(titel, x + w / 2, y - 5); stang(x + w - 22, y + 4); }
+// liten ruta med stor rubrik (belöningar och frågor)
+function firaRuta(x, y, w, h, titel){ yta(0, 0, W, H, () => {}, 1); panel(c, x, y, w, h); let sc = 2; if(FONT.textW(titel) * 2 + 22 > w - 4) sc = 1; titelSkylt(titel, x + w / 2, y - (sc > 1 ? 9 : 5), sc); }
+// guldstrålar bakom något som firas
+function stralar(cx, cy, r){ for(let i = 0; i < 12; i++){ const a = i * Math.PI / 6 + T.tid * 0.25; for(let d = 8; d < r; d += 1.5){ const b = d * 0.11; if(((d * 2) | 0) % 3 === 0) continue; for(let k = -b; k <= b; k += 1.4) fill(c, cx + Math.cos(a) * d - Math.sin(a) * k, cy + Math.sin(a) * d + Math.cos(a) * k, 1, 1, d < r * 0.55 ? 'rgba(246,208,80,0.5)' : 'rgba(216,160,48,0.32)'); } } }
+const BL = '#3a2418', BR = '#74503a', TE = '#1f6a64', MORK = { color: BL }, BRUN = { color: BR, lh: 10 };   // bläck på pergament
+function knappRad(x, y, w, h, s, bas, fn, o = {}){ knapp(c, x, y, w, h, bas, o); text(c, s, x + w / 2, y + Math.floor((h - 8) / 2), { align: 'c', shadow: '#1c2240', color: o.color || '#fff8ec' }); const th = Math.max(27, h + 4); yta(x, y + (h - th) / 2, w, th, fn, 1); }
+// prisknapp i mynt
+function prisKnapp(x, y, w, pris, kan){ knapp(c, x, y, w, 21, kan ? 0x3e9c92 : 0x8a7c80); put(c, IK.litetMynt, x + 5, y + 5); text(c, String(pris), x + w / 2 + 6, y + 6, { align: 'c', color: kan ? '#fff8ec' : '#e0d4d4', shadow: '#1c2240' }); }
+const klarMarke = (s, x, y, w) => { fill(c, x + 1, y + 2, w - 2, 17, 0xc8a468); fill(c, x + 2, y + 3, w - 4, 15, 0xe8d4a4); text(c, s, x + w / 2, y + 7, { align: 'c', color: TE }); };
 function ritaButik(){
-  ruta(6, 62, 222, 344, L(['Field Shop', 'Fältbutik']));
+  ruta(6, 66, 222, 340, L(['Field Shop', 'Fältbutik']));
   const flikar = [['verktyg', L(['Tools', 'Verktyg'])], ['app', L(['Treasure', 'Skatter'])]];
-  flikar.forEach(([id, s], i) => { const x = 12 + i * 106, vald = T.flik === id; knapp(c, x, 78, 102, 16, vald ? 0xe8a83a : 0x3c4a7a, { ned: vald }); text(c, s, x + 51, 82, { align: 'c', color: vald ? '#2a1c1e' : '#c8d0e8' }); yta(x, 76, 102, 20, () => { T.flik = id; ljud('klick'); if(id === 'app') P.h('butik_skatter'); }, 1); });
-  put(c, IK.mynt, 14, 100); text(c, String(S.mynt), 30, 104, { color: '#f6d050' });
+  flikar.forEach(([id, s], i) => { const x = 12 + i * 95, vald = T.flik === id; knapp(c, x, 78, 92, 18, vald ? 0xe8a83a : 0x4a5a90, { ned: vald }); text(c, s, x + 46, 83, { align: 'c', color: vald ? '#2a1c1e' : '#d8e0f4', shadow: vald ? null : '#1c2240' }); yta(x, 73, 93, 27, () => { T.flik = id; ljud('klick'); if(id === 'app') P.h('butik_skatter'); }, 1); });
+  put(c, IK.mynt, 13, 99); text(c, String(S.mynt), 31, 103, { color: '#f6d050' });
   if(T.flik === 'verktyg'){
-    text(c, L(['Coins come from the museum', 'Mynten tjänar du i museet']), 222, 104, { align: 'r', color: '#9aa4c8' });
+    text(c, L(['Coins come from the museum', 'Mynten tjänar du i museet']), 221, 103, { align: 'r', color: '#b8c4e8' });
     varor().forEach((v, i) => {
-      const y = 116 + i * 56;
-      fill(c, 10, y, 214, 52, NAT[3]); fill(c, 10, y, 214, 1, NAT[1]);
-      fill(c, 14, y + 5, 22, 22, NAT[4]); put(c, v.ik, 17, y + 8);
-      text(c, v.namn, 42, y + 5, { color: '#f6d050' });
-      FONT.para(c, v.text, 42, y + 16, 120, { color: '#dfe4f4', lh: 10 });
+      const y = 116 + i * 57;
+      kort(c, 11, y, 212, 53); nisch(c, 16, y + 6, 27, 27); put(c, v.ik, 16 + Math.round((27 - v.ik.width) / 2), y + 6 + Math.round((27 - v.ik.height) / 2));
+      text(c, v.namn, 49, y + 6, MORK); FONT.para(c, v.text, 49, y + 18, 110, BRUN);
       const kan = !v.klar && S.mynt >= v.pris;
-      knapp(c, 166, y + 16, 54, 20, v.klar ? 0x3a4a6a : kan ? 0x4aa8a0 : 0x6a5a6a);
-      if(v.klar) text(c, v.klar, 193, y + 22, { align: 'c', color: '#9aa4c8' });
-      else { put(c, IK.litetMynt, 171, y + 21); text(c, String(v.pris), 199, y + 22, { align: 'c', color: kan ? '#fff8ec' : '#c8b8c8', shadow: '#1c2240' }); }
-      yta(166, y + 14, 54, 24, () => kopMynt(v, y + 10), 1);
+      if(v.klar) klarMarke(v.klar, 164, y + 15, 54); else prisKnapp(164, y + 15, 54, v.pris, kan);
+      yta(164, y + 12, 54, 27, () => kopMynt(v, y + 10), 1);
     });
   } else {
-    const lista = appVaror();
+    const lista = appVaror(), rader = lista.map(k => FONT.wrap(L(P.PRODUKTER[k].text), 112).length), beh = rader.map(n => 19 + n * 9), lucka = Math.max(1, Math.min(4, Math.floor((264 - beh.reduce((s, h) => s + Math.max(h, 38), 0)) / Math.max(1, lista.length))));
+    let y = 115;
+    if(k_tid()) text(c, L(['Starter offer ends in {0}', 'Starterbjudandet slutar om {0}'], k_tid()), 221, 103, { align: 'r', color: '#ffc090' });
     lista.forEach((k, i) => {
-      const p = P.PRODUKTER[k], y = 114 + i * 44;
-      fill(c, 10, y, 214, 41, k === 'faltvaska' ? 0x4a3a28 : NAT[3]); fill(c, 10, y, 214, 1, k === 'faltvaska' ? GUL[2] : NAT[1]);
-      const ik = { faltvaska: IK.stalhacka, spadkorg: IK.korg, dubbla: IK.spade, myntkista: IK.mynt, expedition: IK.pensel, bonevale: IK.stjarna }[k];
-      fill(c, 14, y + 4, 22, 22, NAT[4]); put(c, ik, 17, y + 7);
-      text(c, L(p.namn), 42, y + 4, { color: '#f6d050' });
-      if(p.marke){ const ms = L(p.marke), mw = FONT.textW(ms) + 6, mx = 42 + FONT.textW(L(p.namn)) + 5; if(mx + mw < 160){ fill(c, mx, y + 3, mw, 9, 0xc8443a); text(c, ms, mx + 3, y + 4, { color: '#fff8ec' }); } }
-      FONT.para(c, L(p.text), 42, y + 15, 118, { color: '#dfe4f4', lh: 9 });
-      knappRad(164, y + 11, 56, 20, T.svar === 'vantar' ? '…' : P.prisText(k), 0xe8783c, () => kopApp(k, 'butik'));
+      const p = P.PRODUKTER[k], h = Math.max(beh[i], 38);
+      kort(c, 11, y, 212, h, k === 'faltvaska' || k === 'bonevale' ? 'guld' : 'vanlig');
+      const ik = { faltvaska: IK.vaska, spadkorg: IK.korg, dubbla: IK.spade, myntkista: IK.kista, expedition: IK.expedition, bonevale: IK.dal }[k];
+      nisch(c, 15, y + 5, 25, 25); put(c, ik, 15 + Math.round((25 - ik.width) / 2), y + 5 + Math.round((25 - ik.height) / 2));
+      text(c, L(p.namn), 46, y + 5, MORK);
+      if(p.marke){ const ms = L(p.marke), mw = FONT.textW(ms) + 6, mx = 46 + FONT.textW(L(p.namn)) + 5; if(mx + mw < 162){ fill(c, mx, y + 3, mw, 11, 0x8c2636); fill(c, mx, y + 3, mw, 10, 0xc8443a); text(c, ms, mx + 3, y + 5, { color: '#fff8ec' }); } }
+      FONT.para(c, L(p.text), 46, y + 16, 112, { color: BR, lh: 9 });
+      knappRad(162, y + Math.floor((h - 21) / 2), 56, 21, T.svar === 'vantar' ? '…' : P.prisText(k), 0xe8783c, () => kopApp(k, 'butik'));
+      y += h + lucka;
     });
-    if(k_tid()) text(c, L(['Starter offer ends in {0}', 'Starterbjudandet slutar om {0}'], k_tid()), 117, 114 + lista.length * 44 + 2, { align: 'c', color: '#ffb08a' });
-    knappRad(56, 380, 122, 18, L(['Restore purchases', 'Återställ köp']), 0x3c4a7a, async () => { const n = await P.aterstall(false); tips(n === 'web' ? L(['Purchases work in the iPhone app.', 'Köp fungerar i iPhone-appen.']) : typeof n === 'number' ? L(['Restored: {0}', 'Återställda: {0}'], n) : L(['Could not reach the App Store.', 'Kunde inte nå App Store.'])); });
+    knappRad(50, 382, 134, 18, L(['Restore purchases', 'Återställ köp']), 0x4a5a90, async () => { const n = await P.aterstall(false); tips(n === 'web' ? L(['Purchases work in the iPhone app.', 'Köp fungerar i iPhone-appen.']) : typeof n === 'number' ? L(['Restored: {0}', 'Återställda: {0}'], n) : L(['Could not reach the App Store.', 'Kunde inte nå App Store.'])); });
   }
 }
 const k_tid = () => { if(!erbjudandeAktivt()) return null; const ms = 72 * 3600e3 - (Date.now() - S.kop.erbj.t), h = Math.floor(ms / 3600e3), m = Math.floor(ms / 60e3) % 60; return h + ':' + String(m).padStart(2, '0'); };
 function ritaKarta(){
-  ruta(12, 78, 210, 300, 'Bonevale');
+  ruta(7, 66, 220, 340, 'Bonevale');
   PLATSER.forEach((p, i) => {
-    const y = 96 + i * 52, op = oppen(p.id), har = S.platsId === p.id;
-    fill(c, 16, y, 202, 48, op ? (har ? 0x3c5a6a : 0x34485e) : NAT[3]); fill(c, 16, y, 202, 1, NAT[1]);
-    text(c, L(p.namn), 22, y + 5, { color: op ? '#fff0a0' : '#c8d0e8' });
-    if(op){
-      const dj = p.djur; text(c, djurNamn(dj) + '  ' + antalBen(dj) + '/8' + (S.museum.hela[dj] ? ' ★' : ''), 22, y + 17, { color: '#9cd8d0' });
-      if(S.gravning[p.id]) text(c, L(['Dig {0}', 'Grop {0}'], S.gravning[p.id].nr) + (S.gravning[p.id].klar ? ' · ' + L(['empty', 'tömd']) : ''), 22, y + 29, { color: '#9aa4c8' });
-      knappRad(134, y + 6, 78, 16, har && S.vy === 'grav' ? L(['Here', 'Här']) : L(['Dig here', 'Gräv här']), 0x4aa8a0, () => gaTillPlats(p.id));
-      if(S.gravning[p.id] && S.guide.klar) knappRad(134, y + 27, 78, 15, L(['New dig', 'Ny utgrävning']), 0x55669c, () => nyUtgravning(p.id));
+    const y = 85 + i * 61, op = oppen(p.id), har = S.platsId === p.id;
+    kort(c, 12, y, 210, 57, op ? (har ? 'guld' : 'vanlig') : 'last'); put(c, G.vinjett(p.id, !op), 16, y + 6);
+    if(op){ const dj = p.djur;
+      text(c, L(p.namn), 68, y + 6, MORK);
+      if(S.gravning[p.id]) text(c, L(['Dig {0}', 'Grop {0}'], S.gravning[p.id].nr) + (S.gravning[p.id].klar ? ' · ' + L(['empty', 'tömd']) : ''), 216, y + 6, { align: 'r', color: BR });
+      text(c, djurNamn(dj) + ' ' + antalBen(dj) + '/8', 68, y + 18, { color: TE }); if(S.museum.hela[dj]) put(c, IK.stjarna, 70 + FONT.textW(djurNamn(dj) + ' ' + antalBen(dj) + '/8'), y + 14);
+      const tva = S.gravning[p.id] && S.guide.klar, bw = tva ? 72 : 148;
+      knappRad(68, y + 31, bw, 20, har && S.vy === 'grav' ? L(['Here', 'Här']) : L(['Dig here', 'Gräv här']), 0x3e9c92, () => gaTillPlats(p.id));
+      if(tva) knappRad(144, y + 31, 73, 20, L(['New dig', 'Ny utgrävning']), 0x55669c, () => nyUtgravning(p.id));
     } else {
-      put(c, IK.las, 204, y + 5);
-      text(c, p.snart ? L(['A new site in a coming update', 'Ny plats i en kommande uppdatering']) : L(['Needs {0} stars (you have {1})', 'Kräver {0} stjärnor (du har {1})'], p.krav, stjarnor()), 22, y + 19, { color: '#9aa4c8' });
+      put(c, IK.las, 205, y + 5); text(c, L(p.namn), 68, y + 9, { color: '#241c34' });
+      FONT.para(c, p.snart ? L(['A new site in a coming update', 'Ny plats i en kommande uppdatering']) : L(['Needs {0} stars (you have {1})', 'Kräver {0} stjärnor (du har {1})'], p.krav, stjarnor()), 68, y + 23, 146, { color: '#3c3450', lh: 10 });
     }
   });
-  text(c, L(['You get stars for bones in the museum.', 'Stjärnor får du för ben i museet.']), 117, 364, { align: 'c', color: '#9aa4c8' });
+  text(c, L(['You get stars for bones in the museum.', 'Stjärnor får du för ben i museet.']), 117, 392, { align: 'c', color: '#b8c4e8' });
 }
 function ritaBygg(){
-  ruta(8, 78, 218, 300, L(['Build the museum', 'Bygg ut museet']));
-  put(c, IK.mynt, 14, 96); text(c, String(S.mynt), 30, 100, { color: '#f6d050' });
+  ruta(7, 78, 220, 312, L(['Build the museum', 'Bygg ut museet']));
+  put(c, IK.mynt, 14, 90); text(c, String(S.mynt), 32, 94, { color: '#f6d050' });
   Object.entries(UTBYGG).forEach(([k, U], i) => {
-    const y = 112 + i * 62, n = ub(k), max = n >= U.pris.length, pris = U.pris[n];
-    fill(c, 12, y, 210, 58, NAT[3]); fill(c, 12, y, 210, 1, NAT[1]);
-    text(c, L(U.namn), 18, y + 5, { color: '#f6d050' });
-    for(let l = 0; l < U.pris.length; l++) fill(c, 18 + l * 9, y + 16, 7, 4, l < n ? GUL[1] : NAT[4]);
-    FONT.para(c, L(U.text), 18, y + 25, 136, { color: '#dfe4f4', lh: 10 });
-    const kan = !max && S.mynt >= pris;
-    knapp(c, 160, y + 18, 58, 20, max ? 0x3a4a6a : kan ? 0x4aa8a0 : 0x6a5a6a);
-    if(max) text(c, L(['Max', 'Max']), 189, y + 24, { align: 'c', color: '#9aa4c8' });
-    else { put(c, IK.litetMynt, 164, y + 23); text(c, String(pris), 193, y + 24, { align: 'c', color: kan ? '#fff8ec' : '#c8b8c8', shadow: '#1c2240' }); }
-    yta(160, y + 16, 58, 24, () => bygg(k), 1);
+    const y = 109 + i * 65, n = ub(k), max = n >= U.pris.length, pris = U.pris[n], ik = { skyltar: IK.affisch, kassa: IK.kassa, guide: IK.guide, souvenir: IK.gose }[k];
+    kort(c, 12, y, 210, 61); nisch(c, 17, y + 7, 28, 28); put(c, ik, 22, y + 12);
+    text(c, L(U.namn), 51, y + 7, MORK);
+    for(let l = 0; l < U.pris.length; l++){ fill(c, 51 + l * 10, y + 18, 8, 5, 0x6a4630); fill(c, 52 + l * 10, y + 19, 6, 3, l < n ? GUL[2] : 0xc8b088); if(l < n) fill(c, 52 + l * 10, y + 19, 6, 1, GUL[0]); }
+    FONT.para(c, L(U.text), 51, y + 28, 106, BRUN);
+    if(max) klarMarke(L(['Max', 'Max']), 161, y + 19, 56); else prisKnapp(161, y + 19, 56, pris, S.mynt >= pris);
+    yta(161, y + 16, 56, 27, () => bygg(k), 1);
   });
-  text(c, L(['Entry {0} · till holds {1}', 'Entré {0} · kassan rymmer {1}'], entre(), kassaMax()), 117, 362, { align: 'c', color: '#9cd8d0' });
+  text(c, L(['Entry {0} · till holds {1}', 'Entré {0} · kassan rymmer {1}'], entre(), kassaMax()), 117, 374, { align: 'c', color: '#9ce0d4' });
 }
 let menyRader = [];
 function ritaMeny(){
@@ -612,70 +623,69 @@ function ritaMeny(){
     [L(['Restore purchases', 'Återställ köp']), async () => { const n = await P.aterstall(false); tips(n === 'web' ? L(['Purchases work in the iPhone app.', 'Köp fungerar i iPhone-appen.']) : typeof n === 'number' ? L(['Restored: {0}', 'Återställda: {0}'], n) : L(['Could not reach the App Store.', 'Kunde inte nå App Store.'])); T.modal = null; }],
     [L(['Privacy', 'Integritet']), () => P.oppna(P.integritetUrl())],
   ];
-  ruta(22, 70, 190, 316, L(['Menu', 'Meny']));
-  menyRader.forEach(([s, fn], i) => knappRad(32, 90 + i * 28, 170, 22, s, i < 4 ? 0x3c4a7a : 0x55669c, () => { ljud('klick'); fn(); }));
-  text(c, 'v' + VERSION_TEXT, 117, 376, { align: 'c', color: '#6a74a0' });
+  ruta(20, 66, 194, 334, L(['Menu', 'Meny']));
+  menyRader.forEach(([s, fn], i) => knappRad(32, 90 + i * 29, 170, 24, s, i < 4 ? 0x3e8c88 : 0x55669c, () => { ljud('klick'); fn(); }));
+  text(c, 'v' + VERSION_TEXT, 117, 385, { align: 'c', color: '#9aa8d8' });
 }
 function ritaFler(){
-  ruta(16, 70, 202, 330, L(['More games', 'Fler spel']));
+  ruta(13, 66, 208, 336, L(['More games', 'Fler spel']));
   const l = P.flerSpel().slice(0, 9);
-  l.forEach((a, i) => { const y = 90 + i * 33; fill(c, 20, y, 194, 30, NAT[3]); fill(c, 20, y, 194, 1, NAT[1]);
-    const ik = P.flerIkon(a); if(ik) put(c, ik, 24, y + 4); else { fill(c, 24, y + 4, 22, 22, NAT[4]); put(c, IK.stjarna, 28, y + 8); }
-    text(c, String(a.namn).slice(0, 30), 52, y + 11, { color: '#fff8ec' }); yta(20, y, 194, 30, () => P.oppnaSpel(a), 1); });
+  l.forEach((a, i) => { const y = 88 + i * 34; kort(c, 20, y, 194, 31);
+    const ik = P.flerIkon(a); nisch(c, 24, y + 3, 24, 24); if(ik) put(c, ik, 25, y + 4); else put(c, IK.stjarna, 29, y + 8);
+    text(c, String(a.namn).slice(0, 30), 54, y + 11, MORK); yta(20, y, 194, 30, () => P.oppnaSpel(a), 1); });
 }
 function ritaHel(){
-  dimma(0.5); yta(0, 0, W, H, () => {}, 1);
-  const dj = T.helDjur || S.museum.sal;
-  panel(c, 20, 146, 194, 130); text(c, L(['{0} is complete!', '{0} är hel!'], djurNamn(dj)), 117, 160, { align: 'c', color: '#f6d050', scale: 2, outline: '#1c2240' });
-  FONT.para(c, L(['Visitors flock to see it, the entry fee goes up and you get two more stars.', 'Besökarna strömmar till, entrén höjs och du får två stjärnor till.']), 32, 190, 170, { color: '#dfe4f4', lh: 10 });
-  for(let i = 0; i < 3; i++) put(c, IK.stjarna, 94 + i * 16, 222);
-  knappRad(72, 246, 90, 20, L(['Wonderful!', 'Härligt!']), 0x4aa8a0, () => { T.modal = null; ljud('kop'); P.gladtOgonblick('skelett', speldagar()); });
+  dimma(0.62); const dj = T.helDjur || S.museum.sal;
+  stralar(117, 96, 80); const D = DJUR_AV[dj], B = skelett(dj); for(const [, fn] of D.ordning) put(c, B.ben[fn], 14, 34);
+  firaRuta(16, 174, 202, 122, L(['{0} is complete!', '{0} är hel!'], djurNamn(dj)));
+  FONT.para(c, L(['Visitors flock to see it, the entry fee goes up and you get two more stars.', 'Besökarna strömmar till, entrén höjs och du får två stjärnor till.']), 30, 196, 174, { color: '#dfe4f4', lh: 10 });
+  for(let i = 0; i < 3; i++) put(c, IK.stjarna, 91 + i * 19, 234 - Math.round(Math.abs(Math.sin(T.tid * 3 + i * 0.7)) * 3));
+  knappRad(62, 262, 110, 24, L(['Wonderful!', 'Härligt!']), 0x4aa8a0, () => { T.modal = null; ljud('kop'); P.gladtOgonblick('skelett', speldagar()); });
 }
 function ritaOppnad(){
-  dimma(0.5); yta(0, 0, W, H, () => {}, 1);
-  const p = PLATS[T.nyPlats];
-  panel(c, 20, 140, 194, 140); text(c, L(['New dig site!', 'Ny grävplats!']), 117, 152, { align: 'c', color: '#f6d050', scale: 2, outline: '#1c2240' });
-  text(c, L(p.namn), 117, 178, { align: 'c', color: '#fff0a0' });
-  FONT.para(c, L(['Ruth has found a map. Bones of a {0} are said to lie here.', 'Ruth har hittat en karta. Här ska det ligga ben av en {0}.'], djurNamn(p.djur)), 32, 194, 170, { color: '#dfe4f4', lh: 10 });
-  knappRad(30, 248, 84, 20, L(['Later', 'Senare']), 0x55669c, () => { T.nyPlats = null; T.modal = null; });
-  knappRad(120, 248, 84, 20, L(['Go there', 'Åk dit']), 0x4aa8a0, () => { const id = T.nyPlats; T.nyPlats = null; gaTillPlats(id); });
+  dimma(0.55); const p = PLATS[T.nyPlats];
+  firaRuta(16, 122, 202, 172, L(['New dig site!', 'Ny grävplats!'])); put(c, G.vy(p.id), 24, 142);
+  text(c, L(p.namn), 117, 210, { align: 'c', color: '#fff0a0', shadow: '#1c2240' });
+  FONT.para(c, L(['Ruth has found a map. Bones of a {0} are said to lie here.', 'Ruth har hittat en karta. Här ska det ligga ben av en {0}.'], djurNamn(p.djur)), 30, 224, 174, { color: '#dfe4f4', lh: 10 });
+  knappRad(26, 262, 88, 23, L(['Later', 'Senare']), 0x55669c, () => { T.nyPlats = null; T.modal = null; });
+  knappRad(120, 262, 88, 23, L(['Go there', 'Åk dit']), 0x4aa8a0, () => { const id = T.nyPlats; T.nyPlats = null; gaTillPlats(id); });
 }
 function ritaGava(){
-  dimma(0.55); yta(0, 0, W, H, () => {}, 1);
-  const g = T.dagGava; if(!g){ T.modal = null; return; }
-  panel(c, 16, 140, 202, 170); text(c, L(['Find of the day', 'Dagens fynd']), 117, 150, { align: 'c', color: '#f6d050', scale: 2, outline: '#1c2240' });
-  for(let i = 1; i <= 7; i++){ const x = 24 + (i - 1) * 27, y = 176, nu = i === g.dag, tagen = i < g.dag; fill(c, x, y, 24, 30, nu ? 0x4aa8a0 : tagen ? 0x3a4a6a : NAT[3]); text(c, String(i), x + 12, y + 3, { align: 'c', color: nu ? '#fff8ec' : '#9aa4c8' }); put(c, i === 7 ? IK.stjarna : IK.spade, x + 4, y + 13); }
-  text(c, L(['Day {0}: {1} shovels and {2} coins', 'Dag {0}: {1} spadar och {2} mynt'], g.dag, g.spadar, g.mynt), 117, 216, { align: 'c', color: '#fff0a0' });
+  dimma(0.55);
+  const g = T.dagGava; if(!g){ yta(0, 0, W, H, () => {}, 1); T.modal = null; return; }
+  firaRuta(14, 140, 206, 168, L(['Find of the day', 'Dagens fynd']));
+  for(let i = 1; i <= 7; i++){ const x = 21 + (i - 1) * 28, y = 168 - (i === g.dag ? 2 : 0), nu = i === g.dag, tagen = i < g.dag; kort(c, x, y, 25, 38, nu ? 'guld' : tagen ? 'last' : 'vanlig'); text(c, String(i), x + 13, y + 4, { align: 'c', color: tagen ? '#4a4260' : BL }); put(c, i === 7 ? IK.kista : IK.spade, x + (i === 7 ? 4 : 5), y + 15);
+    if(tagen){ for(const [a, b] of [[0, 0], [1, 1], [2, 2], [3, 1], [4, 0], [5, -1], [6, -2], [7, -3]]) fill(c, x + 9 + a, y + 24 + b, 2, 3, 0x9cf0a0); } }
+  text(c, L(['Day {0}: {1} shovels and {2} coins', 'Dag {0}: {1} spadar och {2} mynt'], g.dag, g.spadar, g.mynt), 117, 218, { align: 'c', color: '#fff0a0' });
   if(S.dag.svit > 1) text(c, L(['{0} days in a row!', '{0} dagar i rad!'], S.dag.svit), 117, 232, { align: 'c', color: '#9cd8d0' });
-  knappRad(62, 270, 110, 22, L(['Collect', 'Hämta']), 0xe8783c, hamtaGava, { ram: true });
+  knappRad(52, 262, 130, 26, L(['Collect', 'Hämta']), 0xe8783c, hamtaGava, { ram: true });
 }
 function ritaErbj(){
-  dimma(0.55); yta(0, 0, W, H, () => {}, 1);
-  const p = P.PRODUKTER.faltvaska;
-  panel(c, 18, 130, 198, 190); text(c, L(p.namn), 117, 142, { align: 'c', color: '#f6d050', scale: 2, outline: '#1c2240' });
-  put(c, IK.stalhacka, 76, 172); put(c, IK.spade, 108, 172); put(c, IK.mynt, 140, 172);
-  FONT.para(c, L(['A thank-you from Ruth for your first bones: a steel pick, 30 shovels and 1,000 coins. Only once, for 72 hours.', 'Ett tack från Ruth för dina första ben: en stålhacka, 30 spadar och 1 000 mynt. Bara en gång, i 72 timmar.']), 30, 196, 174, { color: '#dfe4f4', lh: 10 });
-  knappRad(30, 284, 80, 22, L(['No thanks', 'Nej tack']), 0x55669c, () => { T.modal = null; });
-  knappRad(118, 284, 86, 22, T.svar === 'vantar' ? '…' : P.prisText('faltvaska'), 0xe8783c, () => kopApp('faltvaska', 'startpaket'), { ram: true });
+  dimma(0.55); const p = P.PRODUKTER.faltvaska;
+  firaRuta(16, 126, 202, 188, L(p.namn));
+  [[IK.stalhacka, '+1'], [IK.spade, '+30'], [IK.mynt, '+1000']].forEach(([ik, s], i) => { const x = 40 + i * 53; kort(c, x, 156, 48, 44, 'guld'); put(c, ik, x + 24 - Math.round(ik.width / 2), 164); text(c, s, x + 24, 186, { align: 'c', color: BL }); });
+  FONT.para(c, L(['A thank-you from Ruth for your first bones: a steel pick, 30 shovels and 1,000 coins. Only once, for 72 hours.', 'Ett tack från Ruth för dina första ben: en stålhacka, 30 spadar och 1 000 mynt. Bara en gång, i 72 timmar.']), 28, 210, 178, { color: '#dfe4f4', lh: 10 });
+  knappRad(26, 278, 84, 25, L(['No thanks', 'Nej tack']), 0x55669c, () => { T.modal = null; });
+  knappRad(118, 278, 90, 25, T.svar === 'vantar' ? '…' : P.prisText('faltvaska'), 0xe8783c, () => kopApp('faltvaska', 'startpaket'), { ram: true });
 }
 function ritaSlut(){
   ruta(16, 150, 202, 196, L(['Out of shovels', 'Spadarna är slut']));
   const kvar = Math.max(0, spadSek() - Math.floor((Date.now() - S.spadT) / 1000));
   FONT.para(c, L(['A new shovel in {0}. Or get more right away:', 'En ny spade om {0}. Eller skaffa fler direkt:'], Math.floor(kvar / 60) + ':' + String(kvar % 60).padStart(2, '0')), 26, 172, 182, { color: '#dfe4f4', lh: 10 });
   const kan = S.mynt >= 20;
-  fill(c, 22, 196, 190, 40, NAT[3]); put(c, IK.korg, 26, 205); text(c, L(['10 shovels', '10 spadar']), 46, 204, { color: '#f6d050' }); text(c, L(['for coins', 'för mynt']), 46, 216, { color: '#9aa4c8' });
-  knapp(c, 150, 205, 56, 20, kan ? 0x4aa8a0 : 0x6a5a6a); put(c, IK.litetMynt, 155, 210); text(c, '20', 184, 211, { align: 'c', shadow: '#1c2240' });
-  yta(150, 203, 56, 24, () => { if(!kan){ ljud('klonk'); return; } S.mynt -= 20; S.spadar += 10; ljud('kop'); T.modal = null; }, 1);
-  fill(c, 22, 240, 190, 40, 0x4a3a28); put(c, IK.korg, 26, 249); text(c, L(P.PRODUKTER.spadkorg.namn) + ' ×60', 46, 248, { color: '#f6d050' }); text(c, L(['60 shovels', '60 spadar']), 46, 260, { color: '#9aa4c8' });
-  knappRad(150, 249, 56, 20, T.svar === 'vantar' ? '…' : P.prisText('spadkorg'), 0xe8783c, () => kopApp('spadkorg', 'slut_pa_spadar'));
-  knappRad(62, 300, 110, 20, L(['I will wait', 'Jag väntar']), 0x55669c, () => { T.modal = null; });
+  kort(c, 22, 196, 190, 40); nisch(c, 27, 203, 25, 25); put(c, IK.spade, 31, 207); text(c, L(['10 shovels', '10 spadar']), 58, 204, MORK); text(c, L(['for coins', 'för mynt']), 58, 216, { color: BR });
+  prisKnapp(150, 205, 56, 20, kan);
+  yta(150, 202, 56, 27, () => { if(!kan){ ljud('klonk'); return; } S.mynt -= 20; S.spadar += 10; ljud('kop'); T.modal = null; }, 1);
+  kort(c, 22, 241, 190, 40, 'guld'); nisch(c, 27, 248, 25, 25); put(c, IK.korg, 31, 252); text(c, L(P.PRODUKTER.spadkorg.namn) + ' ×60', 58, 249, MORK); text(c, L(['60 shovels', '60 spadar']), 58, 261, { color: BR });
+  knappRad(150, 250, 56, 21, T.svar === 'vantar' ? '…' : P.prisText('spadkorg'), 0xe8783c, () => kopApp('spadkorg', 'slut_pa_spadar'));
+  knappRad(57, 304, 120, 24, L(['I will wait', 'Jag väntar']), 0x55669c, () => { T.modal = null; });
 }
 function ritaNotis(){
-  dimma(0.55); yta(0, 0, W, H, () => {}, 1);
-  panel(c, 20, 160, 194, 140); text(c, L(['A reminder?', 'En påminnelse?']), 117, 172, { align: 'c', color: '#f6d050', scale: 2, outline: '#1c2240' });
-  FONT.para(c, L(['Ruth can tell you when your shovels are full and the till needs emptying. At most twice a day.', 'Ruth kan säga till när spadarna är fulla och kassan behöver tömmas. Högst två gånger om dagen.']), 32, 196, 170, { color: '#dfe4f4', lh: 10 });
-  knappRad(30, 266, 84, 20, L(['No thanks', 'Nej tack']), 0x55669c, () => { P.nejNotis(); T.modal = null; });
-  knappRad(120, 266, 84, 20, L(['Yes please', 'Ja tack']), 0x4aa8a0, () => { P.fragaNotis(); T.modal = null; });
+  dimma(0.55);
+  firaRuta(16, 156, 202, 142, L(['A reminder?', 'En påminnelse?'])); put(c, G.RUTH_BILD, 26, 184);
+  FONT.para(c, L(['Ruth can tell you when your shovels are full and the till needs emptying. At most twice a day.', 'Ruth kan säga till när spadarna är fulla och kassan behöver tömmas. Högst två gånger om dagen.']), 66, 182, 142, { color: '#dfe4f4', lh: 10 });
+  knappRad(26, 263, 88, 24, L(['No thanks', 'Nej tack']), 0x55669c, () => { P.nejNotis(); T.modal = null; });
+  knappRad(120, 263, 88, 24, L(['Yes please', 'Ja tack']), 0x4aa8a0, () => { P.fragaNotis(); T.modal = null; });
 }
 
 // ---------- Ruth pratar: guiden eller ett tips ----------
@@ -691,7 +701,7 @@ function ritaPrat(){
     } else dimma(0.62);
   }
   if(S.vy === 'grav'){ figur(c, RUTH_PEKA, 22, 186); bubbla(c, 30, 142, 176, s, 32); }
-  else { figur(c, RUTH_MUS, 212, 374); put(c, G.disk, 184, 350); bubbla(c, 46, 326, 182, s, 200); }
+  else { figur(c, RUTH_MUS, 212, 374); ritaDisk(); bubbla(c, 46, 326, 182, s, 200); }
   if(g){
     const hs = L(['Skip', 'Hoppa över']), hw = FONT.textW(hs) + 10;
     knapp(c, W - hw - 2, 86, hw, 13, 0x3c4a7a); text(c, hs, W - hw / 2 - 2, 89, { align: 'c', color: '#c8d0e8' }); yta(W - hw - 6, 82, hw + 8, 21, () => { S.guide.klar = true; ljud('klick'); P.h('intro_hoppad'); if(!S.dag.senast){ S.dag.senast = idag(); S.dag.svit = 1; } }, 2);
