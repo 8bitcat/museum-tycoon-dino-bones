@@ -36,7 +36,7 @@ Inget arbete pågår. Inget väntar i byggkön eller på grafikkortet.
 - Carl bör lyssna på musiken i TestFlight-bygget (APPLE-FEL C, status 0-fällan). Koden tål status 0.
 - Effekten `hacka` är 0,08 s lång. Gör om den med `tools/ljud` (se README där) om den låter tunn.
 - Kompislistan har inget gränssnitt i 1.0 (servern stöder den). Den kan komma i 1.1.
-- Självuppdateringen saknar `app/paket.mjs`. Kopiera den från heroes-tycoon när det första OTA-paketet behövs.
+- Självuppdateringen är förberedd (`app/paket.mjs` och `tools/slapp.mjs`), se «Omritningen 2026-12-22».
 
 ## Bevis
 - Genomspelning: `node spel/testa.cjs [--lang de]` gav inga konsolfel på sv och de.
@@ -46,7 +46,10 @@ Inget arbete pågår. Inget väntar i byggkön eller på grafikkortet.
 ## Omritningen 2026-12-22
 - Klar och ihopslagen till master (grenen `omritning`), men inte pushad till GitHub. Bygge 2 av 1.0 är VALID och IN_BETA_TESTING, och Carl är INSTALLED. Inskicket har kvar bygge 1.
 - **När 1.0 är godkänd:**
-  1. Skicka ut omritningen som självuppdatering. `app/paket.mjs` saknas, så kopiera den från heroes-tycoon först.
+  1. Skicka ut omritningen som självuppdatering med ett kommando: `node tools/slapp.mjs 1.0.1 "All grafik är omritad"`.
+     Kommandot stannar av sig självt om 1.0 inte är READY_FOR_SALE, om en version väntar på granskning, om grenen inte är master eller om något är ocommittat. Annars byggs paketet, `version.json` skrivs, och allt committas, taggas och pushas till GitHub Pages.
+     Pushen tar med alla lokala commits på master. Spärrarna är skrivna men inte provkörda, eftersom kommandot publicerar om de släpper igenom. Kolla läget med `node asc/asc-app.mjs koll` först.
+     Provpaketet 1.0.1 är byggt och startar (22 dec): `node app/paket.mjs --prova 1.0.1`, som inte publicerar något.
   2. Gör en ny appversion med nya App Store-bilder (`node tools/storebilder.cjs`) och den nya appikonen. En självuppdatering kan inte byta dem.
 - Bilder: `bash tools/omritning/kor.sh [språk]`. Tornsidan: `python tools/omritning/sida.py "<läge>"`. Före-bilderna finns bara i `tools/out/` (utanför git) och på tornsidan.
 - Grafikens moduler: `bas.js`, `ikoner.js`, `figurer.js`, `landskap.js`, `mark.js`, `sal.js`, `djur.js`. `grafik.js` samlar dem.
