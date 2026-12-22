@@ -24,7 +24,7 @@ const LAGE = () => {
   return idag;
 };
 // före varje bild: inga rutor, inga tips, inga flygande saker
-const lugn = (p) => p.evaluate(() => { const T = window.SPEL.T; T.modal = null; T.tips = null; T.stor = null; T.nyPlats = null; T.helDjur = null; T.placera = []; T.flyg = []; T.dagGava = null; });
+const lugn = (p) => p.evaluate(() => { const T = window.SPEL.T; T.modal = null; T.tips = null; T.stor = null; T.nyPlats = null; T.helDjur = null; T.placera = []; T.flyg = []; T.texter = []; T.dagGava = null; });
 // gräv fram fynden på platsen: ben helt framme (utom ett som bara glittrar), jorden runt delvis bortgrävd
 const gravFram = (p, plats, antal) => p.evaluate(([plats, antal]) => {
   const s = window.SPEL.S(); s.platsId = plats; s.vy = 'grav'; s.oppnade[plats] = true;
@@ -79,7 +79,7 @@ const srv = http.createServer((q, s) => {
     });
     const mapp = IAP ? path.join(ROOT, 'app', 'store', 'iap') : path.join(ROOT, 'app', 'store', 'skarmbilder', lang);
     fs.mkdirSync(mapp, { recursive: true });
-    const ta = async (n) => { await p.waitForTimeout(350); await p.screenshot({ path: path.join(mapp, `${enh}-${n}.png`) }); };
+    const ta = async (n) => { await p.waitForTimeout(350); await p.evaluate(() => new Promise(r => { const T = window.SPEL.T; T.texter = []; T.besok = T.besok.filter(b => b.lage !== "in"); requestAnimationFrame(() => requestAnimationFrame(r)); })); await p.screenshot({ path: path.join(mapp, `${enh}-${n}.png`) }); };
     // platserna skapas av spelet när man åker dit (S.gravning[id] = nyPlats)
     const aka = async (plats) => { await p.evaluate((pl) => { const s = window.SPEL.S(); s.platsId = pl; s.vy = 'museum'; }, plats); await p.evaluate(() => window.SPEL.T); };
     if (IAP) {

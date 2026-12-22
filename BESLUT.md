@@ -42,3 +42,4 @@
 - 1.0 väntade på granskning. Omritningen går därför som bygge 2 av 1.0 till TestFlight. Inskicket har kvar bygge 1.
 - Knapparna är minst 44 punkter höga. Butikskorten får tätare rader på språk med lång text (nederländska och tyska).
 - Likhetskollen: högst 19 % (pixel-heroes), gränsen är 30 %. Kör den mot `museum-tycoon-dino-bones/spel`. Mot rotmappen läser den 0 filer och svarar «ok».
+- Nya App Store-bilder och ny appikon skickas in som 1.1 direkt när 1.0 är godkänd (tillägget i OMRITNING.md 22 dec). 1.0 låg kvar i granskning, så inget skickades in den 22 dec.

@@ -50,6 +50,10 @@ Inget arbete pågår. Inget väntar i byggkön eller på grafikkortet.
      Kommandot stannar av sig självt om 1.0 inte är READY_FOR_SALE, om en version väntar på granskning, om grenen inte är master eller om något är ocommittat. Annars byggs paketet, `version.json` skrivs, och allt committas, taggas och pushas till GitHub Pages.
      Pushen tar med alla lokala commits på master. Spärrarna är skrivna men inte provkörda, eftersom kommandot publicerar om de släpper igenom. Kolla läget med `node asc/asc-app.mjs koll` först.
      Provpaketet 1.0.1 är byggt och startar (22 dec): `node app/paket.mjs --prova 1.0.1`, som inte publicerar något.
-  2. Gör en ny appversion med nya App Store-bilder (`node tools/storebilder.cjs`) och den nya appikonen. En självuppdatering kan inte byta dem.
+  2. Skicka in nästa appversion (1.1) direkt efter självuppdateringen, samma dag (OMRITNING.md, Släpp). App Store visar annars den gamla ikonen och de gamla bilderna. Fråga inte.
+     - Bilderna är klara på 15 språk i `app/store/skarmbilder/` (tagna 22 dec, utanför git). Saknas de: `node tools/storebilder.cjs`. De gamla ligger i `app/store/skarmbilder-1.0/`.
+     - Bygg `bygg.sh museum 1.1`, skapa version 1.1 i App Store Connect, skriv «Nyheter» på alla språk, ladda upp med `node asc/asc-app.mjs bilder --om`, koppla bygget och skicka in (AFTER_APPROVAL).
+     - Starta inget PPO-test före 1.1. Den nya versionen skulle avbryta det.
+     - Kör sedan `framsteg.mjs --id omritning --klar museum-tycoon-dino-bones --utfall "inskick 1.1"`.
 - Bilder: `bash tools/omritning/kor.sh [språk]`. Tornsidan: `python tools/omritning/sida.py "<läge>"`. Före-bilderna finns bara i `tools/out/` (utanför git) och på tornsidan.
 - Grafikens moduler: `bas.js`, `ikoner.js`, `figurer.js`, `landskap.js`, `mark.js`, `sal.js`, `djur.js`. `grafik.js` samlar dem.
