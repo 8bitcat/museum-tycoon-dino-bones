@@ -1,5 +1,14 @@
 # Överlämning – Museum Tycoon: Dino Bones (2026-12-22 16:30)
 
+## Balansrundan 2026-12-23 (gäller före det som står längre ner)
+- **Ute:** 1.0 i App Store sedan 22 dec, och 1.0.1 som självuppdatering (`version.json` och paketet svarar 200, kontrollsumman stämmer). Avsnitten nedan skrevs när 1.0 väntade på granskning.
+- **Klart att släppas:** grenen `balans` med Glaciären, Vulkanön, fyra nya djur och samlingen. Den bygger på lokala master (1.1, som inte är pushad).
+- **Släpp:** slå ihop `balans` med master i spelets mapp (`git merge --ff-only balans`) och kör `node tools/slapp.mjs 1.2.0 "Glaciären och Vulkanön är öppna"`. `slapp-gren.mjs` i balansagenten fungerar inte här, eftersom den inte hittar `spel/js/config.js`.
+- **Med nästa appversion:** App Store-texterna på 15 språk säger att Glaciären och Vulkanön «kommer» (`app/appstore*.md`). Ändra till att de finns. Köptexterna nämner fasta mynt, vilket är det minsta köpen ger.
+- **Tempot:** ändra bara i `spel/js/balans.js` och mät med `node agent.mjs museumtycoondinobones --fron 3 --samtidigt 2` i `C:\GamesProjects\balansagenten`.
+- **Prov:** `node spel/testa.cjs [--lang de]` spelar nu också igenom de nya platserna, djuren och samlingen.
+
+
 ## Läget nu
 - **App Store:** 1.0 med bygge 1 och sex köp väntade på granskning när tornet läste av kl. 15:49 (inskick `75ec6915-0d34-48c9-b76b-356bb32aca70`, AFTER_APPROVAL). Rör inte inskicket.
 - **TestFlight:** 1.0 (2) med den omritade grafiken är VALID och IN_BETA_TESTING, och Carl är INSTALLED. Byggjobbet job-000411 är klart och omhändertaget.

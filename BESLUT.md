@@ -44,3 +44,12 @@
 - Likhetskollen: högst 19 % (pixel-heroes), gränsen är 30 %. Kör den mot `museum-tycoon-dino-bones/spel`. Mot rotmappen läser den 0 filer och svarar «ok».
 - 23 dec: AI-ljudet stängdes av i 1.0.1 och 1.1 tills Carl har godkänt det. Det gick ut i 1.0 (bygge 1) utan nedskrivet godkännande.
 - Nya App Store-bilder och ny appikon skickas in som 1.1 direkt när 1.0 är godkänd (tillägget i OMRITNING.md 22 dec). 1.0 låg kvar i granskning, så inget skickades in den 22 dec.
+
+## 2026-12-23 – Balansrundan: Glaciären och Vulkanön (grenen `balans`, tänkt som 1.2.0)
+- Innehållet tog slut dag 1–2. Nu finns två nya platser, fyra nya djur (mammut, sabeltand, ankylosaurus, spinosaurus), femton småfynd med en samling i montern, titanhacka och djupsond. Allt är ritat i kod i Pixel Heroes-stilen.
+- Alla siffror för tempot ligger i `spel/js/balans.js`. En ny plats eller ett nytt djur kräver stjärnor och en expedition som köps med mynt en gång.
+- Djupet är det som styr takten: ett nytt ben per grop från Röda öknen, och fynden ligger 6 (Träsket), 9 (Glaciären) och 12 lager ner (Vulkanön). Ljudsonden visar var de finns.
+- Spadknippet kostar 20 mynt för de fem första varje dag, sedan sex gånger mer för varje. Förut kostade det alltid 20 mynt, och då räckte allt innehåll bara en dag.
+- Utbyggnaden fortsätter efter de gamla sista nivåerna. De gamla nivåernas priser är oförändrade.
+- Myntkista, Expeditionskista och Hela Bonevale ger minst 6 000, 10 000 och 20 000 mynt som förut, och 20, 30 eller 60 minuters inkomst när det är mer. Priserna är orörda.
+- Spadkorgen visas av sig själv högst en gång per pass. Guidens penseldrag på första platsen är ett i stället för två.

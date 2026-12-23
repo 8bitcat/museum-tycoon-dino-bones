@@ -96,5 +96,5 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   await p.evaluate(() => { window.SPEL.T.modal = 'erbj'; }); await p.waitForTimeout(200); await bild('startpaket');
   await p.evaluate(() => { window.SPEL.T.modal = 'notis'; }); await p.waitForTimeout(200); await bild('notisfragan');
   console.log('fel i konsolen:', fel.length ? fel : 'inga');
-  await b.close(); srv.close(); process.exit(fel.length ? 1 : 0);
+  setTimeout(() => process.exit(fel.length ? 1 : 0), 3000); await b.close(); process.exit(fel.length ? 1 : 0);
 });
