@@ -44,3 +44,8 @@
 - Likhetskollen: högst 19 % (pixel-heroes), gränsen är 30 %. Kör den mot `museum-tycoon-dino-bones/spel`. Mot rotmappen läser den 0 filer och svarar «ok».
 - 23 dec: AI-ljudet stängdes av i 1.0.1 och 1.1 tills Carl har godkänt det. Det gick ut i 1.0 (bygge 1) utan nedskrivet godkännande.
 - Nya App Store-bilder och ny appikon skickas in som 1.1 direkt när 1.0 är godkänd (tillägget i OMRITNING.md 22 dec). 1.0 låg kvar i granskning, så inget skickades in den 22 dec.
+
+## 2026-12-23 – 1.0.1 och 1.1 (Carl: «du kan skicka in alla som har rittats klar»)
+- 1.0.1 som självuppdatering kl. 09:01 och 1.1 (3) inskickad kl. 14:23. Namnet behålls (står inte i NAMNVAL.md), inga priser ändrade, Kina avstängt (174 länder).
+- Spelversionen i 1.1 är 1.1.0, så att självuppdateringen 1.0.1 inte ersätter den.
+- Kontrollerat: inskickskoll 0 fel, likhetskoll högst 19 %, spelproven på sv och de utan fel, 0 ljudfiler i paketet och i ipa:n. Spelet använder inte Pixelify Sans.

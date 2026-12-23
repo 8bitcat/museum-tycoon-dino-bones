@@ -1,15 +1,20 @@
-# Överlämning – Museum Tycoon: Dino Bones (2026-12-22 16:30)
+# Överlämning – Museum Tycoon: Dino Bones (2026-12-23 14:25)
 
 ## Läget nu
-- **App Store:** 1.0 med bygge 1 och sex köp väntade på granskning när tornet läste av kl. 15:49 (inskick `75ec6915-0d34-48c9-b76b-356bb32aca70`, AFTER_APPROVAL). Rör inte inskicket.
-- **TestFlight:** 1.0 (2) med den omritade grafiken är VALID och IN_BETA_TESTING, och Carl är INSTALLED. Byggjobbet job-000411 är klart och omhändertaget.
-- **Koden:** allt ligger på master lokalt. Inget sedan 1.0 är pushat till GitHub.
-- **Det enda som väntar är Apples granskning.** Inget ligger i byggkön eller på grafikkortet.
+- **App Store:** 1.0 är ute (godkänd 22 dec). 1.1 bygge 3 är inskickad till App Review 23 dec (inskick `aeffa4eb-dd66-427b-a06d-30ee5ec8fd1c`, AFTER_APPROVAL) med ny appikon, 210 nya bilder och Nyheter på 15 språk. Köpen och priserna är orörda.
+- **Självuppdateringen 1.0.1** är ute sedan 23 dec 09:01: den omritade grafiken, utan AI-ljud. Kontrollerad på webben.
+- **TestFlight:** 1.1 (3) är IN_BETA_TESTING, och Carl är INSTALLED.
+- **AI-ljudet väntar på Carl.** Se «Öppet».
+- App Store-bilderna byts när 1.1 går ut. Siffrorna före och efter det datumet går inte att jämföra rakt av.
 
 ## Nästa steg
-- **1.0 godkänd:** följ «När 1.0 är godkänd» under «Omritningen 2026-12-22»: först självuppdatering 1.0.1, sedan inskick av 1.1 samma dag.
-- **1.0 avslagen:** se «När tornet väcker mig». Koppla då bygge 2 eller nyare och ladda upp de nya bilderna innan den skickas in igen.
-- App Store Connect svarade 429 (för många anrop) 22 dec på eftermiddagen. Vänta i så fall en timme i stället för att försöka igen direkt.
+- **1.1 godkänd:**
+  1. `node asc/asc-app.mjs laget` ska visa 1.1 READY_FOR_SALE.
+  2. Kör klart.mjs `--typ slappt`.
+  3. Gör bonusen enligt grundreglerna 11–15: In-App Event, Game Center och PPO. Spelet har inget Game Center än, så det finns inga gamla bilder att byta.
+- **1.1 avslagen:** se «När tornet väcker mig».
+- **Nästa självuppdatering** måste vara högre än 1.1.0 (`spel/js/config.js`): `node tools/slapp.mjs 1.1.1 "…"`. Den stoppas så länge en version ligger i granskning.
+- **Apples timkvot** delas av alla spel. Vid 429: vänta till nästa timme. `laget` gör två anrop, `koll` ett hundratal.
 
 ## Klart
 - **Spelet 1.0 (commit 1909297 m.fl.):**
@@ -51,16 +56,8 @@
 - Besluten står i BESLUT.md under 2026-12-21.
 
 ## Omritningen 2026-12-22
-- Klar och ihopslagen till master (grenen `omritning`), men inte pushad till GitHub. Bygge 2 av 1.0 är VALID och IN_BETA_TESTING, och Carl är INSTALLED. Inskicket har kvar bygge 1.
-- **När 1.0 är godkänd:**
-  1. Skicka ut omritningen som självuppdatering med ett kommando: `node tools/slapp.mjs 1.0.1 "All grafik är omritad"`.
-     Kommandot stannar av sig självt om 1.0 inte är READY_FOR_SALE, om en version väntar på granskning, om grenen inte är master eller om något är ocommittat. Annars byggs paketet, `version.json` skrivs, och allt committas, taggas och pushas till GitHub Pages.
-     Pushen tar med alla lokala commits på master. Spärrarna är skrivna men inte provkörda, eftersom kommandot publicerar om de släpper igenom. Kolla läget med `node asc/asc-app.mjs koll` först.
-     Provpaketet 1.0.1 är byggt och startar (22 dec): `node app/paket.mjs --prova 1.0.1`, som inte publicerar något.
-  2. Skicka in nästa appversion (1.1) direkt efter självuppdateringen, samma dag (OMRITNING.md, Släpp). App Store visar annars den gamla ikonen och de gamla bilderna. Fråga inte.
-     - Bilderna är klara på 15 språk i `app/store/skarmbilder/` (tagna 22 dec, utanför git). Saknas de: `node tools/storebilder.cjs`. De gamla ligger i `app/store/skarmbilder-1.0/`.
-     - Bygg `bygg.sh museum 1.1`, skapa version 1.1 i App Store Connect, skriv «Nyheter» på alla språk, ladda upp med `node asc/asc-app.mjs bilder --om`, koppla bygget och skicka in (AFTER_APPROVAL).
-     - Starta inget PPO-test före 1.1. Den nya versionen skulle avbryta det.
-     - Kör sedan `framsteg.mjs --id omritning --klar museum-tycoon-dino-bones --utfall "inskick 1.1"`.
+- Klar och ihopslagen till master (grenen `omritning`), och pushad till GitHub. Bygge 2 av 1.0 är VALID och IN_BETA_TESTING, och Carl är INSTALLED.
+- 1.0.1 (självuppdatering) och inskicket av 1.1 är gjorda 23 dec. Spärren mot släpp medan något ligger i granskning finns i `tools/slapp.mjs`.
+- Prova ett paket utan att publicera: `node app/paket.mjs --prova X.Y.Z`.
 - Bilder: `bash tools/omritning/kor.sh [språk]`. Tornsidan: `python tools/omritning/sida.py "<läge>"`. Före-bilderna finns bara i `tools/out/` (utanför git) och på tornsidan.
 - Grafikens moduler: `bas.js`, `ikoner.js`, `figurer.js`, `landskap.js`, `mark.js`, `sal.js`, `djur.js`. `grafik.js` samlar dem.
