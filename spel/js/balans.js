@@ -9,7 +9,7 @@ export const STEG = {
 // ben = nya ben per grop, djup = lager över fynden (0 = platsens gamla regel), svar = hur svår första gropen är
 export const GROP = {
   kust: { ben: 3, djup: 0, svar: 0 }, oken: { ben: 1, djup: 0, svar: 2 }, trask: { ben: 1, djup: 6, svar: 4 },
-  glaciar: { ben: 1, djup: 9, svar: 6 }, vulkan: { ben: 1, djup: 12, svar: 7 },
+  glaciar: { ben: 1, djup: 9, svar: 6 }, vulkan: { ben: 1, djup: 14, svar: 7 },
 };
 export const SMA_CHANS = 0.4;                             // en ny sort i gropen. Varannan grop har alltid en, så länge någon saknas
 
