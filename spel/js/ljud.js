@@ -1,5 +1,6 @@
 // Ljud och musik: filerna i audio/ (gjorda med vår lokala AI, se tools/ljud/) spelas med WebAudio.
-// Saknas en fil spelas ett litet syntljud i stället, så spelet låter alltid något.
+// manifest.json listar bara ljud som Carl har godkänt. Resten står i manifest-vantar.json och följer inte med i appen.
+// Saknas en fil spelas ett litet syntljud i stället, så spelet låter alltid något. Musik har inget syntljud.
 // Capacitors filserver svarar på ljudfiler utan HTTP-status (status 0), så r.ok räcker inte som kontroll (APPLE-FEL.md).
 const K = 'dinobones.ljud';
 const INST = (() => { try { return { musik: true, effekter: true, ...JSON.parse(localStorage.getItem(K) || '{}') }; } catch { return { musik: true, effekter: true }; } })();
@@ -53,6 +54,7 @@ export function musik(namn, tvinga = false){
   g.gain.setValueAtTime(0, nu); g.gain.linearRampToValueAtTime(1, nu + 1); s.start(); spelar = { namn, s, g };
 }
 export const installning = () => INST;
+export const harMusik = () => !!MAN && Object.keys(MAN.music || {}).length > 0;
 export function satt(typ, pa){
   INST[typ] = !!pa; sparaInst();
   if(typ === 'musik' && musikGain) musikGain.gain.value = pa ? 0.42 : 0;

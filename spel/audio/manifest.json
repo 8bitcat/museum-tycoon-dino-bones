@@ -1,24 +1,4 @@
 {
-  "music": {
-    "falt": "music/falt.m4a",
-    "museum": "music/museum.m4a"
-  },
-  "sfx": {
-    "grav": "sfx/grav.m4a",
-    "borste": "sfx/borste.m4a",
-    "klonk": "sfx/klonk.m4a",
-    "krasch": "sfx/krasch.m4a",
-    "hacka": "sfx/hacka.m4a",
-    "spricka": "sfx/spricka.m4a",
-    "hitta": "sfx/hitta.m4a",
-    "trasig": "sfx/trasig.m4a",
-    "mynt": "sfx/mynt.m4a",
-    "kassa": "sfx/kassa.m4a",
-    "kop": "sfx/kop.m4a",
-    "klick": "sfx/klick.m4a",
-    "pussla": "sfx/pussla.m4a",
-    "vral": "sfx/vral.m4a",
-    "oh": "sfx/oh.m4a",
-    "fanfar": "sfx/fanfar.m4a"
-  }
+  "music": {},
+  "sfx": {}
 }

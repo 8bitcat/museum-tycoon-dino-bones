@@ -5,7 +5,7 @@
 import * as G from './grafik.js';
 import { DJUR, DJUR_AV, skelett, FYND, SAL_X, SAL_Y } from './djur.js';
 import { L, LANG, LANGS, setLang, langName } from './i18n.js';
-import { ljudStart, ljud, musik, installning, satt as sattLjud } from './ljud.js';
+import { ljudStart, ljud, musik, harMusik, installning, satt as sattLjud } from './ljud.js';
 import * as P from './plattform.js';
 import { VERSION as VERSION_TEXT } from './config.js';
 const { A, W, H, FONT, fill, put, text, panel, pergament, kort, nisch, knapp, stapel, bubbla, IK, glimt, skugga, figur, NAT, GUL, K, BONE, FOSS, RUTA, GX, GY, N } = G;
@@ -613,7 +613,7 @@ function ritaMeny(){
   const I = installning();
   menyRader = [
     [L(['Sound effects: {0}', 'Ljudeffekter: {0}'], I.effekter ? L(['On', 'På']) : L(['Off', 'Av'])), () => sattLjud('effekter', !I.effekter)],
-    [L(['Music: {0}', 'Musik: {0}'], I.musik ? L(['On', 'På']) : L(['Off', 'Av'])), () => sattLjud('musik', !I.musik)],
+    harMusik() && [L(['Music: {0}', 'Musik: {0}'], I.musik ? L(['On', 'På']) : L(['Off', 'Av'])), () => sattLjud('musik', !I.musik)],
     [L(['Reminders: {0}', 'Påminnelser: {0}'], P.notisPa() ? L(['On', 'På']) : L(['Off', 'Av'])), () => P.satNotis(!P.notisPa())],
     [L(['Language: {0}', 'Språk: {0}'], langName()), () => { const i = LANGS.findIndex(l => l[0] === LANG); spara(); setLang(LANGS[(i + 1) % LANGS.length][0]); }],
     [L(['Show the guide again', 'Visa guiden igen']), () => { S.guide = { steg: S.platsId === 'kust' && grav().nr === 1 && !kakeBorta() ? 0 : 4, klar: false }; S.verktyg = null; gaTill('grav'); T.modal = null; }],
@@ -622,9 +622,10 @@ function ritaMeny(){
     [L(['Share with a friend', 'Dela med en vän']), () => P.dela()],
     [L(['Restore purchases', 'Återställ köp']), async () => { const n = await P.aterstall(false); tips(n === 'web' ? L(['Purchases work in the iPhone app.', 'Köp fungerar i iPhone-appen.']) : typeof n === 'number' ? L(['Restored: {0}', 'Återställda: {0}'], n) : L(['Could not reach the App Store.', 'Kunde inte nå App Store.'])); T.modal = null; }],
     [L(['Privacy', 'Integritet']), () => P.oppna(P.integritetUrl())],
-  ];
+  ].filter(Boolean);
+  const antal = menyRader.length, steg = antal > 9 ? 29 : 32;
   ruta(20, 66, 194, 334, L(['Menu', 'Meny']));
-  menyRader.forEach(([s, fn], i) => knappRad(32, 90 + i * 29, 170, 24, s, i < 4 ? 0x3e8c88 : 0x55669c, () => { ljud('klick'); fn(); }));
+  menyRader.forEach(([s, fn], i) => knappRad(32, 90 + i * steg, 170, 24, s, i < antal - 6 ? 0x3e8c88 : 0x55669c, () => { ljud('klick'); fn(); }));
   text(c, 'v' + VERSION_TEXT, 117, 385, { align: 'c', color: '#9aa8d8' });
 }
 function ritaFler(){

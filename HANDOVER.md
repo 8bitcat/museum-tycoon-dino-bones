@@ -38,7 +38,9 @@
   - Skicka annars om med `node asc/asc-app.mjs skicka`, som markerar avslaget som åtgärdat.
 
 ## Öppet (inte stopp)
-- Carl bör lyssna på musiken i TestFlight-bygget (APPLE-FEL C, status 0-fällan). Koden tål status 0.
+- **AI-ljudet väntar på Carl (23 dec).** 2 låtar och 16 effekter är avstängda från 1.0.1 och 1.1, och syntljuden används. Inget godkännande finns nedskrivet. Ljudet har redan gått ut till spelarna i 1.0 (bygge 1).
+  - Filerna ligger kvar i `spel/audio/`. `manifest.json` listar det godkända (tomt nu) och `manifest-vantar.json` det som väntar. `app/build.mjs` tar bara med det som står i `manifest.json`.
+  - När Carl har godkänt ett ljud: flytta raden till `manifest.json` och släpp en ny självuppdatering. Musikknappen i menyn kommer då tillbaka av sig själv.
 - Effekten `hacka` är 0,08 s lång. Gör om den med `tools/ljud` (se README där) om den låter tunn.
 - Kompislistan har inget gränssnitt i 1.0 (servern stöder den). Den kan komma i 1.1.
 - Självuppdateringen är förberedd (`app/paket.mjs` och `tools/slapp.mjs`), se «Omritningen 2026-12-22».

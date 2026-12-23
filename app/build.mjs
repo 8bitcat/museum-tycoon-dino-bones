@@ -5,6 +5,7 @@
 //   node build.mjs       (körs av "npm run sync" och av ios-linux/bygg.sh steg 1)
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const APP = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(APP, '..'), SPEL = path.join(ROOT, 'spel'), WWW = path.join(APP, 'www');
@@ -15,6 +16,15 @@ fs.mkdirSync(WWW, { recursive: true });
 for (const f of ['index.html', 'js', 'audio', 'assets']) {
   if (!fs.existsSync(path.join(SPEL, f))) { if (f === 'audio' || f === 'assets') { console.warn(`⚠ spel/${f} saknas än – hoppas över`); continue; } throw new Error(`saknas i spelet: spel/${f}`); }
   fs.cpSync(path.join(SPEL, f), path.join(WWW, f), { recursive: true, filter: (src) => !/README\.md$|CREDITS\.md$/.test(src) && !/[\\/]_preview([\\/]|$)/.test(src) });
+}
+// bara godkänt ljud följer med: det som står i spel/audio/manifest.json (Carl godkänner; resten står i manifest-vantar.json)
+{
+  const A = path.join(WWW, 'audio'), man = JSON.parse(fs.readFileSync(path.join(A, 'manifest.json'), 'utf8'));
+  const ok = new Set([...Object.values(man.music || {}), ...Object.values(man.sfx || {})]); let bort = 0;
+  const igit = new Set(execFileSync('git', ['ls-files', 'spel/audio'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((x) => x.trim().replace('spel/audio/', '')));
+  for (const n of ok) if (!igit.has(n)) throw new Error(`ljudet ${n} är inte incheckat i git`);
+  (function rensa(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { rensa(p); continue; } const n = path.relative(A, p).split(path.sep).join('/'); if (n !== 'manifest.json' && !ok.has(n)) { fs.rmSync(p); if (/\.(m4a|mp3|wav|ogg|aac)$/.test(n)) bort++; } } })(A);
+  console.log(`ljud: ${ok.size} godkända följer med, ${bort} väntar på godkännande och är borttagna`);
 }
 for (const f of ['privacy.html', 'support.html']) if (fs.existsSync(path.join(SPEL, f))) fs.copyFileSync(path.join(SPEL, f), path.join(WWW, f));
 

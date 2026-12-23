@@ -55,7 +55,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   await tap(...nav(1, 4), 300); await bild('karta');
   await p.evaluate(() => { window.SPEL.T.modal = null; });
   // menyn och fler spel
-  await tap(220, 46, 300); await bild('meny'); await tap(117, 90 + 5 * 29 + 12, 400); await bild('fler-spel'); await p.evaluate(() => { window.SPEL.T.modal = null; });
+  await tap(220, 46, 300); await bild('meny'); await tap(117, 90 + 4 * 32 + 12, 400); await bild('fler-spel'); await p.evaluate(() => { window.SPEL.T.modal = null; });
   // T-rex hel → Röda öknen öppnas
   await p.evaluate(() => { const s = window.SPEL.S(); for(const d of ['skalle', 'armar', 'backen', 'svans']) s.nya.push({ typ: 'ben', djur: 'trex', del: d, sprickor: 0 }); s.vy = 'museum'; window.SPEL.T.modal = null; });
   await tap(60, 451); await p.waitForTimeout(4500); await bild('trex-hel'); s = await S(); console.log('trex hel:', s);
