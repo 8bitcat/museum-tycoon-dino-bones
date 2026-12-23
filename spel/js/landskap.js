@@ -95,18 +95,36 @@ const MALA = {
     cypress().getContext && P.rita(cypress(), 104, 44); P.rita(vass(), 0, 132); P.rita(vass(), 76, 126);
   },
   glaciar(P){
-    himmel(P, W, 126, [0x4a78b4, 0x6c9cd0, 0x98c0e4, 0xc4def0, 0xecf4f4]); moln(P, 60, 60, 0.8, 3);
-    as(P, W, 112, 60, 33, r6(0xa8c4dc, { mid: 2, cool: 240 }), 150, { sk: 1.6, dim: [0xd4e6f2, 0.3] });
-    const IS = [[r6(0xd4ecf8, { mid: 1, cool: 230, warm: 190 }), 12], [r6(0x8cc4e4, { mid: 2, cool: 240, warm: 190 }), 9]]; klippa(P, 0, W, x => 118 - fbm(x, 4, 44) * 26, 158, IS, 9, { gras: [0xffffff, 0xf4fafc, 0xe0eef6, 0xc4dcec, 0x9cc0dc] });
-    for(let y = 156; y < LH; y++) for(let x = 0; x < W; x++) P.px(x, y, [0xffffff, 0xeef6fa, 0xd8e8f2][Math.floor(klot(fbm(x, y * 2, 5) * 4 - 0.6, 0, 2))]);
+    himmel(P, W, 126, [0x4a78b4, 0x6c9cd0, 0x98c0e4, 0xc4def0, 0xecf4f4]); moln(P, 50, 58, 0.8, 3); moln(P, 112, 40, 0.6, 7); moln(P, 176, 26, 0.7, 11);
+    // toppar i fjärran med snö på solsidan
+    const BERG = r6(0x8ca8c8, { mid: 2, cool: 240 }), topp = [[18, 78, 0.9], [58, 66, 1.05], [96, 84, 0.8], [132, 74, 0.95]];
+    for(let x = 0; x < W; x++) for(const [i, [px, py, k]] of topp.entries()){ const y0 = Math.round(py + Math.abs(x - px) * k + vn(x, i, 5, 13) * 5); for(let y = y0; y < 128; y++){ const sno = y < py + 24 + vn(x, i, 6, 17) * 12, sol = x < px + (vn(x, y, 7, 19) - 0.5) * 9; P.px(x, y, mix(sno ? (sol ? 0xffffff : 0xc4d8ec) : tone(BERG, (sol ? 0.35 : -0.15) + (vn(x + y * 0.5, y, 7, 23) - 0.5) * 0.7), 0xd4e6f2, Math.min(0.75, 0.24 + (y - py) * 0.008))); } }
+    // issjön med flak
+    vatten(P, 126, 159, [0xf4fcfc, 0xa8dcec, 0x6cb4d4, 0x4a92bc, 0x3c7ca8], 9);
+    for(const [fx, fy, r] of [[24, 134, 13], [70, 131, 10], [48, 143, 16], [98, 141, 12], [118, 133, 8]]) for(let y = -3; y <= 4; y++) for(let x = -r; x <= r; x++){ const q = Math.hypot(x / r, y / 3) + (vn(fx + x, fy + y, 4, 3) - 0.5) * 0.3; if(y <= 1 && q < 1) P.px(fx + x, fy + y, y < 0 ? 0xffffff : 0xe4f2f8); else if(y > 1 && Math.abs(x) < r - 2 - (y - 2)) P.px(fx + x, fy + y, y === 4 ? 0x3c7ca8 : 0x8cc4e0); }
+    const SN = [0xffffff, 0xf0f7fb, 0xdceaf4, 0xc4d8e8]; for(let y = 146; y < LH; y++) for(let x = 0; x < W; x++){ const k = 150 + Math.round(fbm(x, 2, 12) * 6); if(y < k) continue; P.px(x, y, y === k ? 0xffffff : SN[Math.floor(klot(fbm(x, y * 2, 5) * 4.4 - 0.6, 0, 3))]); }
+    // isväggen med snö på krönet, som klipporna på de andra platserna
+    const IS = [[r6(0xb4dcf0, { mid: 2, cool: 232, warm: 190 }), 13], [r6(0x7cbade, { mid: 2, cool: 235, warm: 190 }), 9], [r6(0xd4ecf6, { mid: 1, cool: 230, warm: 190 }), 7]];
+    klippa(P, 128, W, x => 84 - Math.min(20, (x - 128) * 1.5) + Math.sin(x * 0.09) * 4 + fbm(x, 0, 41) * 10 - (x > 190 ? 6 : 0), 172, IS, 9, { gras: [0xffffff, 0xf8fcff, 0xe4f0f8, 0xc8dcec, 0x9cc0dc, 0x7ca4c8], ljus: (x, y) => (x < 146 ? 0.3 : x > 192 && x < 206 ? -0.25 : 0) - Math.max(0, y - 140) * 0.005 });
+    // istappar under krönet, och en skugga av ett djur inne i isen
+    for(const [x, y, h] of [[136, 92, 9], [143, 88, 13], [150, 89, 8], [163, 90, 14], [171, 91, 9], [182, 88, 11], [198, 84, 13], [212, 84, 9], [222, 86, 12]]) for(let i = 0; i < h; i++){ const b = Math.max(0, Math.round((h - i) / 5)); for(let k = -b; k <= b; k++) P.px(x + k, y + i, k < 0 || (b === 0 && i < h - 1) ? 0xffffff : k === 0 ? 0xdcf0fa : 0x9cc8e4); }
+    for(const [x, y] of [[104, 72], [112, 76], [22, 92]]){ P.px(x, y, 0x5a6478); P.px(x - 1, y - 1, 0x5a6478); P.px(x + 1, y - 1, 0x5a6478); P.px(x - 2, y - 1, 0xf6f0e6); P.px(x + 2, y - 1, 0xf6f0e6); }
   },
   vulkan(P){
-    himmel(P, W, 130, [0x3c2c4c, 0x643c58, 0x9c4c54, 0xd87450, 0xf8b468]);
-    const topp = x => 60 + Math.abs(x - 110) * 0.85 + (Math.abs(x - 110) < 11 ? 9 - Math.abs(x - 110) * 0.6 : 0) + vn(x, 1, 6, 3) * 3; const B = r6(0x5a4450, { cool: 280 });
-    for(let i = 0; i < 7; i++) moln(P, 112 + i * 9 - i * i * 0.6, 58 - i * 8, 0.4 + i * 0.09, 20 + i, [0xc8a4a0, 0x9c7c88, 0x745a70, 0x544058]);
-    for(let x = 0; x < W; x++) for(let y = Math.round(topp(x)); y < 150; y++) P.px(x, y, tone(B, (x < 110 ? 0.35 : -0.1) + (vn(x + (x < 110 ? y : -y) * 0.6, y, 7, 5) - 0.5) * 0.9));
-    for(const [k, x0] of [[-0.35, 107], [0.15, 111], [0.6, 114]]) for(let y = 70; y < 140; y++){ const x = Math.round(x0 + (y - 70) * k + Math.sin(y * 0.3) * 1.5); P.px(x, y, 0xfff0a0); P.px(x + 1, y, 0xf88a3c); P.px(x - 1, y, 0xd84a30); }
-    vatten(P, 142, 166, [0xf8c88c, 0xb87068, 0x744a60, 0x583c54, 0x462e48], 7); for(let y = 164; y < LH; y++) for(let x = 0; x < W; x++) P.px(x, y, tone(r6(0x4a3c48, { cool: 280 }), 0.2 + (fbm(x, y * 2, 5) - 0.5) * 1.4));
+    himmel(P, W, 146, [0x3c2c4c, 0x643c58, 0x9c4c54, 0xd87450, 0xf8b468]);
+    const cx = 74, topp = x => 62 + Math.abs(x - cx) * 0.85 + (Math.abs(x - cx) < 11 ? 9 - Math.abs(x - cx) * 0.6 : 0) + vn(x, 1, 6, 3) * 3; const B = r6(0x5a4450, { cool: 280 });
+    for(let i = 0; i < 8; i++) moln(P, cx + 4 + i * 11 - i * i * 0.5, 62 - i * 7, 0.42 + i * 0.09, 20 + i, [0xc8a4a0, 0x9c7c88, 0x745a70, 0x544058]);
+    as(P, W, 138, 14, 28, r6(0x744858, { cool: 290 }), 148, { dim: [0xe08c5c, 0.4] });
+    for(let x = 0; x < W; x++) for(let y = Math.round(topp(x)); y < 150; y++) P.px(x, y, tone(B, (x < cx ? 0.35 : -0.1) + (vn(x + (x < cx ? y : -y) * 0.6, y, 7, 5) - 0.5) * 0.9));
+    for(let x = cx - 9; x <= cx + 9; x++){ const y = Math.round(topp(x)); P.px(x, y, 0xfff0a0); P.px(x, y + 1, 0xf88a3c); }
+    for(const [k, x0] of [[-0.35, cx - 3], [0.15, cx + 1], [0.6, cx + 4]]) for(let y = 72; y < 146; y++){ const x = Math.round(x0 + (y - 70) * k + Math.sin(y * 0.3) * 1.5); P.px(x, y, 0xfff0a0); P.px(x + 1, y, 0xf88a3c); P.px(x - 1, y, 0xd84a30); }
+    vatten(P, 142, 166, [0xf8c88c, 0xb87068, 0x744a60, 0x583c54, 0x462e48], 7);
+    const AS = r6(0x5c4c54, { cool: 285 }); for(let y = 152; y < LH; y++) for(let x = 0; x < W; x++){ const k = 156 + Math.round(fbm(x, 2, 12) * 6 - 2); if(y < k) continue; P.px(x, y, y === k ? 0xb88074 : tone(AS, 0.2 + (fbm(x, y * 2, 5) - 0.5) * 1.3)); }
+    // basaltklippan med glödande sprickor
+    const BA = [[r6(0x64545c, { mid: 2, cool: 285 }), 13], [r6(0x4c3e4a, { mid: 2, cool: 280 }), 10], [r6(0x7c5c58, { mid: 2, cool: 300 }), 6]];
+    klippa(P, 130, W, x => 84 - Math.min(18, (x - 130) * 1.7) + (x > 172 ? -6 : 0) + (x > 210 ? 8 : 0) + vn(x, 0, 6, 41) * 7, 172, BA, 23, { ljus: (x, y) => (x < 144 ? 0.35 : x > 172 && x < 184 ? 0.18 : x > 202 && x < 214 ? -0.28 : 0) - Math.max(0, y - 140) * 0.005 });
+    for(const [x0, y0, n] of [[152, 92, 34], [176, 104, 26], [196, 88, 40], [221, 98, 30]]){ let x = x0; for(let i = 0; i < n; i++){ const y = y0 + i; P.px(x, y, i < 3 || i > n - 4 ? 0xd84a30 : 0xffc860); P.px(x + 1, y, 0xe8602c); if(i % 3 === 0) P.px(x - 1, y, 0x9c3428); if(A.hash(i, x0, 3) < 0.45) x += A.hash(i, x0, 4) < 0.5 ? -1 : 1; } }
+    for(let i = 0; i < 26; i++){ const x = Math.floor(A.hash(i, 1, 90) * W), y = 20 + Math.floor(A.hash(i, 2, 90) * 116); P.px(x, y, i % 3 ? 0xf8a050 : 0xffe890); }
   },
 };
 const KLAR = new Map();
@@ -114,7 +132,7 @@ export function landskap(id){ let P = KLAR.get(id); if(P) return P; P = A.Pix(W,
   P.rita = (cv, dx, dy) => { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; for(let y = 0; y < cv.height; y++) for(let x = 0; x < cv.width; x++){ const i = (y * cv.width + x) * 4; if(d[i + 3] > 128 && dx + x >= 0 && dy + y >= 0 && dx + x < W && dy + y < LH) P.px(dx + x, dy + y, (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]); } };
   MALA[id](P); KLAR.set(id, P); return P; }
 // kartans små bilder: ett utsnitt (46×44) av landskapet
-const UTSNITT = { kust: [64, 98], oken: [30, 102], trask: [46, 108], glaciar: [60, 82], vulkan: [88, 40] }, VB = new Map();
+const UTSNITT = { kust: [64, 98], oken: [30, 102], trask: [46, 108], glaciar: [38, 98], vulkan: [52, 54] }, VB = new Map();
 export function vinjett(id, gra){ const k = id + (gra ? 1 : 0); let cv = VB.get(k); if(cv) return cv; const L = landskap(id), [ox, oy] = UTSNITT[id], P = A.Pix(46, 44);
   for(let y = 0; y < 44; y++) for(let x = 0; x < 46; x++) P.px(x, y, x === 0 || y === 0 || x === 45 || y === 43 ? 0x4a2e20 : x === 1 || y === 1 ? 0xf6d050 : x === 44 || y === 42 ? 0xa87020 : gra ? mix(L.get(ox + x, oy + y), 0x3c4a7a, 0.55) : L.get(ox + x, oy + y));
   cv = P.canvas(); VB.set(k, cv); return cv; }

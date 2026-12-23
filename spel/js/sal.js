@@ -29,10 +29,10 @@ export function museumBakgrund(dj = 'trex', plats = 'kust'){
   for(let y = 58; y < 76; y++) for(let x = 0; x < W; x++){ const d = y - 58; let l = [0.8, 0.5, 0.35, -0.3, 0.55, 0.3, 0.3, 0.3, -0.15, -0.5, 0.6, 0.4, 0.2, -0.45][d] ?? null; if(l == null){ P.px(x, y, A.mix(P.get(x, y), K, d < 16 ? 0.4 : 0.2)); continue; } if(d > 4 && d < 9 && (x % 7) < 2) l = -0.6; P.px(x, y, tone(LIST, l)); }
   // väggmålningen: landskapet där djuret hittades, nedtonat så att skelettet lyser
   const hog = x => { const u = Math.min(x - MX, MX + MB - 1 - x); return u < 26 ? Math.round(MY + 26 - Math.sqrt(Math.max(0, 26 * 26 - (26 - u) * (26 - u)))) : MY; };
-  const T = { kust: 0x28405e, oken: 0x4a2c40, trask: 0x20403c }[plats];
+  const T = { kust: 0x28405e, oken: 0x4a2c40, trask: 0x20403c, glaciar: 0x2c4468, vulkan: 0x2c2034 }[plats];
   for(let x = MX; x < MX + MB; x++) for(let y = hog(x); y < MBOT; y++){ const ly = Math.round((y - MY) * 0.0 + y - 78); let col;
     if(ly < 186) col = L.get(Math.min(W - 1, x + (plats === 'trask' ? 6 : -4)), Math.max(0, ly)); else col = null;
-    if(ly >= 160){ const M = r6({ kust: 0x6e9e48, oken: 0xdca868, trask: 0x5a7a3e }[plats], { cool: 215 }), k = 166 + vn(x, 3, 22, 5) * 12; if(ly >= k) col = tone(M, (ly < k + 1 ? 0.7 : 0.25) + (vn(x, y * 2.4, 16, 7) - 0.5) * 0.45 - (ly - 170) * 0.004); if(col == null || col < 0) col = tone(M, 0); }
+    if(ly >= 160){ const M = r6({ kust: 0x6e9e48, oken: 0xdca868, trask: 0x5a7a3e, glaciar: 0xc8dcec, vulkan: 0x6c5a60 }[plats], { cool: 215 }), k = 166 + vn(x, 3, 22, 5) * 12; if(ly >= k) col = tone(M, (ly < k + 1 ? 0.7 : 0.25) + (vn(x, y * 2.4, 16, 7) - 0.5) * 0.45 - (ly - 170) * 0.004); if(col == null || col < 0) col = tone(M, 0); }
     const kant = Math.min(x - MX, MX + MB - 1 - x, y - hog(x), MBOT - 1 - y); col = A.mix(col, T, kant < 5 ? 0.78 : 0.6); P.px(x, y, col); }
   // djurets levande siluett långt bort i målningen
   // ramen: guld med mörk innerkant
