@@ -4,12 +4,12 @@
 // Djuren i tur och ordning. krav = stjärnor, pris = expeditionen i mynt (0 = öppnas av sig själv när stjärnorna räcker).
 export const STEG = {
   trex: { krav: 0, pris: 0 }, trike: { krav: 6, pris: 0 }, stego: { krav: 12, pris: 0 },
-  mammut: { krav: 22, pris: 2e6 }, sabel: { krav: 32, pris: 30e6 }, anky: { krav: 40, pris: 200e6 }, spino: { krav: 49, pris: 1e9 },
+  mammut: { krav: 22, pris: 3e6 }, sabel: { krav: 32, pris: 10e6 }, anky: { krav: 40, pris: 20e6 }, spino: { krav: 49, pris: 30e6 },
 };
 // ben = nya ben per grop, djup = lager över fynden (0 = platsens gamla regel), svar = hur svår första gropen är
 export const GROP = {
-  kust: { ben: 3, djup: 0, svar: 0 }, oken: { ben: 2, djup: 0, svar: 2 }, trask: { ben: 2, djup: 0, svar: 4 },
-  glaciar: { ben: 1, djup: 5, svar: 6 }, vulkan: { ben: 1, djup: 5, svar: 7 },
+  kust: { ben: 3, djup: 0, svar: 0 }, oken: { ben: 1, djup: 0, svar: 2 }, trask: { ben: 1, djup: 6, svar: 4 },
+  glaciar: { ben: 1, djup: 9, svar: 6 }, vulkan: { ben: 1, djup: 12, svar: 7 },
 };
 export const SMA_CHANS = 0.4;                             // en ny sort i gropen. Varannan grop har alltid en, så länge någon saknas
 
@@ -25,9 +25,9 @@ export function byggPris(k, n){
   const p = U.pris[U.pris.length - 1] * Math.pow(U.x, n - U.pris.length + 1), d = Math.pow(10, Math.max(0, Math.floor(Math.log10(p)) - 1)); return Math.round(p / d) * d;
 }
 export const kassaSek = n => 90 + 15 * n;                 // kassan rymmer minst så många sekunders inkomst
-// Spadknippet: de första varje dag kostar 20, sedan tre gånger så mycket för varje. Nollställs nästa dag.
-export const korgPris = n => 20 * Math.pow(3, Math.min(25, Math.max(0, n - 4)));
+// Spadknippet: de första varje dag kostar 20, sedan sex gånger så mycket för varje. Nollställs nästa dag.
+export const korgPris = n => 20 * Math.pow(6, Math.min(18, Math.max(0, n - 4)));
 // Mynten i köpen är minst det som alltid stått, men aldrig mindre än så här många minuters inkomst.
 export const KISTA = { myntkista: [6000, 20], expedition: [10000, 30], bonevale: [20000, 60] };
 export const DUBBLETT_SEK = 6;                            // en dubblett säljs för minst så många sekunders inkomst
-export const VERKTYG = { titan: 500e3, djupsond: 400e6 };
+export const VERKTYG = { titan: 500e3, djupsond: 60e6 };
