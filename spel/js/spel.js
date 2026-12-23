@@ -648,8 +648,10 @@ function ritaKarta(){
 function ritaSamling(){
   ruta(7, 66, 220, 340, L(['The collection', 'Samlingen']));
   const fack = (im, namn, x, y, har) => { nisch(c, x, y, 28, 27); if(har) put(c, im, x + Math.round((28 - im.width) / 2), y + Math.round((27 - im.height) / 2)); else text(c, '?', x + 14, y + 10, { align: 'c', color: '#7a8cc0' }); FONT.para(c, har ? namn : '...', x + 31, y + 5, 38, { color: har ? BL : '#a08868', lh: 9 }); };
-  PLATSER.forEach((p, i) => { const y = 84 + i * 50; kort(c, 11, y, 212, 47, oppen(p.id) ? 'vanlig' : 'last'); text(c, L(p.namn), 17, y + 4, MORK);
-    p.sma.forEach((k, n) => fack(SMAFYND[k].im, smaNamn(k), 14 + n * 69, y + 15, S.museum.sma[k])); });
+  // småfynden: namnet står under rutan, så att det får plats på alla språk
+  const ruta3 = (im, namn, x, y, har) => { nisch(c, x + 20, y, 28, 24); if(har) put(c, im, x + 20 + Math.round((28 - im.width) / 2), y + Math.round((24 - im.height) / 2)); else text(c, '?', x + 34, y + 8, { align: 'c', color: '#7a8cc0' }); text(c, har ? namn : '...', x + 34, y + 26, { align: 'c', color: har ? BL : '#a08868' }); };
+  PLATSER.forEach((p, i) => { const y = 84 + i * 50; kort(c, 11, y, 212, 48, oppen(p.id) ? 'vanlig' : 'last'); text(c, L(p.namn), 17, y + 3, MORK);
+    p.sma.forEach((k, n) => ruta3(SMAFYND[k].im, smaNamn(k), 14 + n * 69, y + 12, S.museum.sma[k])); });
   kort(c, 11, 334, 212, 34); fack(IK.barn, L(['Amber', 'Bärnsten']), 14, 337, S.museum.barn); fack(IK.snacka, L(['Seashell', 'Snäcka']), 118, 337, S.museum.snacka);
   text(c, L(['{0} of {1} kinds', '{0} av {1} sorter'], antalSma(), SMA_ALLA.length + 2), 117, 375, { align: 'c', color: '#f6d050' }); text(c, L(['Each new kind gives a star.', 'Varje ny sort ger en stjärna.']), 117, 388, { align: 'c', color: '#b8c4e8' });
 }
@@ -842,4 +844,4 @@ P.startaNotiser({
 nySession();
 document.addEventListener('visibilitychange', () => { if(document.hidden) spara(); });
 requestAnimationFrame(loop);
-window.SPEL = { S: () => S, T, PLATSER, ny: () => { S = fyllPa(nyttLage()); T.modal = null; T.besok = []; T.placera = []; T.bonus = []; T.visaMynt = S.mynt; }, satt: (f) => { f(S); }, nyPlats: (id) => { S.gravning[id] = nyPlats(id, 1); }, stjarnor, inkomst, platsDjur };
+window.SPEL = { S: () => S, T, PLATSER, ny: () => { S = fyllPa(nyttLage()); T.modal = null; T.besok = []; T.placera = []; T.bonus = []; T.visaMynt = S.mynt; }, satt: (f) => { f(S); }, nyPlats: (id) => { S.gravning[id] = nyPlats(id, 1); }, stjarnor, inkomst, platsDjur, djur: () => DJUR.map(d => ({ id: d.id, delar: d.delId })) };
