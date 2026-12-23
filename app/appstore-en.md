@@ -1,7 +1,7 @@
 # Museum Tycoon: Dino Bones – the English App Store page (en-US, primary language)
 
 Read by `node asc/asc-app.mjs` (the code blocks under each bold heading). The Swedish page is `app/appstore.md`.
-The 13 other languages (`app/appstore-<locale>.md`) are translated from this file. No **What's New** on 1.0.
+The 13 other languages (`app/appstore-<locale>.md`) are translated from this file. **What's New** is for 1.1.
 
 **Name** (max 30)
 ```
@@ -45,6 +45,17 @@ Hand-drawn pixel art, short sessions made for one hand in portrait, and a calm, 
 Free to play, with no ads, no loot boxes and no tracking. Every dinosaur can be completed without paying. Optional purchases: Field Bag, Shovel Crate, Double Shovels, Coin Chest, Expedition Chest and All of Bonevale.
 
 Available in 15 languages.
+```
+
+**What's New** (1.1, max 4,000)
+```
+A whole new look! Every picture in the game has been redrawn.
+
+• New landscapes for Cliff Coast, the Red Desert and the Swamp
+• New, more detailed skeletons for T. rex, Triceratops and Stegosaurus
+• A grander museum with new visitors, wall paintings and a new Ruth
+• New icons, a new map and bigger buttons
+• Texts in the shop now fit in every language
 ```
 
 **Keywords** (max 100, commas without spaces – words already in the name and subtitle are indexed anyway)

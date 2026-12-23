@@ -46,6 +46,17 @@ Gratuit, sans pub, sans loot box et sans pistage. Chaque dinosaure peut être co
 Disponible en 15 langues.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Un tout nouveau look ! Chaque image du jeu a été redessinée.
+
+• De nouveaux paysages pour les Falaises, le Désert Rouge et le Marais
+• Des squelettes plus détaillés : T. rex, Tricératops et Stégosaure
+• Un musée plus beau, avec de nouveaux visiteurs, des fresques et une nouvelle Ruth
+• De nouvelles icônes, une nouvelle carte et des boutons plus grands
+• Les textes de la boutique s'affichent en entier dans toutes les langues
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosaure,fossile,archéologie,squelette,paléontologie,os,trex,jurassique,collection,idle,pixel

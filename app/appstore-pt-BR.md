@@ -46,6 +46,17 @@ Grátis para jogar, sem anúncios, sem loot boxes e sem rastreamento. Todo dinos
 Disponível em 15 idiomas.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Visual totalmente novo! Cada imagem do jogo foi redesenhada.
+
+• Novas paisagens na costa, no deserto e no pântano
+• Esqueletos mais detalhados de T. rex, Triceratops e Stegosaurus
+• Um museu mais bonito, com novos visitantes, murais e uma nova Ruth
+• Novos ícones, novo mapa e botões maiores
+• Os textos da loja agora cabem em todos os idiomas
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinossauro,escavação,arqueologia,esqueleto,ossos,paleontologia,trex,jurássico,coleção,idle

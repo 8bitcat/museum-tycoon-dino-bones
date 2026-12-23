@@ -46,6 +46,17 @@ Gratis te spelen, zonder advertenties, zonder lootboxen en zonder tracking. Elke
 Beschikbaar in 15 talen.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Een compleet nieuwe look! Elke afbeelding in het spel is opnieuw getekend.
+
+• Nieuwe landschappen voor de kust, de woestijn en het moeras
+• Nieuwe skeletten met meer detail: T. rex, Triceratops en Stegosaurus
+• Een mooier museum met nieuwe bezoekers, muurschilderingen en een nieuwe Ruth
+• Nieuwe iconen, een nieuwe kaart en grotere knoppen
+• De teksten in de winkel passen nu in elke taal
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosaurus,fossielen,opgraving,archeologie,skelet,trex,jura,paleontologie,verzamelen,idle,pixel

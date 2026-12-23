@@ -46,6 +46,17 @@ Gratis, senza pubblicità, senza loot box e senza tracciamento. Ogni dinosauro s
 Disponibile in 15 lingue.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Un look tutto nuovo! Ogni immagine del gioco è stata ridisegnata.
+
+• Nuovi paesaggi per la costa, il deserto e la palude
+• Scheletri più dettagliati di T. rex, Triceratopo e Stegosauro
+• Un museo più bello, con nuovi visitatori, dipinti murali e una nuova Ruth
+• Nuove icone, una nuova mappa e pulsanti più grandi
+• I testi del negozio ora si leggono per intero in ogni lingua
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosauro,archeologia,scheletro,ossa,paleontologia,trex,giurassico,collezione,idle,pixel,reperti

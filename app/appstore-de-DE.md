@@ -46,6 +46,17 @@ Kostenlos spielbar, ohne Werbung, ohne Lootboxen und ohne Tracking. Jeder Dinosa
 In 15 Sprachen verfügbar.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Ein ganz neuer Look! Jedes Bild im Spiel wurde neu gezeichnet.
+
+• Neue Landschaften für Klippenküste, Rote Wüste und Sumpf
+• Neue, detailreichere Skelette von T. rex, Triceratops und Stegosaurus
+• Ein schöneres Museum mit neuen Besuchern, Wandgemälden und einer neuen Ruth
+• Neue Symbole, eine neue Karte und größere Knöpfe
+• Die Texte im Shop passen jetzt in jeder Sprache
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosaurier,ausgrabung,archäologie,skelett,knochen,trex,jura,paläontologie,sammeln,idle,pixel

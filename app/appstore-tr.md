@@ -46,6 +46,17 @@ Elle çizilmiş piksel grafikler, dikey ekranda tek elle oynanan kısa oturumlar
 15 dilde mevcut.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Yepyeni bir görünüm! Oyundaki her resim yeniden çizildi.
+
+• Kıyı, çöl ve bataklık için yeni manzaralar
+• Daha ayrıntılı yeni iskeletler: T. rex, Triceratops ve Stegosaurus
+• Yeni ziyaretçiler, duvar resimleri ve yeni Ruth ile daha güzel bir müze
+• Yeni simgeler, yeni harita ve daha büyük düğmeler
+• Mağazadaki metinler artık her dilde sığıyor
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinozor,kazı,arkeoloji,iskelet,kemik,trex,jura,paleontoloji,koleksiyon,idle,piksel,tarihöncesi

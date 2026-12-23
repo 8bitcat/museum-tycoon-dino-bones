@@ -46,6 +46,17 @@ Gratis, sin anuncios, sin cajas de botín y sin rastreo. Puedes completar todos 
 Disponible en 15 idiomas.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+¡Un aspecto totalmente nuevo! Cada imagen del juego se ha vuelto a dibujar.
+
+• Nuevos paisajes en la costa, el desierto y el pantano
+• Esqueletos más detallados de T. rex, Triceratops y Stegosaurus
+• Un museo más bonito, con nuevos visitantes, murales y una nueva Ruth
+• Nuevos iconos, nuevo mapa y botones más grandes
+• Los textos de la tienda ya caben en todos los idiomas
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosaurio,excavación,arqueología,esqueleto,huesos,paleontología,trex,jurásico,coleccionar,pixel

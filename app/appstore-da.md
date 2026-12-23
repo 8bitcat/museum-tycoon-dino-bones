@@ -46,6 +46,17 @@ Gratis at spille, uden reklamer, uden lootbokse og uden sporing. Alle dinosaurer
 Fås på 15 sprog.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Helt nyt udseende! Hvert billede i spillet er tegnet om.
+
+• Nye landskaber ved kysten, i ørkenen og i sumpen
+• Nye skeletter med flere detaljer: T. rex, Triceratops og Stegosaurus
+• Et flottere museum med nye gæster, vægmalerier og en ny Ruth
+• Nye ikoner, nyt kort og større knapper
+• Teksterne i butikken kan nu være der på alle sprog
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosaur,udgravning,arkæologi,skelet,knogler,trex,jura,palæontologi,samle,idle,pixel,hyggeligt

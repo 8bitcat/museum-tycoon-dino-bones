@@ -46,6 +46,17 @@ Ilmainen pelata, ei mainoksia, ei loot boxeja eikä seurantaa. Jokaisen dinosaur
 Saatavilla 15 kielellä.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Täysin uusi ilme! Pelin jokainen kuva on piirretty uudelleen.
+
+• Uudet maisemat rannikolla, aavikolla ja suolla
+• Uudet, tarkemmat luurangot: T. rex, Triceratops ja Stegosaurus
+• Hienompi museo: uudet vieraat, seinämaalaukset ja uusi Ruth
+• Uudet kuvakkeet, uusi kartta ja isommat painikkeet
+• Kaupan tekstit mahtuvat nyt kaikilla kielillä
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosaurus,kaivaus,arkeologia,luuranko,luut,trex,jura,paleontologia,keräily,idle,pikseli

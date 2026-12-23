@@ -46,6 +46,17 @@ Gratis dimainkan, tanpa iklan, tanpa loot box, dan tanpa pelacakan. Setiap dinos
 Tersedia dalam 15 bahasa.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Tampilan serba baru! Setiap gambar di game ini digambar ulang.
+
+• Pemandangan baru di pantai, gurun, dan rawa
+• Kerangka baru yang lebih detail: T. rex, Triceratops, dan Stegosaurus
+• Museum lebih indah dengan pengunjung baru, lukisan dinding, dan Ruth yang baru
+• Ikon baru, peta baru, dan tombol yang lebih besar
+• Teks di toko kini muat dalam semua bahasa
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosaurus,penggalian,arkeologi,kerangka,tulang,trex,jurassic,paleontologi,koleksi,idle,piksel

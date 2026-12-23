@@ -46,6 +46,17 @@ Gratis att spela, utan reklam, utan slumplådor och utan spårning. Varje dinosa
 Finns på 15 språk.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Helt nytt utseende! Varje bild i spelet är omritad.
+
+• Nya landskap vid Klippkusten, i Röda öknen och i Träsket
+• Nya, mer detaljerade skelett av T-rex, Triceratops och Stegosaurus
+• Ett finare museum med nya besökare, väggmålningar och en ny Ruth
+• Nya ikoner, ny karta och större knappar
+• Texterna i butiken får nu plats på alla språk
+```
+
 **Keywords** (högst 100, komma utan mellanslag)
 ```
 dinosaurie,fossil,utgrävning,arkeologi,idle,trex,jura,ben,skelett,gräva,mysig,pixel,samla,dino

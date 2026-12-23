@@ -46,6 +46,17 @@ Za darmo, bez reklam, bez skrzynek z łupami i bez śledzenia. Każdego dinozaur
 Dostępne w 15 językach.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Zupełnie nowy wygląd! Każdy obrazek w grze został narysowany od nowa.
+
+• Nowe krajobrazy: wybrzeże, pustynia i bagno
+• Nowe, dokładniejsze szkielety T. rexa, triceratopsa i stegozaura
+• Piękniejsze muzeum: nowi goście, malowidła ścienne i nowa Ruth
+• Nowe ikony, nowa mapa i większe przyciski
+• Teksty w sklepie mieszczą się teraz w każdym języku
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinozaur,wykopaliska,archeologia,szkielet,kości,trex,jura,paleontologia,kolekcja,idle,pixel

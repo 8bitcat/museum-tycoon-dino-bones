@@ -46,6 +46,17 @@ Percuma untuk dimainkan, tanpa iklan, tanpa kotak rampasan dan tanpa penjejakan.
 Tersedia dalam 15 bahasa.
 ```
 
+**What's New** (1.1, max 4,000)
+```
+Rupa serba baharu! Setiap gambar dalam permainan ini dilukis semula.
+
+• Pemandangan baharu di pantai, gurun dan paya
+• Rangka baharu yang lebih terperinci: T. rex, Triceratops dan Stegosaurus
+• Muzium lebih indah dengan pelawat baharu, lukisan dinding dan Ruth yang baharu
+• Ikon baharu, peta baharu dan butang yang lebih besar
+• Teks di kedai kini muat dalam semua bahasa
+```
+
 **Keywords** (max 100, commas without spaces)
 ```
 dinosaur,penggalian,arkeologi,rangka,tulang,trex,jurassic,paleontologi,koleksi,idle,piksel,purba
