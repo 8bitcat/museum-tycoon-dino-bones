@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "title": "Daily tasks, weekend exhibitions and gold plaques",
-  "zip": "app-paket/museum-1.4.0.zip",
-  "sha256": "6dac04c74c7bbc59f28ab3a57aa05b3024d6a5b9dad49ff1f48996e63ac0fa80"
+  "version": "1.5.0",
+  "title": "Visit your friends' museums",
+  "zip": "app-paket/museum-1.5.0.zip",
+  "sha256": "d2e35a27a9dde4cc6e5c212b9a0548de1e0edff24a214de16052576f7d51a8a8"
 }
