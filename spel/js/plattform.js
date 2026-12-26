@@ -23,16 +23,16 @@ export const PRODUKTER = {
   faltvaska: { usd: '$0.99', kr: 12, namn: ['Field Bag', 'Fältväska'], text: ['Steel pick, 30 shovels and 1,000 coins. Only once!', 'Stålhacka, 30 spadar och 1 000 mynt. Bara en gång!'], marke: ['Starter', 'Start'] },
   spadkorg: { usd: '$2.99', kr: 29, namn: ['Shovel Crate', 'Spadkorg'], text: ['60 shovels right away.', '60 spadar direkt.'] },
   dubbla: { usd: '$4.99', kr: 49, once: true, namn: ['Double Shovels', 'Dubbla spadar'], text: ['Room for 80 shovels, and they refill twice as fast. Forever.', 'Plats för 80 spadar, och de fylls på dubbelt så fort. För alltid.'] },
-  myntkista: { usd: '$7.99', kr: 79, namn: ['Coin Chest', 'Myntkista'], text: ['6,000 coins for tools and museum upgrades.', '6 000 mynt till verktyg och museets utbyggnad.'] },
-  expedition: { usd: '$11.99', kr: 119, namn: ['Expedition Chest', 'Expeditionskista'], text: ['Gold brush, 200 shovels and 10,000 coins.', 'Guldpensel, 200 spadar och 10 000 mynt.'], marke: ['Best value', 'Bäst värde'] },
-  bonevale: { usd: '$24.99', kr: 249, once: true, namn: ['All of Bonevale', 'Hela Bonevale'], text: ['Double shovels, a pick that never breaks, the gold brush and 20,000 coins.', 'Dubbla spadar, en hacka som aldrig går sönder, guldpenseln och 20 000 mynt.'], marke: ['Everything', 'Allt'] },
+  myntkista: { usd: '$7.99', kr: 79, namn: ['Coin Chest', 'Myntkista'], text: ['{0} coins for tools and museum upgrades.', '{0} mynt till verktyg och museets utbyggnad.'] },
+  expedition: { usd: '$11.99', kr: 119, namn: ['Expedition Chest', 'Expeditionskista'], text: ['Gold brush, 200 shovels and {0} coins.', 'Guldpensel, 200 spadar och {0} mynt.'], marke: ['Best value', 'Bäst värde'] },
+  bonevale: { usd: '$24.99', kr: 249, once: true, namn: ['All of Bonevale', 'Hela Bonevale'], text: ['Double shovels, a pick that never breaks, the gold brush and {0} coins.', 'Dubbla spadar, en hacka som aldrig går sönder, guldpenseln och {0} mynt.'], marke: ['Everything', 'Allt'] },
 };
 const PFX = BUNDLE + '.';
 const TESTKOP = Q.has('testkop');
 const NP = () => plug('NativePurchases');
 export const kanKopa = () => !!NP() || TESTKOP;
 const priser = {};
-export const prisText = (k) => priser[k] || PRODUKTER[k].usd;
+export const prisText = (k) => priser[k] || (NP() ? '...' : PRODUKTER[k].usd);   // kopkollen: inget pris förrän App Store har svarat
 let ge = () => false, harTx = () => false, sparaTx = () => {}, agt = () => false;
 // spel.js talar om hur ett köp ges, vilka transaktioner som redan bokförts och vilka engångsköp spelaren äger
 export function kopKopplingar(o){ ge = o.ge; harTx = o.harTx; sparaTx = o.sparaTx; agt = o.agt; }
@@ -82,7 +82,7 @@ export async function aterstall(tyst = false){
 export function startaButik(nar){
   const np = NP(); if(!np) return;
   try { np.addListener?.('transactionUpdated', (tx) => { const k = bokfor(tx); if(k){ if(!kopPagar) h('kop'); nar?.(k); } }); } catch { /* ok */ }
-  np.getProducts({ productIdentifiers: Object.keys(PRODUKTER).map(k => PFX + k), productType: 'inapp' })
+  np.getProducts({ productIdentifiers: Object.keys(PRODUKTER).map(k => PFX + k), productType: 'inapp', vantaTills: true })
     .then((r) => { for(const pr of r?.products || []){ const k = String(pr.identifier || pr.productIdentifier || '').slice(PFX.length);
       if(PRODUKTER[k] && pr.priceString){ const ps = String(pr.priceString).replace(/[\u00a0\u202f\u2009]/g, ' '); priser[k] = known(ps) ? ps : (pr.price != null && pr.currencyCode ? `${pr.price} ${pr.currencyCode}` : PRODUKTER[k].usd); } } nar?.(null); })
     .catch(() => {});

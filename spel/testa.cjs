@@ -28,12 +28,12 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   await tap(...verktyg(2)); await bild('guide-2');
   for(const k of [2, 3, 4]) await tap(...cell(k, 2)); await p.waitForTimeout(400); await bild('guide-3');
   await tap(...verktyg(1)); await bild('guide-4');
-  for(const k of [2, 3, 4]) for(let i = 0; i < 2; i++) await tap(...cell(k, 2)); await p.waitForTimeout(500); await bild('kaken-framme');
+  for(const k of [2, 3, 4]) await tap(...cell(k, 2)); await p.waitForTimeout(500); await bild('kaken-framme');
   await tap(...cell(3, 2)); await p.waitForTimeout(700);
   console.log('efter käken:', await S());
   const fynd = [[1, 4], [2, 4], [5, 4], [6, 4], [7, 4], [4, 6], [5, 6]];
   await tap(...verktyg(2)); for(const c of fynd) await tap(...cell(...c));
-  await tap(...verktyg(1)); for(const c of fynd) for(let i = 0; i < 2; i++) await tap(...cell(...c));
+  await tap(...verktyg(1)); for(const c of fynd) await tap(...cell(...c));
   await p.waitForTimeout(400); await bild('tre-ben-framme');
   await tap(...verktyg(2)); await tap(...cell(5, 1), 200); await bild('klonk');
   await tap(...verktyg(0)); await tap(...cell(5, 1), 200);
@@ -70,12 +70,31 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   await p.evaluate(() => { const s = window.SPEL.S(); s.platsId = 'trask'; s.gravning.trask = null; window.SPEL.T.modal = null; window.SPEL.T.nyPlats = null; });
   await p.evaluate(() => { const s = window.SPEL.S(); s.oppnade.trask = true; });
   await tap(...nav(1, 4), 300); await bild('karta-alla'); await tap(140, 85 + 2 * 61 + 41, 800); s = await S(); if(s.plats !== 'trask' || s.vy !== 'grav') fel.push('Gräv här tog inte spelaren till träsket'); await bild('trasket'); console.log('träsket:', await S());
+  // Glaciären och Vulkanön: expeditionerna köps på kartan, sedan grävs det i den nya gropen
+  await p.evaluate(() => { const s = window.SPEL.S(); window.SPEL.T.modal = null; window.SPEL.T.nyPlats = null; s.guide.klar = true; s.spadar = 300; s.pensel = 3; s.sond = true; s.hacka = { niva: 3, hall: 60 };
+    for(const d of window.SPEL.djur().slice(0, 3)) { for(const b of d.delar) s.museum.delar[d.id][b] = { sprickor: 0 }; s.museum.hela[d.id] = true; }
+    for(const k of ['ammonit', 'trilobit', 'hajtand', 'agg', 'oros', 'fotspar', 'ormbunke']) s.museum.sma[k] = 1; s.museum.barn = s.museum.snacka = 1; s.mynt = 900e6; s.vy = 'museum'; });
+  const plats = async (dj, id, i) => {
+    await p.evaluate(() => { window.SPEL.T.modal = null; window.SPEL.T.nyPlats = null; window.SPEL.T.tips = null; window.SPEL.S().vy = 'museum'; });
+    await p.evaluate(([id, dj]) => { window.SPEL.T.nyPlats = id; window.SPEL.T.nyDjur = dj; window.SPEL.T.modal = 'oppnad'; }, [id, dj]); await p.waitForTimeout(300); await bild('hittad-' + dj);
+    await tap(164, 273, 300); if((await S()).modal !== 'karta') fel.push('Karta-knappen öppnar inte kartan: ' + dj); await bild('karta-' + dj);
+    const fore = (await S()).mynt; await tap(180, 85 + i * 61 + 41, 700); const nu = await S(); if(nu.plats !== id || nu.vy !== 'grav' || nu.mynt >= fore) fel.push('expeditionen gick inte att köpa: ' + dj + JSON.stringify(nu));
+    await bild('grop-' + dj); await tap(...verktyg(3)); await tap(...cell(4, 4), 200); await tap(...verktyg(2)); for(let n = 0; n < 7; n++) await tap(...cell(4, 4), 60); for(let n = 0; n < 3; n++) await tap(...cell(5, 4), 60);
+    await p.evaluate(() => { const g = window.SPEL.S().gravning[window.SPEL.S().platsId]; g.celler.forEach(c => { if(c.f >= 0) c.L = []; }); g.fynd.forEach(f => { f.syns = true; }); }); await p.waitForTimeout(300); await bild('fynd-' + dj);
+    await p.evaluate(dj => { const s = window.SPEL.S(); s.vy = 'museum'; s.museum.sal = dj; const l = window.SPEL.djur().find(d => d.id === dj).delar; for(const b of l.slice(0, 7)) s.museum.delar[dj][b] = { sprickor: 0 }; s.nya = [{ typ: 'ben', djur: dj, del: l[7], sprickor: 0 }]; window.SPEL.T.tips = null; }, dj); await p.waitForTimeout(300); await bild('nastan-' + dj);
+    await tap(60, 451); await p.waitForTimeout(3500); await bild('hel-' + dj); await p.evaluate(() => { window.SPEL.T.modal = null; window.SPEL.T.nyPlats = null; window.SPEL.T.tips = null; }); await p.waitForTimeout(300); await bild('sal-' + dj);
+  };
+  await plats('mammut', 'glaciar', 3); await p.evaluate(() => { const s = window.SPEL.S().museum.sma; for(const k of ['slanda', 'kotte', 'isblomma', 'isfisk', 'stenyxa']) s[k] = 1; });
+  await plats('sabel', 'glaciar', 3); await plats('anky', 'vulkan', 4); await plats('spino', 'vulkan', 4);
+  await p.evaluate(() => { window.SPEL.S().mynt = 45e6; window.SPEL.T.modal = 'samling'; }); await p.waitForTimeout(200); await bild('samlingen');
+  await p.evaluate(() => { const s = window.SPEL.S(); s.museum.utbygg = { skyltar: 33, kassa: 30, guide: 8, souvenir: 14 }; window.SPEL.T.modal = 'bygg'; }); await p.waitForTimeout(200); await bild('bygg-sent');
+  await p.evaluate(() => { window.SPEL.T.modal = null; }); await tap(...nav(3, 4), 300); await tap(60, 87, 200); await bild('butik-sen'); await tap(153, 87, 200); await bild('skatter-sena'); await p.evaluate(() => { window.SPEL.T.modal = null; });
   // slut på spadar
-  await p.evaluate(() => { window.SPEL.S().spadar = 0; window.SPEL.S().verktyg = 'spade'; window.SPEL.T.modal = null; }); await tap(...cell(0, 0), 400); await bild('slut-pa-spadar');
+  await p.evaluate(() => { window.SPEL.S().vy = 'grav'; window.SPEL.S().spadar = 0; window.SPEL.S().verktyg = 'spade'; window.SPEL.T.modal = null; }); await tap(...cell(0, 0), 400); await bild('slut-pa-spadar');
   // dagens fynd och erbjudandet
   await p.evaluate(() => { const s = window.SPEL.S(), T = window.SPEL.T; T.modal = 'gava'; T.dagGava = { dag: 3, spadar: 25, mynt: 60 }; s.dag.svit = 3; }); await p.waitForTimeout(200); await bild('dagens-fynd');
   await p.evaluate(() => { window.SPEL.T.modal = 'erbj'; }); await p.waitForTimeout(200); await bild('startpaket');
   await p.evaluate(() => { window.SPEL.T.modal = 'notis'; }); await p.waitForTimeout(200); await bild('notisfragan');
   console.log('fel i konsolen:', fel.length ? fel : 'inga');
-  await b.close(); srv.close(); process.exit(fel.length ? 1 : 0);
+  setTimeout(() => process.exit(fel.length ? 1 : 0), 3000); await b.close(); process.exit(fel.length ? 1 : 0);
 });
