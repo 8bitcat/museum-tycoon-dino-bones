@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // Museum Tycoon: Dino Bones köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
 // heroes-tycoon/asc/asc-iap.mjs 2026-12-20. KÖPEN ÄR INTE INLAGDA ÄN (uppdraget 2026-12-20: «lägg inte upp köp än»):
 // PRODUKTER är tom tills spelsessionen bestämt köpen (KONCEPT.md: Fältväska 12 kr, Spadkorg ×60 29 kr, Ljudsonden 49 kr,
