@@ -1,5 +1,13 @@
 # Överlämning – Museum Tycoon: Dino Bones (2026-12-23 14:25)
 
+## Läget 26 december 2026 (gäller före äldre text nedan)
+
+- App Store: 1.1 är ute sedan 23 dec. Självuppdatering 1.2.1 är live. Nästa måste ha högre nummer.
+- Apprapporten på 1.2.1 är klar: https://kingensdator.taildec823.ts.net/rapport/museum-tycoon-dino-bones/
+- Nästa steg: bygg rapportens förslag när tornet skickar listan (inte p7, ljudet, utan Carls ja). Mät om balansen för s1, s2, s3, p1 och p2.
+- `asc/asc-app.mjs` och `asc/asc-iap.mjs` har ocommittade ändringar från en annan session. Låt dem vara.
+- Lokala master innehåller origin/master men är inte pushad.
+
 ## Balansrundan 2026-12-23
 - **Väntar hos Apple:** 1.1 bygge 3 (inskickad 23 dec). Självuppdateringen 1.2.0 går ut först när 1.1 är godkänd. `tools/slapp.mjs` stoppar annars.
 - **Klart att släppas:** grenen `balans` med Glaciären, Vulkanön, fyra nya djur och samlingen. Den bygger på master 2f28ed8.
