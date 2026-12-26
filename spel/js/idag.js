@@ -22,6 +22,8 @@ export const LEDTRAD = {
   trex: ['Huge jaws and tiny arms', 'Stora käkar och pyttesmå armar'], trike: ['Three horns and a frill of bone', 'Tre horn och en krage av ben'],
   stego: ['Plates on its back and spikes on its tail', 'Plattor på ryggen och taggar på svansen'], mammut: ['Long tusks and a warm coat', 'Långa betar och varm päls'],
   sabel: ['Teeth like daggers', 'Tänder som dolkar'], anky: ['Armour, and a club on its tail', 'Pansar och en klubba på svansen'], spino: ['A tall sail on its back', 'Ett högt segel på ryggen'],
+  plesio: ['A neck as long as its body', 'En hals lika lång som kroppen'], mosa: ['King of the sea, with a mouth full of teeth', 'Havets kung med munnen full av tänder'],
+  ptera: ['A long crest and wide wings', 'En lång kam och breda vingar'], quetzal: ['As tall as a giraffe, and it could fly', 'Lång som en giraff, och kunde flyga'],
 };
 // Vad besökarna vill se: bara sådant spelaren redan har. djur = [id], sma = [{ k, plats }]. Null om det inte finns något att visa.
 export function onskan(helg, djur, sma, R){

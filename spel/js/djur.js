@@ -1,31 +1,13 @@
 // Djuren i museet: T. rex, Triceratops, Stegosaurus, mammut, sabeltand, Ankylosaurus och Spinosaurus. Varje djur har åtta delar som grävs fram var för sig och
 // sätts på plats i salen. Skeletten ritas i en Form på 206×132 som läggs vid (10, 210) på skärmen, och varje del ritas
 // tre gånger: som skugga (saknas), guldkant runt skuggan och som ben (på plats). Sist kommer fynden i marken (FOSS).
-import { Form, ramp, brus } from './form.js';
-import { A, BONE, STEEL, GOLD, AMBER, SHELL, DEEP, VIT, spr } from './bas.js';
+import { Form, brus } from './form.js';
+import { A, BONE, STEEL, GOLD, AMBER, SHELL, VIT, spr } from './bas.js';
+import { HOL, TAND, med, bana, rorben, kotor, revbur, tander, dubbelbur, jord, rakt } from './byggsten.js';
+import { DJUR2, FYND2 } from './djur2.js';
 
-const r5 = (c, o) => ramp(c, 5, o);
-export const HOL = r5(0x3a2626);
-const TAND = r5(0xf8f0d8, { mid: 1, cool: 40 });
 const SIL = Array(6).fill(0x1e2234);
 export const SAL_X = 10, SAL_Y = 210, SAL_W = 206, SAL_H = 132;
-
-// ---------- byggstenar ----------
-// mjuk kurva genom punkterna, n prov: [x, y, tangentvinkel, t]
-function bana(p, n){ const out = [], g = i => p[Math.max(0, Math.min(p.length - 1, i))], f = (u, k) => { const i = Math.min(p.length - 2, Math.floor(u)), t = u - i, a = g(i - 1)[k], b = g(i)[k], c = g(i + 1)[k], d = g(i + 2)[k]; return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); };
-  for(let i = 0; i < n; i++){ const u = i / (n - 1) * (p.length - 1), e = 0.02, x = f(u, 0), y = f(u, 1), u2 = Math.min(p.length - 1, u + e), u1 = Math.max(0, u - e); out.push([x, y, Math.atan2(f(u2, 1) - f(u1, 1), f(u2, 0) - f(u1, 0)), i / (n - 1)]); } return out; }
-// rörben: smalt skaft och två ledknölar i varje ände
-function rorben(F, R, x0, y0, x1, y1, r0, r1, dl = 0){ const a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a), ny = Math.cos(a), mx = (x0 + x1) / 2 + nx * r0 * 0.25, my = (y0 + y1) / 2 + ny * r0 * 0.25, m = (r0 + r1) * 0.36;
-  F.part(); F.kedja([[x0, y0, r0 * 0.95], [x0 + (mx - x0) * 0.55, y0 + (my - y0) * 0.55, m * 1.05], [mx, my, m], [x1 + (mx - x1) * 0.45, y1 + (my - y1) * 0.45, m * 1.05], [x1, y1, r1 * 0.9]], R, { dl });
-  for(const [x, y, r] of [[x0, y0, r0], [x1, y1, r1]]) for(const s of [-1, 1]) F.ell(x + nx * s * r * 0.55, y + ny * s * r * 0.55, r * 0.78, r * 0.78, R, { dl }); }
-// kotor längs en kurva. r(t) = kroppens radie, tagg(t) = taggutskott uppåt, chev(t) = nedåt
-function kotor(F, R, b, r, tagg, chev, dl = 0){ for(const [x, y, a, t] of b){ let nx = Math.sin(a), ny = -Math.cos(a); if(ny > 0){ nx = -nx; ny = -ny; } const q = r(t), h = tagg ? tagg(t) : 0, k = chev ? chev(t) : 0, lut = -0.35;
-    F.part(); if(k > 0.6) F.cap(x - nx * q, y - ny * q, x - nx * (q + k) - 1.2, y - ny * (q + k), 0.7, 0.45, R, { dl: dl - 0.15 });
-    if(h > 0.6){ const tx = x + nx * (q + h) + lut * h * 0.4, ty = y + ny * (q + h); F.cap(x + nx * q * 0.5, y + ny * q * 0.5, tx, ty, Math.max(0.7, q * 0.48), Math.max(0.6, q * 0.4), R, { dl: dl + 0.05 }); }
-    F.ell(x, y, q * 1.12, q, R, { dl, rot: a }); } }
-// revben: bågar som går bakåt och sluter sig fram. s = 1 när djuret ser åt höger
-function revbur(F, R, b, len, dl, r = 1){ b.forEach(([x, y, , t]) => { const L = len(t); F.part(); F.kedja([[x + 0.6, y + 0.5, 1.3 * r], [x - L * 0.09, y + L * 0.22, 1.25 * r], [x - L * 0.15, y + L * 0.52, 1.35 * r], [x - L * 0.08, y + L * 0.8, 1.15 * r], [x + L * 0.05, y + L, 0.7 * r]], R, { dl }); }); }
-const tander = (F, pts, ner, ben) => { if(!ben) return; F.part({ shadow: false }); pts.forEach(([x, y, l]) => F.cap(x, y, x - 0.5, y + (ner ? l : -l), 1, 0.25, TAND, { dl: 0.15 })); };
 
 // ---------- T. rex ----------
 // skallen och käken i egna koordinater (52×46), så att fyndet i marken är samma skalle som i salen
@@ -44,7 +26,6 @@ export function rexKake(F, R, ben){
   if(!ben) return; F.ell(14.4, 37, 2.8, 1.3, HOL, { rot: 0.3 }); F.addLine(20, 41, 44, 42.4, -0.35); F.addLine(6, 31.4, 20, 36, 0.3);
   tander(F, [[24, 36.6, 3], [27.4, 37.4, 4], [31, 38, 4.6], [34.6, 38, 4], [38, 37.6, 4.6], [41.6, 37.4, 3.6], [45, 38, 2.8]], false, ben);
 }
-const med = (F, dx, dy, fn) => { F.ox += dx; F.oy += dy; fn(); F.ox -= dx; F.oy -= dy; };
 const REX_RYGG = bana([[84, 47], [100, 43], [118, 42], [132, 40]], 11), REX_HALS = bana([[133, 39], [141, 33], [146, 25], [153, 19]], 8), REX_SVANS = bana([[2, 28], [18, 38], [40, 46], [62, 49], [80, 48]], 21);
 function rexBen(F, R, kx, ky, ax, ay, tx, ty, dl){   // höft → knä → vrist → tårot
   F.part(); F.cap(ax - 1, ay + 1, tx, ty, 2.2, 2, R, { dl }); F.cap(ax + 1.4, ay + 1, tx + 1.6, ty, 1.4, 1.3, R, { dl: dl - 0.15 });
@@ -120,7 +101,6 @@ const STEGO_MITT = { skalle: [200, 294], plattor: [104, 226], hals: [122, 254], 
 
 // ---------- Mammuten (Glaciären) ----------
 const backenben = (F, R, dx, dy, ben) => med(F, dx, dy, () => { F.part(); F.cap(68, 58, 56, 74, 2.4, 1.3, R, { dl: -0.1 }); F.part(); F.poly([[52, 53], [57, 45], [70, 42], [84, 43], [90, 48], [84, 53], [76, 55], [72, 61], [66, 60], [63, 55]], R, { l: 0.42, bev: 0.32, f: ben ? brus(0.12, 6, 2, 2) : null }); if(ben) F.ell(70, 56, 2.4, 2.2, HOL); });
-const dubbelbur = (F, R, b, len) => { revbur(F, R, b.map(([x, y, a, t]) => [x + 3, y + 1, a, t]), t => len(t) - 1, -0.42, 1.05); revbur(F, R, b, len, 0.02, 1.2); };
 export function mammutSkalle(F, R, ben){
   F.part(); F.poly([[13, 41], [21, 47], [29, 52], [35, 58], [33, 62], [24, 60], [15, 54], [10, 46]], R, { l: 0.14, bev: 0.28 });
   F.part(); F.poly([[8, 33], [5, 22], [8, 11], [16, 3], [25, 1], [33, 5], [37, 14], [37, 24], [41, 33], [45, 45], [43, 53], [37, 53], [33, 46], [26, 43], [15, 43]], R, { l: 0.46, bev: 0.3, f: ben ? (x, y) => brus(0.13, 5, 2, 2)(x, y) + (y < 9 ? 0.12 : x < 11 ? -0.1 : 0) : null });
@@ -237,6 +217,7 @@ export const DJUR = [
   { id: 'spino', namn: ['Spinosaurus', 'Spinosaurus'], plats: 'vulkan', td: SPINO_TD, ordning: SPINO_ORDNING, mitt: SPINO_MITT, stall: [[46, 62], [120, 50], [156, 36]],
     delar: [['skalle', 'spinoskalle', ['The skull', 'Skallen']], ['kake', 'spinokake', ['The jaw', 'Käken']], ['segel', 'segel', ['The sail', 'Seglet']], ['hals', 'hals', ['The backbone', 'Ryggkotorna']],
       ['revben', 'revben', ['The ribs', 'Revbenen']], ['armar', 'armar', ['The arms', 'Armarna']], ['ben', 'ben', ['The legs', 'Benen']], ['svans', 'svans', ['The tail', 'Svansen']]] },
+  ...DJUR2,
 ];
 export const DJUR_AV = Object.fromEntries(DJUR.map(d => [d.id, d]));
 for(const d of DJUR) d.delId = d.delar.map(x => x[0]);
@@ -260,8 +241,6 @@ export function skelett(id){
 
 // ---------- fynden i marken ----------
 // Fotavtryck i rutor (w × h, en ruta är 24 bildpunkter). Varje fynd ligger halvt inbäddat, med jord i nederkanten.
-const jord = (F, pts) => { F.part({ line: false }); for(const [x, y, r] of pts) F.ell(x, y, r * 2, r * 0.8, DEEP, { dl: 0.05, f: brus(0.4, 2) }); };
-const rakt = (x0, x1, y, b, n) => bana([[x0, y + b], [(x0 + x1) / 2, y - b], [x1, y + b * 0.4]], n);
 export const FYND = {
   kake: { w: 3, h: 1, im: spr(66, 24, F => { F.part(); F.poly([[2, 9], [9, 5], [16, 8], [30, 10.4], [46, 10], [58, 7.6], [63, 9], [63.6, 13], [58, 18], [42, 21], [24, 19.6], [9, 16], [3, 13]], BONE, { l: 0.42, bev: 0.32, f: brus(0.13, 7, 2, 2) }); F.ell(16, 12.4, 3.2, 1.6, HOL, { rot: 0.2 }); F.addLine(24, 16.4, 58, 15, -0.36); F.addLine(8, 7, 20, 10, 0.3);
     tander(F, [[25, 10.4, 4], [29.4, 11, 6], [34, 11.4, 7], [38.6, 11.2, 5.6], [43, 11, 7], [47.6, 10.6, 5.4], [52, 9.8, 5], [56.4, 9, 4], [60, 9, 3]], false, true); jord(F, [[14, 20, 2.4], [36, 22, 3], [56, 20, 2]]); }) },
@@ -291,4 +270,5 @@ export const FYND = {
   segel: { w: 2, h: 2, im: spr(46, 44, F => { for(let i = 0; i < 7; i++){ const u = (i - 3) / 3, h = 24 + 14 * (1 - u * u); F.part(); F.kedja([[23 + u * 13, 41, 2.4], [23 + u * 16, 41 - h * 0.5, 1.9], [23 + u * 19, 42 - h, 2.3]], BONE, { dl: i % 2 ? -0.12 : 0.05 }); } jord(F, [[12, 41, 3], [24, 42, 3.4], [36, 41, 3]]); }) },
   barn: { w: 1, h: 1, im: spr(20, 22, F => { F.part(); F.poly([[4, 6], [9, 1.6], [15, 3], [18, 9], [16, 16], [10, 20], [4, 17], [1.6, 11]], AMBER, { l: 0.22, bev: 0.35, f: (x, y) => (x + y < 14 ? 0.32 : x + y > 24 ? -0.25 : 0) }); F.pxs(0x4a2410, 10, 9, 10, 10, 10, 11, 10, 12, 9, 13, 11, 13, 8, 10, 12, 10, 8, 12, 12, 12, 7, 14, 13, 14, 9, 8, 11, 8); F.pxs(0xf8c860, 8, 9, 12, 9, 7, 8, 13, 8); F.pxs(0xfffbe0, 6, 5, 5, 6, 7, 4, 5, 7); }) },
   snacka: { w: 1, h: 1, im: spr(23, 22, F => { F.part(); F.ell(11, 10.6, 9, 8.8, SHELL, { f: (x, y) => ((Math.atan2(y - 10.6, x - 11) * 10 / Math.PI + 40) % 1 < 0.5 ? 0.16 : -0.16) }); for(let t = 0; t < 15; t += 0.12){ const r = 0.5 + t * 0.56, a = t * 0.95; F.px(11 + Math.cos(a) * r, 10.6 + Math.sin(a) * r, SHELL[4]); F.add(11 + Math.cos(a) * (r + 1), 10.6 + Math.sin(a) * (r + 1), 0.2); } F.pxs(VIT, 6, 4, 7, 3, 5, 5); jord(F, [[10, 20, 2.2]]); }) },
+  ...FYND2,
 };

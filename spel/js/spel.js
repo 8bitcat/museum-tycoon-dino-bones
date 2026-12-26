@@ -9,7 +9,8 @@ import { ljudStart, ljud, musik, harMusik, installning, satt as sattLjud } from 
 import * as P from './plattform.js';
 import { VERSION as VERSION_TEXT } from './config.js';
 import { SMAFYND } from './smafynd.js';
-import { STEG, GROP, SMA_CHANS, byggPris, kassaSek, korgPris, KISTA, DUBBLETT_SEK, VERKTYG } from './balans.js';
+import { STEG, GROP, SMA_CHANS, byggPris, kassaSek, korgPris, KISTA, DUBBLETT_SEK, VERKTYG, PARK } from './balans.js';
+import { ritaParkbild } from './park.js';
 import { UPPDRAG, LON, LEDTRAD, dagensUppdrag, helgId, onskan } from './idag.js';
 import { vanner } from './vanner.js';
 const { A, W, H, FONT, fill, put, text, panel, pergament, kort, nisch, knapp, stapel, bubbla, IK, glimt, skugga, figur, NAT, GUL, K, BONE, FOSS, RUTA, GX, GY, N } = G;
@@ -46,11 +47,14 @@ const PLATSER = [
   { id: 'trask', namn: ['The Swamp', 'Träsket'], sma: ['ormbunke', 'slanda', 'kotte'] },
   { id: 'glaciar', namn: ['The Glacier', 'Glaciären'], sma: ['isblomma', 'isfisk', 'stenyxa'] },
   { id: 'vulkan', namn: ['Volcano Isle', 'Vulkanön'], sma: ['obsidian', 'olivin', 'lavablad'] },
+  { id: 'havet', namn: ['The Sea Floor', 'Havsbotten'], sma: ['sjostjarna', 'sjolilja', 'krabba'] },
+  { id: 'moln', namn: ['Cloud Peaks', 'Molntopparna'], sma: ['fjader', 'skalbagge', 'ginkgo'] },
 ];
 for(const p of PLATSER) p.djur = DJUR.filter(d => d.plats === p.id).map(d => d.id);
 const SMA_NAMN = { ammonit: ['Ammonite', 'Ammonit'], trilobit: ['Trilobite', 'Trilobit'], hajtand: ['Shark tooth', 'Hajtand'], agg: ['Dino egg', 'Dinoägg'], oros: ['Desert rose', 'Ökenros'], fotspar: ['Footprint', 'Fotspår'],
   ormbunke: ['Fern', 'Ormbunke'], slanda: ['Dragonfly', 'Trollslända'], kotte: ['Stone cone', 'Stenkotte'], isblomma: ['Ice flower', 'Isblomma'], isfisk: ['Frozen fish', 'Frusen fisk'], stenyxa: ['Stone axe', 'Stenyxa'],
-  obsidian: ['Obsidian', 'Obsidian'], olivin: ['Olivine', 'Olivin'], lavablad: ['Lava leaf', 'Lavablad'] };
+  obsidian: ['Obsidian', 'Obsidian'], olivin: ['Olivine', 'Olivin'], lavablad: ['Lava leaf', 'Lavablad'],
+  sjostjarna: ['Sea star', 'Sjöstjärna'], sjolilja: ['Sea lily', 'Sjölilja'], krabba: ['Crab', 'Krabba'], fjader: ['Feather', 'Fjäder'], skalbagge: ['Beetle', 'Skalbagge'], ginkgo: ['Ginkgo leaf', 'Ginkgoblad'] };
 const PLATS = Object.fromEntries(PLATSER.map(p => [p.id, p]));
 const BG = {}, bakgrund = id => BG[id] || (BG[id] = G.faltBakgrund(id, L(['Shop', 'Butik'])));
 const RUTH_PEKA = G.RUTH('peka'), RUTH_PENSEL = G.RUTH('pensel'), RUTH_MUS = G.RUTH('peka', true);
@@ -126,14 +130,14 @@ function nyttLage(){ return { v: 2, mynt: 30, spadar: 40, spadT: Date.now(), hac
   dag: { senast: null, svit: 0, i: 0 }, st: { dagar: 0, sessioner: 0, forsta: idag(), sistDag: null },
   kop: { own: {}, tx: [], erbj: null, evig: false }, exp: {}, korg: { d: null, n: 0 } }; }
 // gamla sparfiler får det som kommit till. Inget tas bort och inget låses.
-function fyllPa(s){ s.exp ||= {}; s.korg ||= { d: null, n: 0 }; s.museum.sma ||= {}; s.museum.guld ||= {}; s.affisch |= 0; s.stamplar |= 0; for(const d of DJUR) s.museum.delar[d.id] ||= {}; return s; }
+function fyllPa(s){ s.exp ||= {}; s.korg ||= { d: null, n: 0 }; s.museum.sma ||= {}; s.museum.guld ||= {}; s.museum.park ||= {}; s.affisch |= 0; s.stamplar |= 0; for(const d of DJUR) s.museum.delar[d.id] ||= {}; return s; }
 function ladda(){ try{ const j = JSON.parse(localStorage.getItem(NYCKEL)); if(j && j.v === 2 && j.gravning) return fyllPa(j); }catch(e){} return null; }
 function spara(){ try{ localStorage.setItem(NYCKEL, JSON.stringify(S)); }catch(e){} }
 let S = ladda();
 const befintlig = !!S;
 if(!S) S = fyllPa(nyttLage());
 const T = { tid: 0, partiklar: [], texter: [], flyg: [], besok: [], bonus: [], skak: 0, tips: null, stor: null, acc: 0, placera: [], visaMynt: S.mynt, modal: null, slag: null, helNar: 0, helDjur: null,
-  kassaFullSagt: 0, flik: 'verktyg', svar: null, slutSagt: -99, iapVisad: false, slutIap: false, nyPlats: null, nyDjur: null, dagGava: null, scroll: 0,
+  kassaFullSagt: 0, flik: 'verktyg', svar: null, slutSagt: -99, iapVisad: false, slutIap: false, nyPlats: null, nyDjur: null, dagGava: null, scroll: 0, blad: 0,
   ruth: { x: 22, y: 186, tx: 22, ty: 186, flip: false, v: null, slag: 0, sist: 9 }, bitar: [], vagor: [], svarRad: null, resa: null, byt: null, bygge: null, byggt: null, borta: null, stilla: 0, malSkak: 0, passT: 0 };
 const grav = () => S.gravning[S.platsId];
 
@@ -146,7 +150,8 @@ const antalHela = () => DJUR.filter(d => S.museum.hela[d.id]).length;
 const ub = k => S.museum.utbygg[k] | 0;
 const entre = () => Math.round((1 + totBen() + Math.min(3, S.museum.barn) + Math.min(3, S.museum.snacka) + 6 * antalHela()) * (1 + 0.25 * ub('skyltar')) * (helgAktiv() ? LON.entre : 1));
 const helgAktiv = () => !!S.helg?.stallt && S.helg.id === helgId();
-const takt = () => (0.08 + 0.04 * totBen() + 0.15 * antalHela()) * (1 + 0.3 * ub('guide'));
+const antalPark = () => Object.keys(PARK.pris).filter(k => S.museum.park[k]).length;
+const takt = () => (0.08 + 0.04 * totBen() + 0.15 * antalHela()) * (1 + 0.3 * ub('guide')) * (1 + PARK.lockar * antalPark());
 const inkomst = () => takt() * entre();                    // mynt i sekunden
 const kassaMax = () => Math.round(Math.max((100 + 30 * totBen() + 150 * antalHela()) * (1 + 0.6 * ub('kassa')), inkomst() * kassaSek(ub('kassa'))));
 const stjarnor = () => DJUR.reduce((s, d) => s + Math.floor(antalBen(d.id) / 2) + (S.museum.hela[d.id] ? 2 : 0), 0) + antalSma();
@@ -194,7 +199,7 @@ cv.addEventListener('pointerdown', e => {
   const lager = T.modal ? 1 : 0;
   for(const b of KN.filter(b => b.lager === lager).reverse()) if(inne(b, x, y)) return b.fn(x, y - b.dy);
 });
-const oppnaModal = m => { T.modal = m; ljud('klick'); };
+const oppnaModal = m => { if(m === 'karta') T.blad = bladAv((PLATSER.find(p => redoSteg(p.id)) || PLATS[S.platsId]).id); if(m === 'samling') T.blad = bladAv(S.platsId); T.modal = m; ljud('klick'); };
 
 // ---------- effekter ----------
 const R_ = Math.random;
@@ -396,6 +401,15 @@ function bygg(k){
  if(n < 9 || (n + 1) % 5 === 0) P.h('utbyggnad', { plats: k + (n + 1) });
 }
 
+// Museiparken: köps en gång, syns i målningen och lockar fler besökare
+const PARKNAMN = { fontan: ['Fountain', 'Fontän'], rutschkana: ['Dino slide', 'Dinorutschkana'], kafe: ['Museum café', 'Museikafé'], vaxthus: ['Greenhouse', 'Växthus'], tag: ['Park train', 'Parktåg'], ballong: ['Balloon', 'Luftballong'] };
+function kopPark(k){
+  const pris = PARK.pris[k]; if(S.museum.park[k] || stjarnor() < PARK.krav) return;
+  if(S.mynt < pris) return saknarMynt(pris);
+  S.mynt -= pris; S.museum.park[k] = 1; rakna('bygg'); T.parkNy = { k, t: 0 }; ljud('fanfar'); P.h('park', { plats: k });
+  svara(L(['{0} is ready! More visitors are coming.', '{0} är klar! Fler besökare kommer.'], L(PARKNAMN[k])), { ok: true });
+}
+
 // ---------- Fältbutiken (mynt) och köpen (App Store) ----------
 const hackIkon = () => [IK.hacka, IK.hacka, IK.stalhacka, IK.titanhacka][S.hacka.niva];
 function varor(){
@@ -571,7 +585,9 @@ function nastaMal(){
   if(kvar === 1) return L(['1 star to {0}', '1 stjärna till {0}'], platsNamn(nd.plats));
   if(kvar <= 3) return L(['{0} stars to {1}', '{0} stjärnor till {1}'], kvar, platsNamn(nd.plats));
   if(saknas.length) return L(['{0}: {1} bones left', '{0}: {1} ben kvar'], djurNamn(dj), saknas.length);
+  if(st >= PARK.krav && antalPark() < 6 && T.tid % 12 > 6) return L(['The museum park: {0} of {1}', 'Museiparken: {0} av {1}'], antalPark(), 6);
   if(antalSma() < SMA_ALLA.length + 2) return L(['The collection: {0} of {1}', 'Samlingen: {0} av {1}'], antalSma(), SMA_ALLA.length + 2);
+  if(st >= PARK.krav && antalPark() < 6) return L(['The museum park: {0} of {1}', 'Museiparken: {0} av {1}'], antalPark(), 6);
   return '';
 }
 // en smal remsa under namnet
@@ -895,9 +911,13 @@ function ritaButik(){
   }
 }
 const k_tid = () => { if(!erbjudandeAktivt()) return null; const ms = 72 * 3600e3 - (Date.now() - S.kop.erbj.t), h = Math.floor(ms / 3600e3), m = Math.floor(ms / 60e3) % 60; return h + ':' + String(m).padStart(2, '0'); };
+// kartan och samlingen har fem platser per blad
+const BLAD = 5, bladAv = id => Math.floor(PLATSER.findIndex(p => p.id === id) / BLAD);
+const redoSteg = id => { const nd = nastaDjur(id); return !!nd && !!STEG[nd].pris && stjarnor() >= STEG[nd].krav; };
+function bladKnapp(y, lys){ const n = T.blad ? 0 : 1; knappRad(37, y, 160, 15, n ? L(['Distant lands', 'Fjärran platser']) + ' >' : '< Bonevale', lys ? 0xe8783c : 0x55669c, () => { T.blad = n; ljud('klick'); }, lys ? { ram: true } : {}); }
 function ritaKarta(){
-  ruta(7, 66, 220, 340, 'Bonevale');
-  PLATSER.forEach((p, i) => {
+  ruta(7, 66, 220, 340, T.blad ? L(['Distant lands', 'Fjärran platser']) : 'Bonevale');
+  PLATSER.slice(T.blad * BLAD, (T.blad + 1) * BLAD).forEach((p, i) => {
     const y = 85 + i * 61, op = oppen(p.id), har = S.platsId === p.id, nd = nastaDjur(p.id), ST = nd && STEG[nd], redo = nd && ST.pris && stjarnor() >= ST.krav;
     kort(c, 12, y, 210, 57, op ? (har ? 'guld' : 'vanlig') : 'last'); put(c, G.vinjett(p.id, !op), 16, y + 6);
     const utrusta = x => { prisKnapp(x, y + 31, 73, ST.pris, S.mynt >= ST.pris); yta(x, y + 28, 73, 27, () => kopSteg(nd), 1); };
@@ -917,7 +937,8 @@ function ritaKarta(){
       else FONT.para(c, L(['Needs {0} stars (you have {1})', 'Kräver {0} stjärnor (du har {1})'], ST ? ST.krav : 0, stjarnor()), 68, y + 23, 146, { color: '#3c3450', lh: 10 });
     }
   });
-  text(c, L(['Bones and new finds give you stars.', 'Ben och nya småfynd ger stjärnor.']), 117, 392, { align: 'c', color: '#b8c4e8' });
+  if(T.blad){ text(c, L(['Bones and new finds give you stars.', 'Ben och nya småfynd ger stjärnor.']), 117, 222, { align: 'c', color: '#b8c4e8' }); IK.stjarna && put(c, IK.stjarna, 100, 240); text(c, String(stjarnor()), 119, 244, { color: '#f6d050' }); }
+  bladKnapp(388, PLATSER.some(p => bladAv(p.id) !== T.blad && redoSteg(p.id)));
 }
 // samlingen i montern: tre småfynd per plats, bärnsten och snäcka
 function ritaSamling(){
@@ -925,13 +946,14 @@ function ritaSamling(){
   const fack = (im, namn, x, y, har) => { nisch(c, x, y, 28, 27); if(har) put(c, im, x + Math.round((28 - im.width) / 2), y + Math.round((27 - im.height) / 2)); else text(c, '?', x + 14, y + 10, { align: 'c', color: '#7a8cc0' }); FONT.para(c, har ? namn : '...', x + 31, y + 5, 38, { color: har ? BL : '#a08868', lh: 9 }); };
   // småfynden: namnet står under rutan, så att det får plats på alla språk
   const ruta3 = (im, namn, x, y, har) => { nisch(c, x + 20, y, 28, 24); if(har) put(c, im, x + 20 + Math.round((28 - im.width) / 2), y + Math.round((24 - im.height) / 2)); else text(c, '?', x + 34, y + 8, { align: 'c', color: '#7a8cc0' }); text(c, har ? namn : '...', x + 34, y + 26, { align: 'c', color: har ? BL : '#a08868' }); };
-  PLATSER.forEach((p, i) => { const y = 84 + i * 50; kort(c, 11, y, 212, 48, oppen(p.id) ? 'vanlig' : 'last'); text(c, L(p.namn), 17, y + 3, MORK);
+  PLATSER.slice(T.blad * BLAD, (T.blad + 1) * BLAD).forEach((p, i) => { const y = 84 + i * 50; kort(c, 11, y, 212, 48, oppen(p.id) ? 'vanlig' : 'last'); text(c, L(p.namn), 17, y + 3, MORK);
     p.sma.forEach((k, n) => ruta3(SMAFYND[k].im, smaNamn(k), 14 + n * 69, y + 12, S.museum.sma[k])); });
-  kort(c, 11, 334, 212, 34); fack(IK.barn, L(['Amber', 'Bärnsten']), 14, 337, S.museum.barn); fack(IK.snacka, L(['Seashell', 'Snäcka']), 118, 337, S.museum.snacka);
-  text(c, L(['{0} of {1} kinds', '{0} av {1} sorter'], antalSma(), SMA_ALLA.length + 2), 117, 375, { align: 'c', color: '#f6d050' }); text(c, L(['Each new kind gives a star.', 'Varje ny sort ger en stjärna.']), 117, 388, { align: 'c', color: '#b8c4e8' });
+  if(!T.blad){ kort(c, 11, 334, 212, 34); fack(IK.barn, L(['Amber', 'Bärnsten']), 14, 337, S.museum.barn); fack(IK.snacka, L(['Seashell', 'Snäcka']), 118, 337, S.museum.snacka); }
+  text(c, L(['{0} of {1} kinds', '{0} av {1} sorter'], antalSma(), SMA_ALLA.length + 2), 117, 373, { align: 'c', color: '#f6d050' }); if(T.blad) text(c, L(['Each new kind gives a star.', 'Varje ny sort ger en stjärna.']), 117, 200, { align: 'c', color: '#b8c4e8' });
+  bladKnapp(385, false);
 }
 function ritaBygg(){
-  ruta(7, 78, 220, 312, L(['Build the museum', 'Bygg ut museet']));
+  ruta(7, 78, 220, 328, L(['Build the museum', 'Bygg ut museet']));
   put(c, IK.mynt, 14, 90); text(c, tal(S.mynt), 32, 94, { color: '#f6d050' });
   Object.entries(UTBYGG).forEach(([k, U], i) => {
     const y = 109 + i * 65, n = ub(k), pris = byggPris(k, n), max = pris == null, steg = n % 10, ik = { skyltar: IK.affisch, kassa: IK.kassa, guide: IK.guide, souvenir: IK.gose }[k];
@@ -943,7 +965,16 @@ function ritaBygg(){
     if(max) klarMarke(L(['Max', 'Max']), 161, y + 19, 56); else prisKnapp(161, y + 19, 56, pris, S.mynt >= pris);
     yta(161, y + 16, 56, 27, () => bygg(k), 1);
   });
-  text(c, L(['Entry {0} · till holds {1}', 'Entré {0} · kassan rymmer {1}'], tal(entre()), tal(kassaMax())), 117, 374, { align: 'c', color: '#9ce0d4' });
+  text(c, L(['Entry {0} · till holds {1}', 'Entré {0} · kassan rymmer {1}'], tal(entre()), tal(kassaMax())), 117, 373, { align: 'c', color: '#9ce0d4' });
+  const st = stjarnor(), kan = st >= PARK.krav && Object.entries(PARK.pris).some(([k, p]) => !S.museum.park[k] && S.mynt >= p);
+  if(st >= PARK.krav) knappRad(37, 385, 160, 17, L(['The museum park', 'Museiparken']) + ' >', kan ? 0xe8783c : 0x55669c, () => { T.modal = 'park'; ljud('klick'); }, kan ? { ram: true } : {});
+  else { const s = L(['The museum park', 'Museiparken']) + ': ' + PARK.krav, w = FONT.textW(s) + 18; text(c, s, 117 - w / 2, 390, { color: '#9aa8d8' }); put(c, IK.stjarna, 117 + w / 2 - 15, 386); }
+}
+function ritaPark(){
+  ruta(7, 66, 220, 340, L(['The museum park', 'Museiparken'])); ritaParkbild(c, 14, 84, T.tid, S.museum.park, T.parkNy);
+  Object.entries(PARK.pris).forEach(([k, pris], i) => { const y = 223 + i * 27, har = S.museum.park[k]; kort(c, 12, y, 210, 25, har ? 'guld' : 'vanlig'); text(c, L(PARKNAMN[k]), 20, y + 9, MORK);
+    if(har) put(c, IK.stjarna, 200, y + 5); else { prisKnapp(158, y + 2, 60, pris, S.mynt >= pris); yta(120, y - 1, 102, 27, () => kopPark(k), 1); } });
+  text(c, L(['Each one brings 10% more visitors.', 'Var och en ger 10 % fler besökare.']), 117, 390, { align: 'c', color: '#b8c4e8' });
 }
 let menyRader = [];
 function ritaMeny(){
@@ -985,7 +1016,7 @@ function ritaHel(){
   kort(c, 24, 245, 186, 48, 'guld'); put(c, G.vinjett(plats, false), 27, 247); text(c, L(PLATS[plats].namn), 80, 252, MORK);
   FONT.para(c, ny ? L(['New dig site: here lies a {0}.', 'Ny grävplats: här ligger en {0}.'], djurNamn(nd)) : L(['New tracks: a {0}!', 'Nya spår: en {0}!'], djurNamn(nd)), 80, 264, 126, { color: TE, lh: 10 });
   knappRad(26, 300, 84, 24, L(['Stay here', 'Stanna här']), 0x55669c, () => { T.nyPlats = null; klar(); });
-  knappRad(118, 300, 92, 24, pris ? L(['Map', 'Karta']) : L(['Go there', 'Åk dit']), 0xe8783c, () => { T.nyPlats = null; klar(); if(pris) T.modal = 'karta'; else gaTillPlats(plats); }, { ram: true });
+  knappRad(118, 300, 92, 24, pris ? L(['Map', 'Karta']) : L(['Go there', 'Åk dit']), 0xe8783c, () => { T.nyPlats = null; klar(); if(pris){ T.blad = bladAv(plats); T.modal = 'karta'; } else gaTillPlats(plats); }, { ram: true });
 }
 // en ny utgrävning när hackan är trasig: frågan innan gropen kastas
 function ritaNyGrop(){
@@ -1014,7 +1045,7 @@ function ritaOppnad(){
   text(c, L(p.namn), 117, 210, { align: 'c', color: '#fff0a0', shadow: '#1c2240' });
   FONT.para(c, L(['Ruth has found a map. Bones of a {0} are said to lie here.', 'Ruth har hittat en karta. Här ska det ligga ben av en {0}.'], djurNamn(dj)), 30, 224, 174, { color: '#dfe4f4', lh: 10 });
   knappRad(26, 262, 88, 23, L(['Later', 'Senare']), 0x55669c, () => { T.nyPlats = null; T.modal = null; });
-  knappRad(120, 262, 88, 23, ST.pris ? L(['Map', 'Karta']) : L(['Go there', 'Åk dit']), 0x4aa8a0, () => { const id = T.nyPlats; T.nyPlats = null; if(ST.pris){ T.modal = 'karta'; ljud('klick'); } else gaTillPlats(id); });
+  knappRad(120, 262, 88, 23, ST.pris ? L(['Map', 'Karta']) : L(['Go there', 'Åk dit']), 0x4aa8a0, () => { const id = T.nyPlats; T.nyPlats = null; if(ST.pris){ T.blad = bladAv(id); T.modal = 'karta'; ljud('klick'); } else gaTillPlats(id); });
 }
 function ritaGava(){
   dimma(0.55);
@@ -1089,6 +1120,7 @@ function uppdatera(dt){
   if(T.byt){ T.byt.t += dt; if(T.byt.t > 0.24) T.byt = null; }
   T.malSkak = Math.max(0, T.malSkak - dt); T.idagPuls = Math.max(0, (T.idagPuls || 0) - dt);
   if(T.svarRad){ T.svarRad.t += dt; if(!T.modal || T.svarRad.t > (T.svarRad.ok ? 1.8 : 4)) T.svarRad = null; }
+  if(T.parkNy && (T.parkNy.t += dt) > 1) T.parkNy = null;
   if(T.byggt){ T.byggt.t += dt; if(T.byggt.t > 0.6) T.byggt = null; }
   if(T.bygge){ const b = T.bygge, fore = b.t; b.t += dt; const nu = t => fore < t && b.t >= t;
     if(b.k === 'skyltar'){ const x = b.n % 2 ? 226 : 8, y = 116 + Math.floor(b.n / 2) * 24; if(nu(0.52) || nu(0.86) || nu(1.2)){ ljud('hacka'); puff(x, y, [0xfff0a0, 0xd8a030], 5, 18); } if(nu(1.5)) puff(x, y + 8, [0xfff8ec, 0xffe890], 14, 30); }
@@ -1128,7 +1160,7 @@ function uppdatera(dt){
   guideSteg(); kollaErbjudanden();
   sparT += dt; if(sparT > 2){ sparT = 0; spara(); }
 }
-const MODALER = { butik: ritaButik, karta: ritaKarta, samling: ritaSamling, meny: ritaMeny, hel: ritaHel, bygg: ritaBygg, fler: ritaFler, oppnad: ritaOppnad, gava: ritaGava, erbj: ritaErbj, slut: ritaSlut, borta: ritaBorta, idag: ritaIdag, vanner: ritaVanner, vankod: ritaVanKod, ge: ritaGe, sprak: ritaSprak, nygrop: ritaNyGrop };
+const MODALER = { butik: ritaButik, karta: ritaKarta, samling: ritaSamling, meny: ritaMeny, hel: ritaHel, bygg: ritaBygg, park: ritaPark, fler: ritaFler, oppnad: ritaOppnad, gava: ritaGava, erbj: ritaErbj, slut: ritaSlut, borta: ritaBorta, idag: ritaIdag, vanner: ritaVanner, vankod: ritaVanKod, ge: ritaGe, sprak: ritaSprak, nygrop: ritaNyGrop };
 function ritaScen(){
   if(T.skak > 0) c.translate(Math.round((R_() - 0.5) * 3), Math.round((R_() - 0.5) * 3));
   if(S.vy === 'grav') ritaFalt(); else ritaMuseum();

@@ -8,7 +8,7 @@ import { TEMA } from './mark.js';
 
 // ---------- grävplatsens liv ----------
 const h = A.hash, B = W + 2 * E, varv = (v, n) => ((v % n) + n) % n;
-const FAGEL = { kust: 0x5a6478, glaciar: 0x5a6478, oken: 0x4a2c30, trask: 0x3a4a40 };
+const FAGEL = { kust: 0x5a6478, glaciar: 0x5a6478, oken: 0x4a2c30, trask: 0x3a4a40, havet: 0xf8f4ec };
 // himlen, molnen, vattnet och berget. (0, 0) = spelets övre vänstra hörn på en telefon utan extra plats
 export function ritaHimmel(c, id, tid){
   const L = levande(id); put(c, L.him, -E, -U);
@@ -16,6 +16,7 @@ export function ritaHimmel(c, id, tid){
     if(id === 'vulkan'){ put(c, m.im, m.x + Math.round(Math.sin(tid * 0.35 + i * 0.8) * (1 + i * 0.5)), m.y - Math.round((Math.sin(tid * 0.5 + i) + 1) * (0.6 + i * 0.2))); continue; }
     put(c, m.im, Math.round(varv(m.x + tid * (1 + m.s * 1.6) + E + 70, B + 140) - E - 70), m.y); }
   if(id === 'trask'){ for(let i = 0; i < 3; i++){ const y = 96 + i * 13, x = Math.round(Math.sin(tid * 0.12 + i * 2) * 26); for(let k = 0; k < 6; k++) fill(c, -E + varv(x + k * 62 + i * 21, B + 40) - 20, y + (k % 3), 34 + (k * 7) % 20, 1, 'rgba(240,248,228,0.3)'); } }
+  if(id === 'moln'){ const t = varv(tid, 24); if(t < 17) for(const [i, dy] of [[0, 0], [1, 14]]){ const x = Math.round(-E - 20 + t * 21 - i * 26), y = Math.round(62 + dy + Math.sin(t * 0.7 + i) * 7), u = [2, 1, 0, -1, 0, 1][Math.floor(tid * 4 + i * 2) % 6], F = 0x54508c; fill(c, x - 1, y, 5, 2, F); fill(c, x + 4, y - 1, 4, 1, F); fill(c, x + 1, y - 2, 3, 1, F); for(let k = 1; k < 9; k++){ const v = Math.round(u * k * 0.5 - (k > 5 ? (k - 5) * 0.6 : 0)); fill(c, x + 1 - k, y - v, 1, k < 5 ? 2 : 1, F); fill(c, x + 1 + k * 0.6, y - v - 1, 1, k < 5 ? 2 : 1, F); } } }
   put(c, L.fram, -E, 0);
   if(L.vatten) put(c, L.vatten.bilder[Math.floor(tid * 3.2) % 8], -E, L.vatten.y);
   if(L.glod){ const a = [0, 0.35, 0.7, 0.35][Math.floor(tid * 2.4) % 4]; if(a){ c.globalAlpha = a; put(c, L.glod, -E, 0); c.globalAlpha = 1; } }
@@ -30,8 +31,13 @@ export function ritaVader(c, id, tid){
   if(id === 'glaciar') for(let i = 0; i < 34; i++){ const v = 13 + h(i, 1, 7) * 14, y = Math.round(varv(h(i, 2, 7) * 500 + tid * v, 400) - 60), x = Math.round(varv(h(i, 3, 7) * B + Math.sin(tid * 0.8 + i) * 7 - tid * 5, B) - E), s = i % 4 === 0 ? 2 : 1; fill(c, x, y, s, s, y > 180 ? 'rgba(255,255,255,0.7)' : 0xffffff); }
   else if(id === 'vulkan') for(let i = 0; i < 16; i++){ const t = varv(h(i, 1, 8) * 9 + tid * (0.6 + h(i, 4, 8) * 0.5), 9) / 9, x = Math.round(h(i, 2, 8) * B - E + Math.sin(tid * 1.3 + i) * 6), y = Math.round(180 - t * 150); if(t < 0.92) fill(c, x, y, 1, i % 3 ? 1 : 2, t > 0.6 ? 0xd84a30 : i % 2 ? 0xffc860 : 0xf88a3c); }
   else if(id === 'trask') for(let i = 0; i < 9; i++){ const a = Math.sin(tid * 1.7 + i * 2.3); if(a < 0.1) continue; const x = Math.round(h(i, 1, 9) * (B - 20) - E + 10 + Math.sin(tid * 0.6 + i) * 9), y = Math.round(112 + h(i, 2, 9) * 66 + Math.cos(tid * 0.8 + i * 1.4) * 5); fill(c, x, y, 1, 1, 0xf8ffb0); if(a > 0.6){ for(const [p, q] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) fill(c, x + p, y + q, 1, 1, 'rgba(210,240,110,0.55)'); } }
+  // en krabba som springer i sidled, stannar och springer vidare
+  else if(id === 'havet'){ const t = varv(tid, 21) - 4; if(t > 0 && t < 14){ const s = Math.floor(t / 2), g = t / 2 - s, gar = g < 0.6, x = Math.round(-E - 12 + (s + Math.min(1, g / 0.6)) * 46), b = gar ? Math.floor(t * 12) % 2 : 0; skugga(c, x + 6, 181, 6, 1, 0.24); put(c, KRABBA[gar ? b : 2 + Math.floor(t * 4) % 2], x, 171); } }
+  else if(id === 'moln'){ for(let i = 0; i < 4; i++){ const y = 104 + i * 19, x = Math.round(varv(i * 97 + tid * (5 + i * 2), B + 120) - E - 90); fill(c, x, y, 58 - i * 6, 1, 'rgba(255,250,255,0.42)'); fill(c, x + 9, y + 1, 64 - i * 7, 2, 'rgba(255,250,255,0.3)'); fill(c, x + 20, y + 3, 34, 1, 'rgba(255,250,255,0.42)'); }
+    const t = varv(tid, 13); if(t < 9){ const x = Math.round(20 + t * 13 + Math.sin(t * 2.2) * 9), y = Math.round(56 + t * 14), k = Math.sin(t * 2.2) > 0 ? 1 : -1; for(let i = 0; i < 6; i++) fill(c, x + i * k, y - Math.floor(i / 2), 1, i > 0 && i < 5 ? 2 : 1, i < 2 ? 0xb89c7c : 0xfff8ec); } }
   else if(id === 'oken'){ const t = varv(tid, 16) - 5; if(t > 0 && t < 8){ const x = Math.round(-E - 10 + t * 44), y = 173 - Math.round(Math.abs(Math.sin(t * 4)) * 7), r = Math.floor(t * 8) % 4; skugga(c, x + 5, 181, 5, 1, 0.24); put(c, buske[r], x, y - 4); } }
 }
+const KRABBA = [0, 1, 2, 3].map(r => spr(14, 11, F => { const R = r5(0xe0603c, { cool: 340 }), b = r === 1 ? 1 : 0, kl = r === 3 ? 1 : 0; for(const [x, d] of [[2, b], [4, 1 - b], [9, b], [11, 1 - b]]){ F.part({ shadow: false }); F.cap(x < 7 ? 4 : 9, 6, x, 9 - d * 0.6, 0.6, 0.4, R, { dl: -0.2 }); } F.part(); F.ell(6.5, 6, 4.2, 2.6, R); for(const [x, k] of [[1.6, -1], [11.4, 1]]){ F.part({ shadow: false }); F.ell(x, 3 - kl + (k > 0 ? kl * 2 : 0), 1.6, 1.8, R, { dl: 0.1 }); } F.px(5, 3, K); F.px(8, 3, K); F.pxs(0xffc8a0, 5, 5, 6, 4); }));
 const buske = [0, 1, 2, 3].map(r => spr(12, 12, F => { const R = r5(0xb08a50); F.part({ shadow: false }); for(let i = 0; i < 7; i++){ const a = i * 0.9 + r * 0.8; F.kedja([[6 + Math.cos(a) * 4.6, 6 + Math.sin(a) * 4.6, 0.5], [6 + Math.cos(a + 1.9) * 2, 6 + Math.sin(a + 1.9) * 2, 0.5], [6 + Math.cos(a + 3) * 4.4, 6 + Math.sin(a + 3) * 4.4, 0.5]], R, { dl: i % 2 ? -0.25 : 0.1 }); } }));
 
 // ---------- Ruth med verktygen ----------

@@ -29,10 +29,10 @@ export function museumBakgrund(dj = 'trex', plats = 'kust'){
   for(let y = 58; y < 76; y++) for(let x = 0; x < W; x++){ const d = y - 58; let l = [0.8, 0.5, 0.35, -0.3, 0.55, 0.3, 0.3, 0.3, -0.15, -0.5, 0.6, 0.4, 0.2, -0.45][d] ?? null; if(l == null){ P.px(x, y, A.mix(P.get(x, y), K, d < 16 ? 0.4 : 0.2)); continue; } if(d > 4 && d < 9 && (x % 7) < 2) l = -0.6; P.px(x, y, tone(LIST, l)); }
   // väggmålningen: landskapet där djuret hittades, nedtonat så att skelettet lyser
   const hog = x => { const u = Math.min(x - MX, MX + MB - 1 - x); return u < 26 ? Math.round(MY + 26 - Math.sqrt(Math.max(0, 26 * 26 - (26 - u) * (26 - u)))) : MY; };
-  const T = { kust: 0x28405e, oken: 0x4a2c40, trask: 0x20403c, glaciar: 0x2c4468, vulkan: 0x2c2034 }[plats];
+  const T = { kust: 0x28405e, oken: 0x4a2c40, trask: 0x20403c, glaciar: 0x2c4468, vulkan: 0x2c2034, havet: 0x1c4458, moln: 0x383464 }[plats];
   for(let x = MX; x < MX + MB; x++) for(let y = hog(x); y < MBOT; y++){ const ly = Math.round((y - MY) * 0.0 + y - 78); let col;
     if(ly < 186) col = L.get(Math.min(W - 1, x + (plats === 'trask' ? 6 : -4)), Math.max(0, ly)); else col = null;
-    if(ly >= 160){ const M = r6({ kust: 0x6e9e48, oken: 0xdca868, trask: 0x5a7a3e, glaciar: 0xc8dcec, vulkan: 0x6c5a60 }[plats], { cool: 215 }), k = 166 + vn(x, 3, 22, 5) * 12; if(ly >= k) col = tone(M, (ly < k + 1 ? 0.7 : 0.25) + (vn(x, y * 2.4, 16, 7) - 0.5) * 0.45 - (ly - 170) * 0.004); if(col == null || col < 0) col = tone(M, 0); }
+    if(ly >= 160){ const M = r6({ kust: 0x6e9e48, oken: 0xdca868, trask: 0x5a7a3e, glaciar: 0xc8dcec, vulkan: 0x6c5a60, havet: 0xdcc094, moln: 0x7c9c68 }[plats], { cool: 215 }), k = 166 + vn(x, 3, 22, 5) * 12; if(ly >= k) col = tone(M, (ly < k + 1 ? 0.7 : 0.25) + (vn(x, y * 2.4, 16, 7) - 0.5) * 0.45 - (ly - 170) * 0.004); if(col == null || col < 0) col = tone(M, 0); }
     const kant = Math.min(x - MX, MX + MB - 1 - x, y - hog(x), MBOT - 1 - y); col = A.mix(col, T, kant < 5 ? 0.78 : 0.6); P.px(x, y, col); }
   // djurets levande siluett långt bort i målningen
   // ramen: guld med mörk innerkant
@@ -52,9 +52,10 @@ export function museumBakgrund(dj = 'trex', plats = 'kust'){
   put(c, lampa, 1, 218); put(c, lampa, W - 18, 218);
   // porten till vänster där besökarna kommer in
   for(let y = 304; y < 386; y++) for(let x = 0; x < 19; x++){ const dy = Math.max(0, 318 - y), q = Math.hypot(x, dy * 1.15); if(q > 18) continue; if(q > 14.5 || (dy === 0 && x > 14)){ fill(c, x, y, 1, 1, tone(LIST, (x < 17 ? 0.45 : -0.2) + ((y % 11) === 0 ? -0.6 : 0))); } else fill(c, x, y, 1, 1, y > 372 ? tone(MARM, y === 373 ? 0.7 : 0.35) : x > 12 ? 0x3a2418 : y > 356 ? tone(r6(0xb08a58), 0.4 - (y - 356) * 0.02) : y > 344 ? tone(r6(0x6e9e48, { cool: 210 }), 0.35 + (vn(x, y, 3, 4) - 0.5)) : y > 330 + vn(x, 1, 4, 3) * 8 ? tone(r6(0x4e7a48, { cool: 210 }), 0.25 + (vn(x, y, 3, 6) - 0.5)) : [0x98c2e8, 0xbcdaf0, 0xe4eee8][Math.min(2, Math.floor((y - 304) / 11))]); }
-  // flygödlan i vajrar
+  // flygödlan i vajrar (inte på Molntopparna, där är det salens djur som flyger)
+  if(plats !== 'moln'){
   c.fillStyle = '#c8b890'; for(const [x0, x1, y1] of [[84, 76, 146], [152, 164, 146]]) for(let y = 90; y < y1; y++){ const t = (y - 90) / (y1 - 90); c.fillRect(Math.round(x0 + (x1 - x0) * t), y, 1, 1); }
-  put(c, ptera(), 58, 130);
+  put(c, ptera(), 58, 130); }
   // sockeln i marmor med mässingsskylt
   const sockel = spr(206, 30, F => { F.part(); F.rect(5, 12, 196, 15, MARM, { l: 0.2, bev: 0.3, f: (x, y) => (Math.abs(vn(x, y * 2, 14, 3) - 0.5) < 0.03 ? -0.4 : (vn(x, y, 7, 5) - 0.5) * 0.08) }); F.part(); F.rect(1, 4, 204, 8, MARM, { l: 0.42, bev: 0.35, f: (x, y) => (Math.abs(vn(x, y * 2, 14, 8) - 0.5) < 0.03 ? -0.3 : 0) }); F.part({ shadow: false }); F.rect(3, 11, 200, 1, GOLD, { l: 0.3, bev: 0 });
     F.part(); F.rect(82, 15, 42, 9, GOLD, { l: 0.25 }); for(let x = 88; x < 118; x += 3) F.pxs(0x7a4e1c, x, 18, x + 1, 18, x, 20, x + 1, 20); F.pxs(GUL[0], 83, 16, 84, 16); });
@@ -83,9 +84,9 @@ export const gosedino = [0x6aa858, 0xe08838, 0x5a90c8].map(f => spr(12, 13, F =>
 export const affisch = [0xc8443a, 0x3e8c80, 0xe0a038, 0x4c6cb0, 0x8c5aa8].map((f, i) => spr(15, 19, F => { F.part(); F.rect(0, 0, 15, 19, WOOD, { l: 0.35 }); F.part({ shadow: false }); F.rect(2, 2, 11, 15, r5(f), { l: 0.2, bev: -0.2 }); F.part({ shadow: false });
   if(i === 0) F.poly([[3, 8], [6, 4], [12, 6], [12, 9], [5, 10]], BONE, { l: 0.5, bev: 0.2 }); else if(i === 1) F.kedja([[4, 9, 1.4], [10, 5, 1.2]], BONE); else if(i === 2) F.ell(7, 7, 3.4, 3.4, r5(0x8a5a38)); else if(i === 3) F.poly([[3, 9], [7, 3], [11, 9]], BONE, { l: 0.4, bev: 0.3 }); else F.ell(7, 7, 2.6, 3.4, AMBER);
   F.pxs(VIT, 4, 12, 5, 12, 6, 12, 7, 12, 8, 12, 9, 12, 10, 12, 5, 14, 6, 14, 7, 14, 8, 14, 9, 14); }));
-// de fem affischerna från dagens uppdrag: guldram och platsens färger (himmel, mark, detalj)
-export const storAffisch = [[0x7ab8e8, 0x5a9a48, 0xd8b070], [0xf0a050, 0xc86838, 0x8c3c28], [0x8ab0a0, 0x4a6a40, 0x2e4a34], [0xb8dcf0, 0xe8f4fa, 0x78a8d0], [0x6a3a58, 0x4a3440, 0xf08030]].map(([him, mark, det], i) => spr(16, 21, F => { F.part(); F.rect(0, 0, 16, 21, GOLD, { l: 0.3, bev: 0.35 }); F.part({ shadow: false }); F.rect(2, 2, 12, 11, r5(him), { l: 0.35, bev: 0 }); F.rect(2, 11, 12, 8, r5(mark), { l: 0.2, bev: 0 });
-  if(i === 4){ F.poly([[4, 12], [7, 5], [9, 5], [12, 12]], r5(0x3a2830), { l: 0.2 }); F.pxs(det, 8, 5, 8, 6, 7, 7, 9, 8, 8, 9); } else if(i === 3) F.poly([[3, 12], [7, 4], [10, 9], [11, 7], [13, 12]], r5(det), { l: 0.4 }); else if(i === 2) for(const x of [4, 7, 11]) F.cap(x, 4 + x % 3, x, 12, 0.6, 0.7, r5(det)); else F.poly(i ? [[3, 11], [4, 6], [8, 6], [8, 9], [10, 9], [10, 5], [13, 5], [13, 11]] : [[8, 12], [8, 5], [13, 4], [13, 12]], r5(det), { l: 0.3 });
+// affischerna från dagens uppdrag: guldram och platsens färger (himmel, mark, detalj)
+export const storAffisch = [[0x7ab8e8, 0x5a9a48, 0xd8b070], [0xf0a050, 0xc86838, 0x8c3c28], [0x8ab0a0, 0x4a6a40, 0x2e4a34], [0xb8dcf0, 0xe8f4fa, 0x78a8d0], [0x6a3a58, 0x4a3440, 0xf08030], [0x8ccccc, 0xdcc094, 0xe86c7c], [0xc8b4e0, 0xf4eef8, 0x847ca0]].map(([him, mark, det], i) => spr(16, 21, F => { F.part(); F.rect(0, 0, 16, 21, GOLD, { l: 0.3, bev: 0.35 }); F.part({ shadow: false }); F.rect(2, 2, 12, 11, r5(him), { l: 0.35, bev: 0 }); F.rect(2, 11, 12, 8, r5(mark), { l: 0.2, bev: 0 });
+  if(i === 5){ F.cap(8, 12, 8, 8, 1, 1, r5(det)); F.cap(8, 9, 5, 5, 0.8, 0.8, r5(det)); F.cap(8, 9, 11, 5, 0.8, 0.8, r5(det)); F.cap(11, 6, 12, 4, 0.6, 0.6, r5(det)); } else if(i === 6) F.poly([[6, 13], [7, 5], [9, 4], [10, 6], [11, 13]], r5(det), { l: 0.3 }); else if(i === 4){ F.poly([[4, 12], [7, 5], [9, 5], [12, 12]], r5(0x3a2830), { l: 0.2 }); F.pxs(det, 8, 5, 8, 6, 7, 7, 9, 8, 8, 9); } else if(i === 3) F.poly([[3, 12], [7, 4], [10, 9], [11, 7], [13, 12]], r5(det), { l: 0.4 }); else if(i === 2) for(const x of [4, 7, 11]) F.cap(x, 4 + x % 3, x, 12, 0.6, 0.7, r5(det)); else F.poly(i ? [[3, 11], [4, 6], [8, 6], [8, 9], [10, 9], [10, 5], [13, 5], [13, 11]] : [[8, 12], [8, 5], [13, 4], [13, 12]], r5(det), { l: 0.3 });
   F.part({ shadow: false }); F.kedja([[4, 17, 0.8], [8, 14.4, 1.3], [11, 15, 1.6]], BONE); F.px(11, 14, K); }));
 // vimpelraden när helgens utställning är på plats
 export const VIMPLAR = spr(168, 17, F => { const by = x => 1 + Math.sin((x % 42) / 42 * Math.PI) * 5; F.part({ line: false, shadow: false }); for(let x = 0; x < 168; x++) F.px(x, Math.round(by(x)), 0x6a4a30);

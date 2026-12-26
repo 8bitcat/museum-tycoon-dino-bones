@@ -53,6 +53,20 @@ export function kaktus(){ const KA = r6(0x5a8a48, { cool: 210 }), rf = (x, y) =>
   return spr(26, 40, F => { F.part(); F.cap(13, 38, 13, 6, 3.6, 3.4, KA, { f: rf }); F.part(); F.kedja([[13, 24, 2], [5, 22, 2.2], [4.6, 12, 2]], KA, { f: rf }); F.part(); F.kedja([[13, 28, 2], [20.6, 26, 2.2], [21, 15, 2]], KA, { f: rf }); F.part(); F.ell(13, 2.8, 2, 1.6, r5(0xe05a78)); F.ell(4.6, 9.6, 1.5, 1.2, r5(0xe05a78)); }); }
 export function vass(){ const VA = r6(0x7a8a3a, { cool: 210 }), KO = r5(0x7a4c2a);
   return spr(24, 34, F => { for(let i = 0; i < 7; i++){ F.part({ shadow: false }); F.kedja([[6 + i * 2, 33, 0.9], [4 + i * 2.6, 20, 0.8], [1 + i * 3.6, 7 + (i % 3) * 5, 0.4]], VA, { dl: i % 2 ? -0.25 : 0.05 }); } for(const [x, y] of [[8, 6], [15, 3], [19, 10]]){ F.part(); F.cap(x, y + 7, x + 0.4, 32, 0.5, 0.5, VA); F.part(); F.cap(x, y, x, y + 6, 1.6, 1.6, KO); } }); }
+// korallgrenar: förgrenade armar från en fot. h = höjd
+export const korall = (R, h = 34, seed = 1) => spr(30, h + 4, F => { const gren = (x, y, a, l, r, d) => { const x1 = x + Math.cos(a) * l, y1 = y + Math.sin(a) * l; F.part({ shadow: d > 0 }); F.cap(x, y, x1, y1, r, r * 0.8, R, { dl: d % 2 ? -0.12 : 0.05 }); F.ell(x1, y1, r * 1.05, r * 1.05, R, { dl: 0.16 }); if(d > 2 || r < 0.9) return; for(const k of [-1, 1]) gren(x1, y1, a + k * (0.38 + A.hash(d, k + 3, seed) * 0.32), l * (0.66 + A.hash(d, k + 5, seed) * 0.16), r * 0.8, d + 1); }; gren(15, h + 2, -Math.PI / 2, h * 0.36, 2.7, 0); });
+// skeppsvraket på den torrlagda botten: spant, köl och en knäckt mast
+const vrak = () => spr(82, 60, F => { const T = r6(0x7a5c48, { cool: 280 }), f = strimma(0.4, 3, 6);
+  F.part(); F.kedja([[50, 40, 1.8], [44, 18, 1.5], [41, 3, 1.1]], T, { dl: -0.2 }); F.part(); F.cap(31, 14, 57, 9, 1, 0.8, T, { dl: -0.2 }); F.part({ shadow: false }); F.poly([[34, 15], [45, 13], [44, 25], [38, 22], [36, 27]], r6(0xb8ac94, { cool: 280 }), { l: 0.1, bev: 0.2 });
+  for(let i = 0; i < 7; i++){ const x = 14 + i * 9, h = 16 + Math.sin(i / 6 * 3) * 12; F.part(); F.kedja([[x + 3, 50, 1.6], [x + 6, 50 - h * 0.6, 1.5], [x + 3, 48 - h, 0.9]], T, { dl: -0.4 }); }
+  F.part(); F.poly([[3, 40], [12, 47], [66, 47], [78, 32], [76, 50], [66, 57], [16, 57], [6, 51]], T, { l: 0.12, bev: 0.35, f: (x, y) => (y === 51 || y === 54 ? -0.4 : 0) + f(x, y) });
+  for(let i = 0; i < 7; i++){ const x = 11 + i * 9, h = 13 + Math.sin(i / 6 * 3) * 13; F.part(); F.kedja([[x, 53, 1.9], [x - 3, 50 - h * 0.55, 1.7], [x + 1, 46 - h, 1]], T, { dl: 0.06 }); }
+  F.part({ shadow: false }); F.poly([[26, 49], [33, 48], [34, 53], [27, 54]], r5(0x2a1c22), { l: -0.3, bev: 0 }); });
+// ett boklot med ägg uppe på klippan
+export const bo = () => spr(30, 16, F => { const G = r6(0x9a7848, { cool: 300 }); F.part(); F.ell(15, 9, 13, 5.4, G, { f: strimma(0.6, 3, 5) }); F.part({ shadow: false, line: false }); F.ell(15, 7, 10, 3, G, { dl: -0.6 }); for(const [x, y] of [[10, 6], [19, 6], [14.6, 5]]){ F.part(); F.ell(x, y, 3, 3.6, r6(0xe8e0cc, { mid: 1, cool: 250 }), { f: brus(0.24, 4) }); } F.part(); F.kedja([[2, 9, 1], [10, 12, 1.3], [21, 12, 1.3], [28, 8, 0.8]], G, { dl: 0.2 }); F.cap(4, 12, 25, 14, 0.8, 0.8, G, { dl: -0.1 }); });
+const REV = [[r6(0xb87c84, { mid: 2, cool: 290 }), 11], [r6(0x7c7490, { mid: 2, cool: 260 }), 9], [r6(0xe0aa90, { mid: 2, cool: 330 }), 6], [r6(0x5c6884, { mid: 2, cool: 250 }), 9]];
+const TANG = r6(0x4e8a68, { cool: 200 });
+const SKIFFER = [[r6(0xa89cb4, { mid: 2, cool: 260 }), 12], [r6(0x847ca0, { mid: 2, cool: 255 }), 8], [r6(0xcab4b8, { mid: 1, cool: 290 }), 6], [r6(0x6c6890, { mid: 2, cool: 250 }), 10]];
 const cypress = () => spr(74, 128, F => { const TR = r6(0x6a5a48, { cool: 270 }), M = r6(0x5c7a46, { cool: 210 }), MO = r5(0x8a9a68, { cool: 190 });
   F.part(); F.kedja([[37, 124, 9], [35, 104, 5.4], [36, 60, 4], [38, 30, 3]], TR, { f: strimma(0.5, 3, 5, true) }); for(const [a, b] of [[24, 126], [50, 126], [31, 127]]){ F.part(); F.cap(36, 106, a, b, 3.4, 2, TR, { f: strimma(0.4, 4, 4, true) }); }
   F.part(); F.kedja([[36, 62, 2.6], [18, 44, 1.8], [8, 38, 1]], TR); F.part(); F.kedja([[37, 48, 2.4], [56, 36, 1.7], [66, 32, 1]], TR);
@@ -115,6 +129,43 @@ const MALA = {
     for(const [x, y, h] of [[136, 92, 9], [143, 88, 13], [150, 89, 8], [163, 90, 14], [171, 91, 9], [182, 88, 11], [198, 84, 13], [212, 84, 9], [222, 86, 12]]) for(let i = 0; i < h; i++){ const b = Math.max(0, Math.round((h - i) / 5)); for(let k = -b; k <= b; k++) P.px(x + k, y + i, k < 0 || (b === 0 && i < h - 1) ? 0xffffff : k === 0 ? 0xdcf0fa : 0x9cc8e4); }
     for(const [x, y] of [[104, 72], [112, 76], [22, 92]]){ P.px(x, y, 0x5a6478); P.px(x - 1, y - 1, 0x5a6478); P.px(x + 1, y - 1, 0x5a6478); P.px(x - 2, y - 1, 0xf6f0e6); P.px(x + 2, y - 1, 0xf6f0e6); }
   },
+  // Havsbotten vid ebb: havet har dragit sig undan och lämnat pölar, koraller och ett gammalt vrak
+  havet(P){
+    himmel(P, W, 128, [0x3c8cac, 0x5cacc0, 0x8cc8cc, 0xc0e0d0, 0xf6ecc8]);
+    moln(P, 36, 60, 0.9, 4); moln(P, 118, 38, 0.7, 8); moln(P, 92, 92, 0.6, 13); moln(P, 196, 30, 0.8, 17);
+    as(P, W, 122, 16, 23, r6(0x6c98a8, { cool: 225 }), 128, { dim: [0xc4dedc, 0.55], sk: 0.9 });
+    vatten(P, 126, 140, [0xf4faf4, 0xa0dcdc, 0x54acbc, 0x3c90a8, 0x2e7894], 9);
+    const S = r6(0xdcc094, { mid: 2, cool: 250 }); for(let y = 134; y < LH; y++) for(let x = 0; x < W; x++){ const k = 138 + Math.round(fbm(x, 2, 15) * 6 - 2); if(y < k) continue; const v = y * 1.1 + Math.sin(x * 0.09 + y * 0.08) * 3; P.px(x, y, y === k ? 0xf4faf4 : tone(S, 0.4 + (v % 5 < 1 ? -0.26 : v % 5 < 2 ? 0.16 : 0) + (vn(x, y * 2, 12, 6) - 0.5) * 0.5)); }
+    // pölarna som blev kvar
+    for(const [cx, cy, r, h] of [[20, 153, 17, 3], [102, 147, 14, 2.4], [70, 163, 24, 4], [128, 159, 13, 3], [10, 170, 14, 3]]) for(let y = -6; y <= 6; y++) for(let x = -r - 3; x <= r + 3; x++){ const q = Math.hypot(x / r, y / h) + (vn(cx + x, cy + y, 5, 3) - 0.5) * 0.35; if(q < 1.16 && cx + x >= 0) P.px(cx + x, cy + y, q > 1 ? (y < 0 ? 0x9c8468 : 0xf8ecd0) : y < -h * 0.4 ? 0x3c90a8 : (x + y * 3) % 11 < 3 && y < h * 0.4 ? 0xc8ecec : 0x6cc0c8); }
+    P.rita(vrak(), 22, 96);
+    klippa(P, 126, W, x => 86 - Math.min(18, (x - 126) * 1.4) + Math.sin(x * 0.1) * 4 + fbm(x, 0, 41) * 10 - (x > 188 ? 6 : 0), 172, REV, 13, { gras: TANG, ljus: (x, y) => (x < 144 ? 0.34 : x > 188 && x < 202 ? -0.25 : 0) - Math.max(0, y - 140) * 0.005 });
+    // tång som hänger ner från krönet
+    for(const [x0, y0, h] of [[134, 80, 26], [149, 78, 18], [163, 80, 34], [181, 78, 22], [199, 72, 36], [216, 74, 24], [227, 74, 30]]) for(let i = 0; i < h; i++){ const x = Math.round(x0 + Math.sin(i * 0.35 + x0) * 1.6), t = TANG; P.px(x, y0 + i, t[1]); P.px(x + 1, y0 + i, t[3]); if(i % 4 === 1) P.px(x - 1, y0 + i, t[2]); if(i % 4 === 3) P.px(x + 2, y0 + i, t[2]); }
+    P.rita(korall(r6(0xe86c7c, { cool: 320 }), 30, 2), 108, 140); P.rita(korall(r6(0xf0a050, { cool: 340 }), 22, 5), 0, 140); P.rita(korall(r6(0x9c6cc0, { cool: 260 }), 24, 7), 92, 144);
+    // sjöstjärnor och snäckor på klippan
+    for(const [x, y, c, d] of [[158, 122, 0xf08c4c, 0xb85030], [206, 118, 0xf0c050, 0xb07828], [182, 136, 0xf08c4c, 0xb85030]]){ P.px(x, y, c); for(const [a, b] of [[0, -1], [0, -2], [-1, 0], [-2, -1], [1, 0], [2, -1], [-1, 1], [-2, 2], [1, 1], [2, 2]]) P.px(x + a, y + b, Math.abs(a) + Math.abs(b) > 2 ? d : c); }
+    ammonit(P, 172, 104, 6, r6(0xd8c0a0, { cool: 300 }));
+  },
+  // Molntopparna: klippnålar som sticker upp ur ett hav av moln, med flygödlornas bon
+  moln(P){
+    himmel(P, W, 146, [0x4c62ac, 0x7484c4, 0xa8a4d8, 0xe0bcd4, 0xfce0c8]);
+    for(let y = -12; y <= 12; y++) for(let x = -12; x <= 12; x++){ const r = Math.hypot(x, y); if(r < 12 && (r < 9.6 || (x + y) % 2)) P.px(88 + x, 98 + y, r < 8 ? 0xfffbe8 : r < 9.6 ? 0xfff0c4 : 0xfcdcc0); }
+    moln(P, 40, 44, 0.7, 5, [0xffffff, 0xf4eaf4, 0xdcd0ec, 0xb8b4e0]); moln(P, 150, 34, 0.8, 9, [0xffffff, 0xf4eaf4, 0xdcd0ec, 0xb8b4e0]); moln(P, 104, 70, 0.5, 14, [0xffffff, 0xf8e8ec, 0xe8d0e0, 0xc8bce0]);
+    const nal = (cx, b, t) => x => { const d = Math.abs(x - cx); return d > b ? 220 : t + Math.pow(d / b, 2.2) * 60 + vn(x, 1, 3, cx) * 5; }, hav = (y0, seed, R, n) => { const F = Form(W, LH); F.part({ line: false, shadow: false }); for(let i = 0; i < n; i++){ const x = (i + A.hash(i, 1, seed)) * W / n, r = 7 + A.hash(i, 2, seed) * 9; F.ell(x, y0 + A.hash(i, 3, seed) * 6, r * 1.5, r * 0.8, R, { dl: 0.16 }); } F.bake({ outline: false, into: P }); for(let y = y0 + 6; y < LH; y++) for(let x = 0; x < W; x++) P.px(x, y, tone(R, 0.45 - (y - y0) * 0.012 + (vn(x, y * 3, 18, seed) - 0.5) * 0.5)); };
+    const GR = r6(0x7ca468, { cool: 210 });
+    klippa(P, 24, 50, nal(36, 11, 92), 146, SKIFFER, 4, { gras: GR, dim: [0xdcc4dc, 0.55] }); klippa(P, 104, 128, nal(116, 10, 84), 146, SKIFFER, 6, { gras: GR, dim: [0xdcc4dc, 0.5] });
+    hav(134, 3, [0xffffff, 0xfcf0f0, 0xf0dcec, 0xd4c8e8, 0xb8b4e0], 9);
+    klippa(P, 48, 84, nal(64, 15, 74), 164, SKIFFER, 8, { gras: GR, dim: [0xd8c8e4, 0.14] }); klippa(P, 0, 22, nal(4, 16, 88), 164, SKIFFER, 9, { gras: GR, dim: [0xd8c8e4, 0.2] });
+    P.rita(bo(), 50, 69);
+    hav(150, 7, [0xffffff, 0xfaf4fa, 0xe8e0f4, 0xccc8ec, 0xa8acdc], 8);
+    const M = r6(0x7c9c68, { cool: 215 }); for(let y = 158; y < LH; y++) for(let x = 0; x < W; x++){ const k = 164 + Math.round(fbm(x, 2, 12) * 6 - 3); if(y < k) continue; P.px(x, y, y === k ? 0xb8d490 : tone(M, 0.24 + (fbm(x, y * 1.6, 6) - 0.5) * 1.1)); }
+    klippa(P, 130, W, x => 80 - Math.min(20, (x - 130) * 1.5) + Math.sin(x * 0.085) * 4 + fbm(x, 0, 41) * 10 - (x > 180 ? 7 : 0), 174, SKIFFER, 15, { gras: GR, ljus: (x, y) => (x < 148 ? 0.34 : x > 182 && x < 198 ? -0.24 : 0) - Math.max(0, y - 140) * 0.005 });
+    // en flygödlas avtryck i klippväggen
+    for(const [x0, y0, x1, y1] of [[176, 118, 163, 108], [163, 108, 150, 112], [180, 118, 193, 108], [193, 108, 207, 113], [178, 116, 178, 125], [178, 116, 183, 110], [183, 110, 190, 114]]){ const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for(let i = 0; i <= n; i++){ const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n); P.px(x, y, 0xf4ecd8); P.px(x, y + 1, 0x584c78); } }
+    // tre flygödlor långt borta
+    for(const [x, y, k] of [[100, 46, 1], [118, 54, 0], [30, 72, 0]]){ const c = 0x54508c; for(let i = 0; i < 5; i++){ P.px(x - 1 - i, y - (k ? [1, 2, 2, 1, 0][i] : [0, 1, 1, 0, -1][i]), c); P.px(x + 1 + i, y - (k ? [1, 2, 2, 1, 0][i] : [0, 1, 1, 0, -1][i]), c); } P.px(x, y, c); P.px(x, y + 1, c); P.px(x + 1, y + 1, c); P.px(x + 2, y + 1, c); }
+  },
   vulkan(P){
     himmel(P, W, 146, [0x3c2c4c, 0x643c58, 0x9c4c54, 0xd87450, 0xf8b468]);
     const cx = 74, topp = x => 62 + Math.abs(x - cx) * 0.85 + (Math.abs(x - cx) < 11 ? 9 - Math.abs(x - cx) * 0.6 : 0) + vn(x, 1, 6, 3) * 3; const B = r6(0x5a4450, { cool: 280 });
@@ -156,7 +207,7 @@ export function levande(id){
   v = { him: H1.canvas(), fram: F1.canvas(), glod: G1 && G1.canvas(), vatten: vat, moln: R.moln.map(m => ({ im: m.Q.canvas(), x: m.x, y: m.y, s: m.s })) };
   LEV.set(id, v); return v; }
 // kartans små bilder: ett utsnitt (46×44) av landskapet
-const UTSNITT = { kust: [64, 98], oken: [30, 102], trask: [46, 108], glaciar: [38, 98], vulkan: [52, 54] }, VB = new Map();
+const UTSNITT = { kust: [64, 98], oken: [30, 102], trask: [46, 108], glaciar: [38, 98], vulkan: [52, 54], havet: [30, 108], moln: [42, 64] }, VB = new Map();
 export function vinjett(id, gra){ const k = id + (gra ? 1 : 0); let cv = VB.get(k); if(cv) return cv; const L = landskap(id), [ox, oy] = UTSNITT[id], P = A.Pix(46, 44);
   for(let y = 0; y < 44; y++) for(let x = 0; x < 46; x++) P.px(x, y, x === 0 || y === 0 || x === 45 || y === 43 ? 0x4a2e20 : x === 1 || y === 1 ? 0xf6d050 : x === 44 || y === 42 ? 0xa87020 : gra ? mix(L.get(ox + x, oy + y), 0x3c4a7a, 0.55) : L.get(ox + x, oy + y));
   cv = P.canvas(); VB.set(k, cv); return cv; }
