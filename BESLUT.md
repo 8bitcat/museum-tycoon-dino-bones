@@ -97,3 +97,4 @@
 - Ikontestet (p6): T-rexens skalle nära och T-rexen halvt framgrävd, mot dagens ikon. Ikonerna följer med i 1.6, så testet kan skapas först när 1.6 är ute.
 
 - 2026-12-26 App Store 1.6 (bygge 4) och händelsen om Havsbotten är inskickade till Apple. Rekommenderade val: händelsen handlar om Havsbotten i stället för Glaciären (nyast), namnet behålls (ingen rad i NAMNVAL.md). Musik och ljud (p7) är fortfarande avstängda och väntar på Carls ja.
+- 2026-12-26 05:44 Tornet väckte för s6, p5, p6 och p7. Kontrollerat: 1.6 och händelsen står som WAITING_FOR_REVIEW, ikontestet kräver att 1.6 är ute. p7 är satt som väntande i tornet, eftersom ljudet kräver Carls ja.
