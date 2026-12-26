@@ -1,7 +1,7 @@
 // Museets sal: mörkgrön vägg med guldinramad väggmålning av djurets egen hemtrakt, sockel, parkett, monter och disk.
 import { brus, strimma } from './form.js';
 import { A, W, H, r5, r6, K, VIT, BONE, GOLD, WOOD, DARKW, STEEL, AMBER, NAT, GUL, tone, vn, spr, put, fill, skugga } from './bas.js';
-import { landskap } from './landskap.js';
+import { landskap, E, U } from './landskap.js';
 const VAGG = r6(0x3e6a5e, { mid: 2, cool: 220 }), LIST = r6(0xe0d2b0, { mid: 1, cool: 290 }), PANEL = r6(0x8a5638, { cool: 310 }), PARK = r6(0xb07c4c, { mid: 2, cool: 310 }), MARM = r6(0xb8b0a8, { mid: 2, cool: 260 }), ROD = r6(0xa83440, { cool: 320 });
 const MX = 22, MB = 190, MY = 88, MBOT = 322;                               // väggmålningen
 const HOL = r5(0x2e2224);
@@ -41,7 +41,7 @@ export function museumBakgrund(dj = 'trex', plats = 'kust'){
   // bröstpanel i trä
   for(let y = 326; y < 356; y++) for(let x = 0; x < W; x++){ const px = x % 26, py = y - 326; let l = 0.2 + (vn(x * 2.5, y * 0.4, 5, 3) - 0.5) * 0.4; if(py < 3) l = [0.8, 0.5, -0.4][py]; else if(px < 2) l = px ? -0.5 : 0.5; else if(px > 4 && px < 23 && py > 6 && py < 26) l += px === 5 || py === 7 ? -0.55 : px === 22 || py === 25 ? 0.4 : -0.1; P.px(x, y, tone(PANEL, l)); }
   // fiskbensparkett i lugn ton
-  for(let y = 356; y < 412; y++) for(let x = 0; x < W; x++){ const sp = Math.floor(x / 16), u = sp % 2 ? x % 16 : 15 - x % 16, v = y + Math.floor(u * 0.5), b = Math.floor(v / 5); let l = 0.2 + (A.hash(sp, b, 2) - 0.5) * 0.4 - Math.max(0, 362 - y) * 0.08; if(v % 5 === 0) l -= 0.4; else if(v % 5 === 1) l += 0.18; if(x % 16 === 0) l -= 0.3; P.px(x, y, tone(PARK, l)); }
+  for(let y = 356; y < H; y++) for(let x = 0; x < W; x++){ const sp = Math.floor(x / 16), u = sp % 2 ? x % 16 : 15 - x % 16, v = y + Math.floor(u * 0.5), b = Math.floor(v / 5); let l = 0.2 + (A.hash(sp, b, 2) - 0.5) * 0.4 - Math.max(0, 362 - y) * 0.08; if(v % 5 === 0) l -= 0.4; else if(v % 5 === 1) l += 0.18; if(x % 16 === 0) l -= 0.3; P.px(x, y, tone(PARK, l)); }
   // röda mattan
   for(let y = 386; y < 408; y++) for(let x = 0; x < W; x++){ const d = y - 386, g = d === 2 || d === 19, m = ((x + 6) % 24) - 12, q = Math.abs(m) + Math.abs(d - 10.5); P.px(x, y, d === 0 ? ROD[0] : d === 21 ? ROD[5] : g ? GUL[2] : q < 3 ? GUL[2] : q < 5 && q >= 4 ? ROD[1] : tone(ROD, 0.12 + ((x + y) % 6 === 0 && (x - y) % 6 === 0 ? 0.3 : 0))); }
   // vägglampor med ljuskäglor
@@ -63,7 +63,12 @@ export function museumBakgrund(dj = 'trex', plats = 'kust'){
   const st = spr(9, 28, F => { F.part(); F.ell(4.4, 25, 3.8, 1.7, GOLD); F.cap(4.4, 6, 4.4, 24, 1.1, 1.1, GOLD); F.part(); F.ell(4.4, 4, 2.2, 2.2, GOLD); });
   const sx = [40, 86, 132, 178]; for(let i = 0; i < 3; i++) for(let x = sx[i]; x <= sx[i + 1]; x++){ const t = (x - sx[i]) / 46, y = Math.round(352 + Math.sin(t * Math.PI) * 7); fill(c, x, y, 1, 1, 0xd85860); fill(c, x, y + 1, 1, 1, 0xa83440); fill(c, x, y + 2, 1, 1, 0x5c1c30); }
   for(const x of sx){ skugga(c, x, 373, 5, 1.5 | 0 || 1, 0.3); put(c, st, x - 4, 346); }
-  BAK.set(dj, cv); return cv;
+  // bredare och högre till stora telefoner: väggen speglas på sidorna och kassettaket fortsätter uppåt
+  const ut = document.createElement('canvas'); ut.width = W + 2 * E; ut.height = H + U; const u = ut.getContext('2d');
+  u.drawImage(cv, E, U); for(let y = U - 22; y > -22; y -= 22) u.drawImage(cv, 0, 0, W, 22, E, y, W, 22);
+  u.save(); u.translate(E, 0); u.scale(-1, 1); u.drawImage(ut, E, 0, E, H + U, 0, 0, E, H + U); u.restore();
+  u.save(); u.translate(W + 2 * E, 0); u.scale(-1, 1); u.drawImage(ut, W, 0, E, H + U, 0, 0, E, H + U); u.restore();
+  BAK.set(dj, ut); return ut;
 }
 export const monter = spr(38, 50, F => { const GL = r5(0x8cc4d0, { mid: 1 });
   F.part(); F.rect(3, 28, 32, 19, PANEL, { l: 0.2, f: strimma(0.2, 3, 5) }); F.part({ shadow: false }); F.rect(7, 32, 24, 11, PANEL, { l: -0.1, bev: -0.3 }); F.part(); F.rect(1, 26, 36, 3, GOLD, { l: 0.3 }); F.rect(2, 46, 34, 2, DARKW, { l: 0.2 });

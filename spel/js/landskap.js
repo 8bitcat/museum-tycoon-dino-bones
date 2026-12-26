@@ -3,17 +3,21 @@
 import { Form, ramp, brus, strimma } from './form.js';
 import { A, W, r5, r6, K, VIT, BONE, STONE, LEATHER, WOOD, tone, vn, fbm, spr } from './bas.js';
 export const LH = 190;
+let REC = null;                                            // medan ett landskap målas: himlen, molnen och vattnet sparas var för sig, så att de kan röra sig
 const mix = A.mix, klot = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export function himmel(P, w, h, cols){
   for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){ const v = Math.pow(y / h, 0.85) * (cols.length - 1), i = Math.floor(v), fr = v - i;
     P.px(x, y, fr > 0.8 || (fr > 0.55 && (x + y) % 2 === 0) || (fr > 0.35 && x % 2 === 0 && y % 2 === 0 && (x + y) % 4 === 0) ? cols[Math.min(cols.length - 1, i + 1)] : cols[i]); }
+  if(REC && REC.P === P){ REC.him = P.d.slice(); REC.topp = cols[0]; }
 }
 // stackmoln av bollar med plan undersida
 export function moln(P, cx, by, s, seed, R = [0xfffaf0, 0xf4eee4, 0xdce0ea, 0xb8c6dc]){
   const F = Form(Math.ceil(70 * s) + 4, Math.ceil(30 * s) + 4), ox = 35 * s + 2, oy = 24 * s; F.part({ line: false, shadow: false }); F.clip = (x, y) => y <= oy + (A.hash(x >> 2, seed, 2) < 0.4 ? 1 : 0);
   for(let i = 0; i < 9; i++){ const t = i / 8 * 2 - 1, r = (5 + (1 - t * t) * 8 + A.hash(i, seed, 1) * 3) * s; F.ell(ox + t * 27 * s, oy - r * 0.45, r * 1.05, r * 0.9, R, { dl: 0.18 }); }
-  F.clip = null; F.bake({ outline: false, into: P, dx: Math.round(cx - ox), dy: Math.round(by - oy) });
+  F.clip = null; const dx = Math.round(cx - ox), dy = Math.round(by - oy);
+  if(REC && REC.P === P){ if(!REC.moln.length) REC.him = P.d.slice(); const Q = F.bake({ outline: false }); REC.moln.push({ Q, x: dx, y: dy, s }); return; }
+  F.bake({ outline: false, into: P, dx, dy });
 }
 // fjärran ås. dim = [färg, andel] tonar bort den mot himlen
 export function as(P, w, y0, amp, seed, R, bott, o = {}){
@@ -34,7 +38,8 @@ export function klippa(P, x0, x1, topp, bott, lager, seed, o = {}){
       if(o.dim) col = mix(col, o.dim[0], o.dim[1]); P.px(x, y, col); }
     if(!o.dim) P.px(x, t - 1, mix(o.gras ? o.gras[o.gras.length - 1] : lager[0][0][4], K, 0.35)); }
 }
-const vatten = (P, y0, y1, C, seed) => { for(let y = y0; y < y1; y++) for(let x = 0; x < W; x++){ const d = (y - y0) / (y1 - y0), n = vn(x + y * 3, y * (5 - d * 2), 10 + d * 16, seed); P.px(x, y, n > 0.84 ? C[0] : n > 0.66 ? C[1] : n < 0.24 ? C[3 + (d > 0.6 ? 1 : 0)] : C[2 + (d > 0.55 ? 1 : 0)]); } };
+const vatten = (P, y0, y1, C, seed) => { const f = (x, y) => { const d = (y - y0) / (y1 - y0), n = vn(x + y * 3, y * (5 - d * 2), 10 + d * 16, seed); return n > 0.84 ? C[0] : n > 0.66 ? C[1] : n < 0.24 ? C[3 + (d > 0.6 ? 1 : 0)] : C[2 + (d > 0.55 ? 1 : 0)]; };
+  for(let y = y0; y < y1; y++) for(let x = 0; x < W; x++) P.px(x, y, f(x, y)); if(REC && REC.P === P) REC.vatten = { y0, y1, f }; };
 // lövklump: många bollar med bladverk
 export function lov(F, bollar, R){ for(const [x, y, r] of bollar){ F.part(); F.ell(x, y, r, r * 0.86, R, { f: (a, b) => (A.hash(a >> 1, b >> 1, 7) - 0.5) * 0.55 + ((a + b * 2) % 5 === 0 ? -0.15 : 0) }); } }
 export function tuva(P, x, y, R, n, seed){ for(let i = 0; i < n; i++){ const h = 2 + Math.floor(A.hash(x, i, seed) * 4), k = A.hash(x, i, seed + 1) < 0.5 ? -1 : 1; for(let j = 0; j < h; j++) P.px(x + i * 2 - n + (j > h - 2 ? k : 0), y - j, R[j === h - 1 ? 0 : j > 0 ? 1 : 3]); } }
@@ -130,7 +135,26 @@ const MALA = {
 const KLAR = new Map();
 export function landskap(id){ let P = KLAR.get(id); if(P) return P; P = A.Pix(W, LH);
   P.rita = (cv, dx, dy) => { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; for(let y = 0; y < cv.height; y++) for(let x = 0; x < cv.width; x++){ const i = (y * cv.width + x) * 4; if(d[i + 3] > 128 && dx + x >= 0 && dy + y >= 0 && dx + x < W && dy + y < LH) P.px(dx + x, dy + y, (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]); } };
-  MALA[id](P); KLAR.set(id, P); return P; }
+  REC = { P, moln: [], him: null, vatten: null, topp: 0 }; MALA[id](P); const R = REC; REC = null;
+  // det som inte är himmel ligger framför molnen
+  R.fram = new Uint8Array(W * LH); for(let i = 0; i < W * LH; i++) R.fram[i] = P.d[i] !== R.him[i] ? 1 : 0;
+  R.F = P.d.slice(); for(const m of R.moln) for(let y = 0; y < m.Q.h; y++) for(let x = 0; x < m.Q.w; x++){ const q = m.Q.get(x, y), X = m.x + x, Y = m.y + y; if(q >= 0 && X >= 0 && Y >= 0 && X < W && Y < LH && !R.fram[Y * W + X]) P.px(X, Y, q); }
+  LAGER.set(id, R); KLAR.set(id, P); return P; }
+const LAGER = new Map(), LEV = new Map();
+// Landskapet i lager till grävplatsen, bredare än spelet (E bildpunkter extra på var sida, speglade) och med mer himmel upptill (U):
+// { him, fram, moln: [{ im, x, y, s }], vatten: { y, bilder: [8 st] } | null, glod }
+export const E = 48, U = 112;
+const spegla = x => x < 0 ? -1 - x : x >= W ? 2 * W - 1 - x : x;
+const GLOD = new Set([0xffc860, 0xe8602c, 0xfff0a0, 0xf88a3c]);
+export function levande(id){
+  let v = LEV.get(id); if(v) return v; landskap(id); const R = LAGER.get(id), B = W + 2 * E, H1 = A.Pix(B, U + LH), F1 = A.Pix(B, LH), G1 = id === 'vulkan' ? A.Pix(B, LH) : null, mork = mix(R.topp, 0x182040, 0.28);
+  for(let x = 0; x < B; x++){ const sx = spegla(x - E);
+    for(let y = 0; y < U; y++) H1.px(x, y, A.bayer(x, y) < (y / U) * 1.15 ? R.topp : mork);
+    for(let y = 0; y < LH; y++){ const i = y * W + sx; H1.px(x, U + y, R.him[i]); if(R.fram[i]){ F1.px(x, y, R.F[i]); if(G1 && GLOD.has(R.F[i])) G1.px(x, y, mix(R.F[i], 0xfff8d0, 0.6)); } } }
+  let vat = null; if(R.vatten){ const { y0, y1, f } = R.vatten, bilder = []; for(let k = 0; k < 8; k++){ const Q = A.Pix(B, y1 - y0);
+    for(let y = y0; y < y1; y++){ const sk = Math.round(Math.sin(k / 8 * Math.PI * 2 + y * 0.8) * 1.7); for(let x = 0; x < B; x++){ const sx = spegla(x - E); if(R.F[y * W + sx] === f(sx, y)) Q.px(x, y - y0, f(sx + sk, y)); } } bilder.push(Q.canvas()); } vat = { y: y0, bilder }; }
+  v = { him: H1.canvas(), fram: F1.canvas(), glod: G1 && G1.canvas(), vatten: vat, moln: R.moln.map(m => ({ im: m.Q.canvas(), x: m.x, y: m.y, s: m.s })) };
+  LEV.set(id, v); return v; }
 // kartans små bilder: ett utsnitt (46×44) av landskapet
 const UTSNITT = { kust: [64, 98], oken: [30, 102], trask: [46, 108], glaciar: [38, 98], vulkan: [52, 54] }, VB = new Map();
 export function vinjett(id, gra){ const k = id + (gra ? 1 : 0); let cv = VB.get(k); if(cv) return cv; const L = landskap(id), [ox, oy] = UTSNITT[id], P = A.Pix(46, 44);

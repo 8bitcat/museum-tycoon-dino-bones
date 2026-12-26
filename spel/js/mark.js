@@ -1,7 +1,7 @@
 // Grävplatsen: jordlagren i gropen, stenarna, lägret och bakgrunden bakom.
 import { brus, strimma } from './form.js';
 import { A, W, H, FONT, r5, r6, K, VIT, BONE, STONE, GOLD, WOOD, DARKW, LEATHER, STEEL, CANVAS, NAT, GUL, SOIL, CLAY, DEEP, tone, vn, fbm, spr, put, fill, text, skugga } from './bas.js';
-import { landskap, kaktus, vass, tuva, LH } from './landskap.js';
+import { kaktus, vass, tuva, E } from './landskap.js';
 
 export const RUTA = 24, GX = 9, GY = 186, N = 9;
 // jord = översta lagret, lera = mitten, botten = där fynden ligger
@@ -77,7 +77,7 @@ export const damm = spr(30, 22, F => { const D = r5(0xeedcb4, { mid: 1, cool: 30
 
 // ---------- lägret: tältet är fältbutiken ----------
 const talt = () => spr(66, 54, F => { const T = r6(0xdcc894, { mid: 1, cool: 300 }), I = r5(0x4a3430);
-  F.part(); F.cap(33, 2, 33, 9, 0.8, 0.8, WOOD); F.part({ shadow: false }); F.poly([[34, 1], [43, 3.6], [34, 6.6]], r5(0xc8443a), { l: 0.3, bev: 0.3 });
+  F.part(); F.cap(33, 2, 33, 9, 0.8, 0.8, WOOD);
   F.part(); F.poly([[33, 7], [61, 45], [56, 50], [10, 50], [5, 45]], T, { l: 0.28, bev: 0.3, f: (x, y) => (x > 33 ? -0.32 : 0.12) + ((x - 33) / Math.max(4, y - 6) * 5 % 1 > 0.82 ? -0.22 : 0) });
   F.part({ line: false, shadow: false }); F.poly([[5, 45], [61, 45], [57, 50], [9, 50]], r5(0xb0884c), { l: 0.1, bev: 0.25 });
   F.part(); F.poly([[33, 15], [43, 50], [23, 50]], I, { l: -0.35, bev: 0 });
@@ -91,22 +91,22 @@ const lador = () => spr(44, 34, F => { const L2 = r5(0xa87444); const lada = (x,
   F.part(); F.cap(6, 18, 11, 4, 0.8, 0.8, WOOD); F.part(); F.poly([[9, 3], [11, 0.6], [15, 2], [13, 7], [10, 7]], STEEL, { l: 0.35 }); F.part(); F.ell(14.5, 15.6, 3, 3.4, r5(0x4e7a8a)); F.rect(13, 11, 4, 1, DARKW, { l: 0.3 }); });
 // t = platsens tema (TEMA), skylt = texten på skylten vid tältet (på spelarens språk)
 export function faltBakgrund(t = 'kust', skylt = 'Shop'){
-  const TM = TEMA[t], cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), P = A.Pix(W, H), L = landskap(t);
-  fill(c, 0, 0, W, H, NAT[4]);
-  for(let y = 0; y < LH; y++) for(let x = 0; x < W; x++) P.px(x, y, L.get(x, y));
-  // marken framför: gräs eller sand, med en upptrampad stig till tältet
+  const TM = TEMA[t], B = W + 2 * E, HH = H - 158 + 40, cv = document.createElement('canvas'); cv.width = B; cv.height = H + 40; const c = cv.getContext('2d'), P = A.Pix(B, HH), Y0 = 158;
+  const px = (x, y, q) => P.px(x + E, y - Y0, q), Q = { px, get: (x, y) => P.get(x + E, y - Y0) };
+  // marken framför: gräs eller sand, med en upptrampad stig till tältet. Landskapet bakom ritas för sig (levande)
   const M = t === 'glaciar' ? TM.jord : r6(TM.mark, { cool: t === 'vulkan' ? 285 : 215 }), ST = r6({ oken: 0xc08850, glaciar: 0xb8ccdc, vulkan: 0x4c3e46 }[t] || 0xb08a58, { mid: 2, cool: t === 'glaciar' ? 235 : 300 });
-  for(let y = 158; y < H; y++) for(let x = 0; x < W; x++){ const k = 162 + Math.round((fbm(x, 9, 31) - 0.5) * 10); if(y < k) continue;
-    const st = Math.abs(y - (181 - Math.max(0, x - 40) * 0.02 + Math.sin(x * 0.06) * 1.5)) < 3.4 + vn(x, y, 6, 4) * 3 && x > 14 && x < 176;
-    P.px(x, y, st ? tone(ST, 0.35 + (vn(x, y * 2, 6, 6) - 0.5) * 0.6) : tone(M, (y === k ? 0.75 : 0.3) + (fbm(x, y * 1.7, 33) - 0.5) * 1.1)); }
-  if(t === 'glaciar'){ for(let i = 0; i < 30; i++){ const x = Math.floor(A.hash(i, 1, 60) * W), y = 166 + Math.floor(A.hash(i, 2, 60) * 238); if(y > 182 && x > 5 && x < 228) continue; P.px(x, y, 0xffffff); P.px(x + 1, y, 0xffffff); P.px(x + 2, y, 0xf0f7fb); P.px(x, y + 1, 0xb4cce0); P.px(x + 1, y + 1, 0xb4cce0); P.px(x + 2, y + 1, 0x8cacc8); } }
-  else if(t === 'vulkan'){ for(let i = 0; i < 12; i++){ const x = 40 + Math.floor(A.hash(i, 3, 61) * 90), y = 167 + Math.floor(A.hash(i, 4, 61) * 11); P.px(x, y, 0x9c8890); P.px(x + 1, y, 0x7c6a70); P.px(x, y + 1, 0x342830); P.px(x + 1, y + 1, 0x342830); } for(const x0 of [1, 229]) for(let y = 210; y < 396; y++){ const x = x0 + Math.round(Math.sin(y * 0.13) * 1.3); if(A.hash(y >> 3, x0, 5) < 0.55){ P.px(x, y, 0xffc860); P.px(x + 1, y, 0xe8602c); } } }
-  else if(t !== 'oken'){ for(let i = 0; i < 46; i++){ const x = Math.floor(A.hash(i, 1, 60) * W), y = 166 + Math.floor(A.hash(i, 2, 60) * 238); if(y > 182 && x > 5 && x < 228) continue; tuva(P, x, y, M, 3, 5); }
-    for(let i = 0; i < 9; i++){ const x = 38 + Math.floor(A.hash(i, 3, 61) * 96), y = 168 + Math.floor(A.hash(i, 4, 61) * 9), F1 = t === 'kust' ? [0xfff8ec, 0xf6d050, 0xf0a0b8][i % 3] : 0xe8d8f0; P.px(x, y - 1, F1); P.px(x - 1, y, F1); P.px(x + 1, y, F1); P.px(x, y, 0xf6d050); P.px(x, y + 1, M[4]); P.px(x, y + 2, M[3]); } }
-  else for(let i = 0; i < 9; i++){ const x = 44 + Math.floor(A.hash(i, 3, 61) * 86), y = 168 + Math.floor(A.hash(i, 4, 61) * 10); P.px(x, y, 0x9c5a3c); P.px(x + 1, y, 0xd8905c); P.px(x, y + 1, 0x7a3e2c); P.px(x + 1, y + 1, 0x7a3e2c); }
+  for(let y = Y0; y < Y0 + HH; y++) for(let x = -E; x < W + E; x++){ const k = 162 + Math.round((fbm(x + 400, 9, 31) - 0.5) * 10); if(y < k) continue;
+    const st = Math.abs(y - (181 - Math.max(0, x - 40) * 0.02 + Math.sin(x * 0.06) * 1.5)) < 3.4 + vn(x + 400, y, 6, 4) * 3 && x > 14 && x < 176;
+    px(x, y, st ? tone(ST, 0.35 + (vn(x + 400, y * 2, 6, 6) - 0.5) * 0.6) : tone(M, (y === k ? 0.75 : 0.3) + (fbm(x + 400, y * 1.7, 33) - 0.5) * 1.1)); }
+  const ute = (x, y) => y > 182 && y < 404 && x > 5 && x < 228;
+  if(t === 'glaciar'){ for(let i = 0; i < 48; i++){ const x = Math.floor(A.hash(i, 1, 60) * B) - E, y = 166 + Math.floor(A.hash(i, 2, 60) * 262); if(ute(x, y)) continue; px(x, y, 0xffffff); px(x + 1, y, 0xffffff); px(x + 2, y, 0xf0f7fb); px(x, y + 1, 0xb4cce0); px(x + 1, y + 1, 0xb4cce0); px(x + 2, y + 1, 0x8cacc8); } }
+  else if(t === 'vulkan'){ for(let i = 0; i < 12; i++){ const x = 40 + Math.floor(A.hash(i, 3, 61) * 90), y = 167 + Math.floor(A.hash(i, 4, 61) * 11); px(x, y, 0x9c8890); px(x + 1, y, 0x7c6a70); px(x, y + 1, 0x342830); px(x + 1, y + 1, 0x342830); } for(const x0 of [1, 229, -22, 254]) for(let y = 210; y < 396; y++){ const x = x0 + Math.round(Math.sin(y * 0.13) * 1.3); if(A.hash(y >> 3, x0 + 40, 5) < 0.55){ px(x, y, 0xffc860); px(x + 1, y, 0xe8602c); } } }
+  else if(t !== 'oken'){ for(let i = 0; i < 90; i++){ const x = Math.floor(A.hash(i, 1, 60) * B) - E, y = 166 + Math.floor(A.hash(i, 2, 60) * 262); if(ute(x, y)) continue; tuva(Q, x, y, M, 3, 5); }
+    for(let i = 0; i < 9; i++){ const x = 38 + Math.floor(A.hash(i, 3, 61) * 96), y = 168 + Math.floor(A.hash(i, 4, 61) * 9), F1 = t === 'kust' ? [0xfff8ec, 0xf6d050, 0xf0a0b8][i % 3] : 0xe8d8f0; px(x, y - 1, F1); px(x - 1, y, F1); px(x + 1, y, F1); px(x, y, 0xf6d050); px(x, y + 1, M[4]); px(x, y + 2, M[3]); } }
+  else for(let i = 0; i < 22; i++){ const x = Math.floor(A.hash(i, 3, 61) * B) - E, y = 168 + Math.floor(A.hash(i, 4, 61) * (i % 2 ? 10 : 250)); if(ute(x, y)) continue; px(x, y, 0x9c5a3c); px(x + 1, y, 0xd8905c); px(x, y + 1, 0x7a3e2c); px(x + 1, y + 1, 0x7a3e2c); }
   // gropens kant: trampad jord med ljus överkant
-  for(let y = GY - 5; y < GY + N * RUTA + 5; y++) for(let x = GX - 5; x < GX + N * RUTA + 5; x++){ const e = Math.min(x - GX + 5, y - GY + 5, GX + N * RUTA + 4 - x, GY + N * RUTA + 4 - y), q = e - vn(x, y, 5, 8) * 1.6; if(q < 0) continue; P.px(x, y, tone(TM.jord, (q < 1 ? 0.7 : 0.15) + (vn(x, y, 5, 9) - 0.5) * 0.5)); }
-  put(c, P.canvas(), 0, 0);
+  for(let y = GY - 5; y < GY + N * RUTA + 5; y++) for(let x = GX - 5; x < GX + N * RUTA + 5; x++){ const e = Math.min(x - GX + 5, y - GY + 5, GX + N * RUTA + 4 - x, GY + N * RUTA + 4 - y), q = e - vn(x, y, 5, 8) * 1.6; if(q < 0) continue; px(x, y, tone(TM.jord, (q < 1 ? 0.7 : 0.15) + (vn(x, y, 5, 9) - 0.5) * 0.5)); }
+  put(c, P.canvas(), 0, Y0); c.translate(E, 0);
   if(t === 'oken'){ const kk = kaktus(); for(const [x, y] of [[44, 134], [102, 138]]){ skugga(c, x + 13, y + 38, 9, 2, 0.28); put(c, kk, x, y); }
     const kr = spr(24, 14, F => { F.part(); F.poly([[6, 5], [12, 3], [17, 6], [15, 11], [9, 12]], BONE, { l: 0.5, bev: 0.3 }); F.part(); F.kedja([[7, 5, 1.3], [2, 4, 1], [1, 1, 0.4]], BONE); F.part(); F.kedja([[16, 6, 1.3], [21, 5, 1], [22, 2, 0.4]], BONE); F.pxs(0x4a3028, 9, 7, 10, 7, 14, 7, 13, 7); }); skugga(c, 86, 176, 8, 2, 0.28); put(c, kr, 74, 164); }
   if(t === 'trask'){ const v = vass(); put(c, v, 42, 142); put(c, v, 90, 146);

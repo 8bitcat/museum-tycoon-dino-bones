@@ -6,4 +6,5 @@ export * from './figurer.js';
 export * from './landskap.js';
 export * from './mark.js';
 export * from './sal.js';
+export * from './liv.js';
 export const FOSS = {};
