@@ -78,3 +78,9 @@
 - Guldskylt för ett helt skelett utan sprickor, 10 spadar en gång per djur. Spruckna ben kan grävas fram igen och byts ut. De syns i benraden och på knappen «Gräv: 2 spruckna».
 - Mätt före släppet, adaptern hämtar nu uppdragen och ställer ut: I BALANS, 16 av 20 mål klaras och 4 är inte aktuella. Allt upplåst dag 21 (målet är tidigast dag 21, alltså utan marginal), något nytt 14 av 14 dagar. Lägg inte på fler gratis spadar utan ny mätning.
 - Servern (museum.8bitcat.io) har fått vännernas museer och gåvor, 102 kontroller godkända. Skärmen i spelet kommer i nästa version.
+
+## 2026-12-26 – 1.5.0: vännernas museer och småfynd i gåva (s4)
+- Menyn → «Vänner», eller knappen till vänster i museet. Man delar en sexsiffrig kod, tittar in i vännens salar och ger bort ett småfynd man har två av. Tre gåvor om dagen. Mottagaren får det när spelet öppnas.
+- Smeknamnet slumpas ur en färdig lista och går att byta där. Ingen fri text skickas. Integritetssidan nämner nu salarna och gåvorna.
+- Mätt före släppet: I BALANS, 16 av 20 mål klaras, 4 är inte aktuella. Allt upplåst dag 21, något nytt 14 av 14 dagar. Gåvorna är inte med i mätningen, de kräver en vän.
+- Provat: två spelare mot riktiga servern på sv, fi och ms, och spelprovet på sv och de utan fel.
