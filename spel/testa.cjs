@@ -100,6 +100,12 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   await p.evaluate(() => { const T = window.SPEL.T, S = window.SPEL.S(); T.modal = 'borta'; T.borta = { mynt: 1240, spad: 22 }; S.vy = 'museum'; }); await vanta(200); await bild('valkommen-tillbaka');
   const fore = await p.evaluate(() => window.SPEL.S().mynt); await p.evaluate(() => { window.SPEL.S().museum.kassa = 1240; }); await tap(117, 295, 200); s = await S(); if(s.mynt < fore + 1240 || s.modal === 'borta') fel.push('Hämta mynten gav inte mynten');
   await p.evaluate(() => { window.SPEL.T.nyGrop = 'trask'; window.SPEL.T.modal = 'nygrop'; }); await vanta(200); await bild('borja-om'); await tap(165, 250, 1700); s = await S(); if(s.plats !== 'trask' || s.vy !== 'grav') fel.push('Ny utgrävning efter frågan gick inte');
+  // i dag: uppdragen räknas, lönen ger spadar och en bit, helgens utställning och guldskylten
+  await p.evaluate(() => { const s = window.SPEL.S(), T = window.SPEL.T; T.modal = null; T.dagGava = null; T.nyPlats = null; s.vy = 'museum'; T.resa = null; window.SPEL.dag(); s.idag.lista.forEach(u => { u.n = 99; }); s.idag.hamtat = false; s.affisch = 5; s.helg = null; }); await tap(219, 92, 300); await bild('i-dag');
+  let i0 = await p.evaluate(() => window.SPEL.S().spadar); await tap(145, 215, 300); let i1 = await p.evaluate(() => { const s = window.SPEL.S(); return { m: window.SPEL.T.modal, sp: s.spadar, a: s.affisch, h: s.idag.hamtat }; });
+  if(i1.m !== 'idag' || i1.sp !== i0 + 10 || i1.a !== 6 || !i1.h) fel.push('dagens lön: ' + JSON.stringify(i1)); await bild('i-dag-hamtat'); await tap(145, 215, 100); if((await p.evaluate(() => window.SPEL.S().affisch)) !== 6) fel.push('lönen gick att hämta två gånger');
+  await p.evaluate(() => { const s = window.SPEL.S(); window.SPEL.T.modal = null; s.museum.delar.trex.kake = { sprickor: 2 }; delete s.museum.guld.trex; s.nya = [{ typ: 'ben', djur: 'trex', del: 'kake', sprickor: 0 }]; s.museum.sal = 'trex'; }); await tap(60, 451, 1500); await bild('guldskylt');
+  if(!(await p.evaluate(() => { const s = window.SPEL.S(); return s.museum.guld.trex && s.museum.delar.trex.kake.sprickor === 0; }))) fel.push('det spruckna benet byttes inte eller guldskylten kom inte');
   console.log('fel i konsolen:', fel.length ? fel : 'inga');
   setTimeout(() => process.exit(fel.length ? 1 : 0), 3000); await b.close(); process.exit(fel.length ? 1 : 0);
 });
