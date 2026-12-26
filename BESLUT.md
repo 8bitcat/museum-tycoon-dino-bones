@@ -57,3 +57,8 @@
 - 1.0.1 som självuppdatering kl. 09:01 och 1.1 (3) inskickad kl. 14:23. Namnet behålls (står inte i NAMNVAL.md), inga priser ändrade, Kina avstängt (174 länder).
 - Spelversionen i 1.1 är 1.1.0, så att självuppdateringen 1.0.1 inte ersätter den.
 - Kontrollerat: inskickskoll 0 fel, likhetskoll högst 19 %, spelproven på sv och de utan fel, 0 ljudfiler i paketet och i ipa:n. Spelet använder inte Pixelify Sans.
+- 2026-12-26: Apprapport klar på version 1.2.1, med alla sex flikar och 30 förslag:
+  https://kingensdator.taildec823.ts.net/rapport/museum-tycoon-dino-bones/ (verktygen ligger i
+  `kontrolltorn/app/rapporter/_verktyg/museum/`). Balansen: I BALANS, 16 av 20 mål klaras och 4 är inte aktuella.
+  Alla förslag byggs när tornet skickar listan, utom musik och ljud (p7) som väntar på Carls ja. Förslag som ändrar
+  ekonomin (s1, s2, s3, p1, p2) mäts om före släpp.
