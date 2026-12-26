@@ -2,8 +2,8 @@
 //   node tools/storebilder.cjs [en|sv|de,fr,…] [iphone69|iphone65]   (utan språk: alla 15)
 //   → app/store/skarmbilder/<språk>/iphone69-N.png (1320×2868) och iphone65-N.png (1242×2688)
 //   node tools/storebilder.cjs iap   → app/store/iap/granskning.jpg (butiken, fliken Skatter, 1242×2208)
-// Bilderna: 1 Klippkusten med T-rex-ben framme, 2 T-rex-salen hel med besökare, 3 Röda öknen, 4 Triceratops-salen,
-// 5 Träsket, 6 Stegosaurus-salen, 7 Bygg ut museet. Läget sätts med window.SPEL; ritningen är spelets egen.
+// Bilderna: 1 Klippkusten med T-rex-ben framme, 2 T-rex-salen, 3 Havsbotten, 4 Spinosaurus-salen, 5 Vulkanön,
+// 6 Quetzalcoatlus-salen, 7 Museiparken, 8 kartan. Läget sätts med window.SPEL; ritningen är spelets egen.
 const fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process');
 const { chromium } = require('D:/Qisy/QISYFrontend/QISYFrontend-1/node_modules/playwright');
 const ROOT = path.resolve(__dirname, '..'), SPEL = path.join(ROOT, 'spel');
@@ -89,6 +89,7 @@ const srv = http.createServer((q, s) => {
       execFileSync('python', ['-c', `from PIL import Image\nImage.open(r'${png}').convert('RGB').save(r'${path.join(mapp, 'granskning.jpg')}', quality=92)`]);
       fs.rmSync(png); console.log('✓ app/store/iap/granskning.jpg'); await p.close(); continue;
     }
+    const delar = (dj) => p.evaluate((dj) => window.SPEL.djurAv[dj].delId, dj);
     const skapa = (pl) => p.evaluate((pl) => { const s = window.SPEL.S(); if (!s.gravning[pl]) window.SPEL.nyPlats?.(pl); return !!s.gravning[pl]; }, pl);
     for (const pl of ['kust', 'oken', 'trask']) if (!(await skapa(pl))) fel.push(`${lang}: platsen ${pl} skapades inte`);
     // 1 Klippkusten
@@ -98,16 +99,23 @@ const srv = http.createServer((q, s) => {
     await gravFram(p, 'kust', 2); await lugn(p); await ta(1);
     // 2 T-rex-salen hel
     await fyllSal(p, 'trex', ['skalle', 'kake', 'hals', 'revben', 'armar', 'backen', 'ben', 'svans'], 6); await lugn(p); await ta(2);
-    // 3 Röda öknen
-    await gravFram(p, 'oken', 2); await p.evaluate(() => { window.SPEL.S().verktyg = 'hacka'; }); await lugn(p); await ta(3);
-    // 4 Triceratops-salen
-    await fyllSal(p, 'trike', ['skalle', 'horn', 'krage', 'hals', 'revben', 'framben', 'bakben', 'svans'], 5); await lugn(p); await ta(4);
-    // 5 Träsket
-    await gravFram(p, 'trask', 2); await p.evaluate(() => { window.SPEL.S().verktyg = 'spade'; }); await lugn(p); await ta(5);
-    // 6 Stegosaurus-salen (hel)
-    await fyllSal(p, 'stego', ['skalle', 'plattor', 'hals', 'revben', 'framben', 'bakben', 'svans', 'taggar'], 6); await lugn(p); await ta(6);
-    // 7 Bygg ut museet
-    await fyllSal(p, 'trex', [], 4); await lugn(p); await p.evaluate(() => { window.SPEL.T.modal = 'bygg'; }); await ta(7);
+    // resten av bilderna: en spelare som har kommit långt (1.6). Alla djur hela utom Mosasaurus, som grävs fram på Havsbotten
+    await p.evaluate(() => { const s = window.SPEL.S(); for (const [dj, D] of Object.entries(window.SPEL.djurAv)) { s.exp[dj] = true; if (dj !== 'mosa') { for (const d of D.delId) s.museum.delar[dj][d] = { sprickor: 0 }; s.museum.hela[dj] = true; if (dj === 'trex' || dj === 'spino') s.museum.guld[dj] = 1; } }
+      for (const d of ['skalle', 'kake', 'hals', 'revben']) if (window.SPEL.djurAv.mosa.delId.includes(d)) s.museum.delar.mosa[d] = { sprickor: 0 };
+      for (const pl of window.SPEL.PLATSER) { s.oppnade[pl.id] = true; for (const k of pl.sma.slice(0, pl.id === 'moln' ? 1 : 3)) s.museum.sma[k] = 1; }
+      s.sond2 = true; s.hacka = { niva: 3, hall: 60 }; s.pensel = 3; s.mynt = 84.6e6; s.museum.kassa = 9.2e6; s.museum.utbygg = { skyltar: 38, kassa: 26, guide: 34, souvenir: 14 }; s.museum.park = { fontan: 1, rutschkana: 1, kafe: 1, vaxthus: 1, tag: 1, ballong: 1 }; });
+    for (const pl of ['havet', 'vulkan']) if (!(await skapa(pl))) fel.push(`${lang}: platsen ${pl} skapades inte`);
+    // 3 Havsbotten
+    await gravFram(p, 'havet', 2); await p.evaluate(() => { window.SPEL.S().verktyg = 'pensel'; }); await lugn(p); await ta(3);
+    // 4 Spinosaurus-salen
+    await fyllSal(p, 'spino', await delar('spino'), 6); await lugn(p); await ta(4);
+    // 5 Vulkanön
+    await gravFram(p, 'vulkan', 2); await p.evaluate(() => { window.SPEL.S().verktyg = 'hacka'; }); await lugn(p); await ta(5);
+    // 6 Quetzalcoatlus-salen
+    await fyllSal(p, 'quetzal', await delar('quetzal'), 6); await lugn(p); await ta(6);
+    // 7 Museiparken, 8 kartan med de sju platserna
+    await p.evaluate(() => { window.SPEL.T.modal = 'park'; }); await ta(7);
+    await lugn(p); await p.evaluate(() => { window.SPEL.T.blad = 0; window.SPEL.T.modal = 'karta'; }); await ta(8);
     console.log(`✓ ${lang} ${enh}`);
     await p.close();
   }

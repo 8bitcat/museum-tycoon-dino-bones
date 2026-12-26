@@ -6,7 +6,8 @@
 // upp ur jorden framför himlen vid Klippkusten. tools/ikon.cjs sparar dem som RGB utan alfa.
 import { Form, ramp, brus } from '../spel/js/form.js';
 import { A, BONE, SOIL, CLAY, DEEP, STONE, tone, vn, fbm, glimt, text, himmel, moln, tuva } from '../spel/js/grafik.js';
-import { rexSkalle, rexKake, HOL } from '../spel/js/djur.js';
+import { rexSkalle, rexKake, skelett, DJUR_AV } from '../spel/js/djur.js';
+import { HOL } from '../spel/js/byggsten.js';
 // ritar en figur förstorad i former (inte i bildpunkter), så att pixelstorleken är densamma i hela ikonen
 function skala(F, s, ox, oy, kake){ const X = x => ox + x * s, Y = y => oy + y * s, O = (o = {}, R) => R === HOL ? { ...o, l: -0.1, bev: 0, f: () => 0 } : o.f ? { ...o, f: (x, y) => { const v = (y - oy) / s; return (vn(x, y, 8, 3) - 0.5) * 0.22 + (kake ? (38 - v) * 0.03 : (12 - v) * 0.018); } } : o;
   return { part: o => F.part(o), poly: (p, R, o) => F.poly(p.map(([x, y]) => [X(x), Y(y)]), R, O(o, R)), ell: (x, y, a, b, R, o = {}) => R === HOL ? F.poly(Array.from({ length: 20 }, (_, i) => { const v = i / 20 * Math.PI * 2, u = Math.cos(v) * a, w = Math.sin(v) * b, r = o.rot || 0; return [X(x + u * Math.cos(r) - w * Math.sin(r)), Y(y + u * Math.sin(r) + w * Math.cos(r))]; }), R, O({}, R)) : F.ell(X(x), Y(y), a * s, b * s, R, O(o)), cap: (x0, y0, x1, y1, a, b, R, o) => F.cap(X(x0), Y(y0), X(x1), Y(y1), a * s, b * s, R, O(o)),
@@ -29,7 +30,33 @@ function motiv(){
   for(const [x, y, st] of [[118, 48, 3], [8, 44, 2], [66, 9, 3]]) glimt(c, x, y, st);
   return cv;
 }
-function ikon(){ const m = motiv(), cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(m, 0, 0, 1024, 1024); return cv; }
+// ikontestet (p6): skallen nära mot en varm solnedgång, och T-rexen halvt framgrävd ur väggen
+function solnedgang(P, N, cx, cy, F){ for(let y = 0; y < N; y++) for(let x = 0; x < N; x++){ const r = Math.hypot(x - cx, y - cy) / 26 + ((x + y) % 2 ? 0.16 : -0.16); P.px(x, y, F[Math.max(0, Math.min(F.length - 1, Math.floor(r)))]); } }
+function motivSkalle(){
+  const N = 128, cv = document.createElement('canvas'); cv.width = N; cv.height = N; const c = cv.getContext('2d'), P = A.Pix(N, N);
+  solnedgang(P, N, 84, 40, [0xffe9a0, 0xffd060, 0xf8a838, 0xe87c2c, 0xc8542c, 0x98382c]); c.drawImage(P.canvas(), 0, 0);
+  const F = Form(N, N); rexKake(skala(F, 3.05, -34, -6, true), BONE, true); rexSkalle(skala(F, 3.05, -34, -14), BONE, true); c.drawImage(F.bake().canvas(), 0, 0);
+  for(const [x, y, st] of [[112, 14, 3], [16, 10, 2]]) glimt(c, x, y, st); return cv;
+}
+function motivSkelett(){
+  const N = 128, cv = document.createElement('canvas'); cv.width = N; cv.height = N; const c = cv.getContext('2d'), P = A.Pix(N, N), GR = ramp(0x6e9e48, 6, { cool: 210 });
+  himmel(P, N, 30, [0x3f7cc0, 0x5c98d6, 0x86b8e6]); moln(P, 24, 9, 0.45, 3); moln(P, 100, 7, 0.45, 5);
+  const kant = x => 20 + Math.round(Math.sin(x * 0.08) * 1.5 + vn(x, 1, 9, 4) * 3);
+  for(let x = 0; x < N; x++){ const t = kant(x); for(let y = t; y < N; y++){ const d = y - t, R = d < 16 ? SOIL : d < 62 ? CLAY : DEEP; let l = 0.12 + (fbm(x, y * 1.4, 5) - 0.5) * 0.45; if(d === 16 || d === 62) l -= 0.4; if(d === 17 || d === 63) l += 0.25; P.px(x, y, d < 4 + A.hash(x, 5, 2) * 3 ? tone(GR, d === 0 ? 0.85 : 0.5 - d * 0.15) : tone(R, l)); } if(x % 5 === 0) tuva(P, x, t, GR, 2, 5); }
+  // den utgrävda håligheten till höger
+  const ute = (x, y) => Math.hypot((x - 74) / 62, (y - 84) / 54) + (vn(x, y, 8, 3) - 0.5) * 0.16;
+  for(let y = 26; y < N; y++) for(let x = 0; x < N; x++){ const e = ute(x, y); if(e < 1) P.px(x, y, tone(DEEP, e > 0.95 ? 0.7 : e > 0.9 ? -0.75 : -0.45 + (vn(x, y, 6, 8) - 0.5) * 0.12)); }
+  c.drawImage(P.canvas(), 0, 0);
+  // skelettet i spelets egen storlek. Bakdelen sitter kvar i jorden
+  const B = skelett('trex'), T = document.createElement('canvas'); T.width = N; T.height = N; const t = T.getContext('2d'); for(const [, fn] of DJUR_AV.trex.ordning) t.drawImage(B.ben[fn], -81, 27);
+  const im = t.getImageData(0, 0, N, N), jo = c.getImageData(0, 0, N, N);
+  for(let y = 0; y < N; y++) for(let x = 0; x < N; x++){ const e = ute(x, y), i = (y * N + x) * 4; if(im.data[i + 3] && x < 56 && e >= 0.97){ const k = (vn(x, y, 4, 9) > 0.52 && e < 1.12) ? 0.3 : 1; for(let q = 0; q < 3; q++) im.data[i + q] = Math.round(im.data[i + q] * (1 - k) + jo.data[i + q] * k); } }
+  t.putImageData(im, 0, 0); c.drawImage(T, 0, 0);
+  const J = Form(N, N); for(const [x, y, r] of [[8, 124, 10], [30, 127, 9], [54, 129, 10], [78, 129, 11], [101, 128, 10], [121, 124, 10]]){ J.part({ line: false }); J.ell(x, y, r * 1.3, r * 0.75, SOIL, { f: brus(0.35, 3, 2, 2) }); }
+  for(const [x, y, r] of [[22, 120, 3.4], [92, 121, 4]]){ J.part(); J.ell(x, y, r * 1.2, r, STONE); } c.drawImage(J.bake().canvas(), 0, 0);
+  for(const [x, y, st] of [[116, 40, 3], [46, 60, 2]]) glimt(c, x, y, st); return cv;
+}
+function ikon(rita = motiv){ const m = rita(), cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(m, 0, 0, 1024, 1024); return cv; }
 function splash(){
   const cv = document.createElement('canvas'); cv.width = cv.height = 2732; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
   c.fillStyle = '#1c2240'; c.fillRect(0, 0, 2732, 2732);
@@ -40,5 +67,5 @@ function splash(){
   return cv;
 }
 const vy = document.getElementById('vy'); const i = ikon(); vy.width = 512; vy.height = 512; vy.getContext('2d').drawImage(i, 0, 0, 512, 512);
-window.__ut = { ikon: () => ikon().toDataURL('image/png'), splash: () => splash().toDataURL('image/png') };
+window.__ut = { skalle: () => ikon(motivSkalle).toDataURL('image/png'), skelett: () => ikon(motivSkelett).toDataURL('image/png'), ikon: () => ikon().toDataURL('image/png'), splash: () => splash().toDataURL('image/png') };
 </script>

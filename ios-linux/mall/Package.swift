@@ -19,6 +19,8 @@ let package = Package(
         .package(name: "CapgoCapacitorUpdater", path: "plugins/capacitor-updater"),
         .package(name: "CapgoNativePurchases", path: "plugins/native-purchases"),
         .package(name: "CapacitorShare", path: "plugins/share"),
+        // 1.6: Game Center, lokal plugin i app/plugins/museum-gamecenter (forbered.sh kopierar den hit)
+        .package(name: "MuseumGamecenter", path: "plugins/museum-gamecenter"),
     ],
     targets: [
         .target(
@@ -33,6 +35,7 @@ let package = Package(
                 .product(name: "CapgoCapacitorUpdater", package: "CapgoCapacitorUpdater"),
                 .product(name: "CapgoNativePurchases", package: "CapgoNativePurchases"),
                 .product(name: "CapacitorShare", package: "CapacitorShare"),
+                .product(name: "MuseumGamecenter", package: "MuseumGamecenter"),
             ]
         ),
     ]

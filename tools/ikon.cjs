@@ -12,7 +12,11 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   if(fel.length){ console.error(fel); process.exit(1); }
   fs.mkdirSync(UT, { recursive: true });
   for(const [n, f] of [['appicon', 'ikon'], ['splash', 'splash']]){ const d = await p.evaluate(f => window.__ut[f](), f); fs.writeFileSync(path.join(UT, n + '.png'), Buffer.from(d.split(',')[1], 'base64')); }
+  // ikontestets två ikoner (p6): egna uppsättningar i Xcode-katalogen, som följer med bygget som alternativa ikoner
+  const XC = path.join(ROT, 'app', 'ios', 'App', 'App', 'Assets.xcassets'), alt = [];
+  for(const [n, f] of [['AppIcon-Skalle', 'skalle'], ['AppIcon-Skelett', 'skelett']]){ const m = path.join(XC, n + '.appiconset'); fs.mkdirSync(m, { recursive: true }); fs.copyFileSync(path.join(XC, 'AppIcon.appiconset', 'Contents.json'), path.join(m, 'Contents.json'));
+    const d = await p.evaluate(f => window.__ut[f](), f), fil = path.join(m, 'AppIcon-512@2x.png'); fs.writeFileSync(fil, Buffer.from(d.split(',')[1], 'base64')); alt.push(fil); }
   await b.close(); srv.close();
-  execFileSync('python', ['-c', "from PIL import Image\nimport sys\nfor f in sys.argv[1:]: Image.open(f).convert('RGB').save(f)", path.join(UT, 'appicon.png'), path.join(UT, 'splash.png')]);
+  execFileSync('python', ['-c', "from PIL import Image\nimport sys\nfor f in sys.argv[1:]: Image.open(f).convert('RGB').save(f)", path.join(UT, 'appicon.png'), path.join(UT, 'splash.png'), ...alt]);
   console.log('✓ spel/assets/ui/appicon.png och splash.png (RGB)');
 });

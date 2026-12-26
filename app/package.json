@@ -1,7 +1,7 @@
 {
   "name": "museum-tycoon-app",
   "private": true,
-  "appVersion": "1.1",
+  "appVersion": "1.6",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
@@ -16,7 +16,8 @@
     "@capacitor/push-notifications": "^8.1.2",
     "@capacitor/share": "8.0.3",
     "@capgo/capacitor-updater": "^8.54.2",
-    "@capgo/native-purchases": "^8.11.2"
+    "@capgo/native-purchases": "^8.11.2",
+    "museum-gamecenter": "file:plugins/museum-gamecenter"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.2"

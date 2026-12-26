@@ -1214,4 +1214,4 @@ document.addEventListener('visibilitychange', () => { if(document.hidden){ spara
 setTimeout(() => { skickaMuseum(); taGavor(); }, 5000);
 P.lyssnaLank(kod => { if(S.guide.klar){ oppnaVanner(); laggTillVan(kod); } });
 requestAnimationFrame(loop);
-window.SPEL = { S: () => S, T, V, dag: nyaUppdrag, besok, vannerApi: vanner, PLATSER, ny: () => { S = fyllPa(nyttLage()); T.modal = null; T.resa = null; ruthHem(); T.besok = []; T.placera = []; T.bonus = []; T.visaMynt = S.mynt; }, satt: (f) => { f(S); }, nyPlats: (id) => { S.gravning[id] = nyPlats(id, 1); }, stjarnor, inkomst, platsDjur, djur: () => DJUR.map(d => ({ id: d.id, delar: d.delId })) };
+window.SPEL = { S: () => S, T, V, djurAv: DJUR_AV, dag: nyaUppdrag, besok, vannerApi: vanner, PLATSER, ny: () => { S = fyllPa(nyttLage()); T.modal = null; T.resa = null; ruthHem(); T.besok = []; T.placera = []; T.bonus = []; T.visaMynt = S.mynt; }, satt: (f) => { f(S); }, nyPlats: (id) => { S.gravning[id] = nyPlats(id, 1); }, stjarnor, inkomst, platsDjur, djur: () => DJUR.map(d => ({ id: d.id, delar: d.delId })) };

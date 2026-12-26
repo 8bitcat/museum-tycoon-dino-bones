@@ -48,6 +48,17 @@ for p in @capacitor-community/in-app-review @capacitor/app @capacitor/local-noti
   done
 done
 
+# egna plugins i app/plugins/ (1.6: museum-gamecenter = Game Center). I node_modules är de bara en länk (npm file:),
+# så de kopieras direkt från källan. mall/Package.swift pekar på plugins/<mappnamn>.
+for d in "$APP"/plugins/*/; do
+  [ -f "$d/Package.swift" ] || continue
+  n=$(basename "$d")
+  rsync -a --exclude android --exclude node_modules "$d" "$UT/plugins/$n/"
+done
+grep -oE 'path: "plugins/[^"]+"' "$UT/Package.swift" | sed -E 's/path: "([^"]+)"/\1/' | while read -r p; do
+  [ -f "$UT/$p/Package.swift" ] || { echo "Package.swift pekar på $p men den pluginen kopierades inte"; exit 1; }
+done
+
 mkdir -p "$UT/res"
 rsync -a "$IOS/public" "$IOS/capacitor.config.json" "$IOS/config.xml" "$UT/res/"
 echo "klart: $UT ($NAMN, $BUNDLE, version $VERSION, bygge $BUILD)"
