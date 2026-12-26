@@ -1,5 +1,5 @@
 // Spelversionen och adresserna. Släpp en självuppdatering: node tools/slapp.mjs X.Y.Z "…"
-export const VERSION = '1.5.0';
+export const VERSION = '1.6.0';
 export const WEB = 'https://8bitcat.github.io/museum-tycoon-dino-bones/';
 export const APP_STORE_ID = '6849155141';
 export const BUNDLE = 'io.eightbitcat.museumtycoondinobones';
