@@ -84,3 +84,14 @@
 - Smeknamnet slumpas ur en färdig lista och går att byta där. Ingen fri text skickas. Integritetssidan nämner nu salarna och gåvorna.
 - Mätt före släppet: I BALANS, 16 av 20 mål klaras, 4 är inte aktuella. Allt upplåst dag 21, något nytt 14 av 14 dagar. Gåvorna är inte med i mätningen, de kräver en vän.
 - Provat: två spelare mot riktiga servern på sv, fi och ms, och spelprovet på sv och de utan fel.
+
+## 2026-12-26 – 1.6.0: Havsbotten, Molntopparna, Museiparken och Game Center (s5, s6)
+- Två nya grävplatser med två skelett var: Plesiosaurus och Mosasaurus på Havsbotten, Pteranodon och Quetzalcoatlus på Molntopparna. Sex nya småfynd. Kartan och samlingen har två blad.
+- Museiparken i «Bygg ut»: fontän, dinorutschkana, kafé, växthus, tåg och ballong. Varje sak ger 10 % fler besökare.
+- Balansplan för 30 dagar: Havsbotten vid 57 stjärnor och 60 M, Mosasaurus 63 och 330 M, Molntopparna 70 och 600 M, Quetzalcoatlus 78 och 850 M. Parken 120, 170, 230, 320, 420 och 540 M.
+- Första priserna (900 M, 2,4 och 3,1 miljarder, parken upp till 2,8 miljarder) gav elva dagar utan nytt skelett i fullmätningen. De sänktes före släppet. Inget pris på riktiga köp är ändrat.
+- Mätt före släppet, 40 dagar i stället för 24 eftersom spelet räcker längre: I BALANS, 16 av 20 mål klaras och 4 är inte aktuella. Allt upplåst dag 37, något nytt 14 av 14 dagar, köparen kommer fram högst 1,2 gånger fortare. Efter dag 21 kommer något nytt varje eller varannan dag.
+- Game Center: topplista för stjärnor och 15 prestationer (elva skelett, alla platser, samlingen, guldskyltarna, parken). Raden i menyn syns bara i appar som har pluginen, alltså från App Store-versionen 1.6. Den som redan har kommit långt får sina prestationer i efterhand.
+- App Store-versionen heter 1.6 så att den följer spelets nummer. Nya skärmbilder (åtta), ny beskrivning och Nytt i versionen på 15 språk. NAMNVAL.md har ingen rad för appen, så namnet är kvar.
+- Händelsen i App Store (p5) handlar om Havsbotten i stället för Glaciären. Apple avvisar händelser om innehåll som redan fanns, och Glaciären kom i 1.2.
+- Ikontestet (p6): T-rexens skalle nära och T-rexen halvt framgrävd, mot dagens ikon. Ikonerna följer med i 1.6, så testet kan skapas först när 1.6 är ute.

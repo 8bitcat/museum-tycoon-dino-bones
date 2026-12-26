@@ -27,11 +27,17 @@ Hvert utgravningssted er et rutenett av jord og stein. Fjern jorda med spaden, k
 SETT SAMMEN SKJELETTET
 Ta med funnene hjem til museet og se hvert bein gli på plass. Hodeskalle, kjeve, ribbein, bein og hale: når alle åtte delene er på plass, står skjelettet ferdig og de besøkende strømmer inn.
 
-TRE DINOSAURER, TRE UTGRAVNINGSSTEDER
+ELLEVE SKJELETTER, SJU UTGRAVNINGSSTEDER
 • Klippekysten – Tyrannosaurus rex
 • Rødørkenen – Triceratops
 • Sumpen – Stegosaurus
-Flere steder er merket på kartet: Isbreen og Vulkanøya kommer snart.
+• Isbreen – Mammut, Sabeltann
+• Vulkanøya – Ankylosaurus, Spinosaurus
+• Havbunnen – Plesiosaurus, Mosasaurus
+• Skytoppene – Pteranodon, Quetzalcoatlus
+
+OPPDRAG, UTSTILLINGER OG VENNER
+Tre små oppdrag hver dag, en utstilling i helgen der de besøkende gir deg et hint, og gullskilt for skjeletter uten en eneste sprekk. Del vennekoden din, gå rundt i vennenes museer og gi dem et fossil du har to av. Når salene er fulle, bygger du en park utenfor med fontene, dinosklie og tog.
 
 BYGG UT MUSEET
 De besøkende betaler i døra, og kassa fylles mens du graver. Bruk myntene på skilt, en større kasse, en guide og en gavebutikk – og på bedre verktøy: en stålhakke, en finere pensel og en sonde som viser hvor beinene ligger.
@@ -46,15 +52,15 @@ Gratis å spille, uten reklame, uten lootbokser og uten sporing. Alle dinosauren
 Tilgjengelig på 15 språk.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Helt nytt utseende! Hvert bilde i spillet er tegnet på nytt.
+Museet har vokst!
 
-• Nye landskap ved kysten, i ørkenen og i sumpen
-• Nye skjeletter med flere detaljer: T. rex, Triceratops og Stegosaurus
-• Et finere museum med nye besøkende, veggmalerier og en ny Ruth
-• Nye ikoner, nytt kart og større knapper
-• Tekstene i butikken får nå plass på alle språk
+• To nye utgravningssteder, havbunnen og skytoppene, med fire nye skjeletter: Plesiosaurus, Mosasaurus, Pteranodon og Quetzalcoatlus
+• Bygg en museumspark med fontene, kafé, tog og ballong
+• Daglige oppdrag, helgeutstillinger og gullskilt
+• Besøk vennenes museer og gi dem småfunn
+• Game Center: en toppliste og 15 prestasjoner
 ```
 
 **Keywords** (max 100, commas without spaces)

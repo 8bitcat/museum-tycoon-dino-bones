@@ -27,11 +27,17 @@ Cada sítio de escavação é uma grade de terra e rocha. Tire a terra com a pá
 MONTE O ESQUELETO
 Leve seus achados para o museu e veja cada osso deslizar para o lugar. Crânio, mandíbula, costelas, patas e cauda: quando as oito partes estão no lugar, o esqueleto fica completo e os visitantes chegam aos montes.
 
-TRÊS DINOSSAUROS, TRÊS SÍTIOS DE ESCAVAÇÃO
+ONZE ESQUELETOS, SETE SÍTIOS DE ESCAVAÇÃO
 • Costa Rochosa – Tyrannosaurus rex
 • Deserto Rubro – Triceratops
 • Pântano – Stegosaurus
-Há mais lugares marcados no mapa: a Geleira e a Ilha do Vulcão estão chegando.
+• Geleira – Mamute, Dente-de-sabre
+• Ilha do Vulcão – Anquilossauro, Espinossauro
+• O fundo do mar – Plesiosaurus, Mosasaurus
+• Picos das nuvens – Pteranodon, Quetzalcoatlus
+
+TAREFAS, EXPOSIÇÕES E AMIGOS
+Três pequenas tarefas por dia, uma exposição no fim de semana em que os visitantes dão uma pista e placas de ouro para os esqueletos sem nenhuma rachadura. Compartilhe seu código de amigo, passeie pelos museus dos seus amigos e dê a eles um fóssil que você tem repetido. Quando as salas estiverem cheias, construa lá fora um parque com fonte, escorregador dino e trenzinho.
 
 AMPLIE SEU MUSEU
 Os visitantes pagam na entrada e o caixa enche enquanto você cava. Gaste as moedas em placas, um caixa maior, um guia e uma lojinha de lembranças, e em ferramentas melhores: um picão de aço, um pincel mais fino e uma sonda que mostra onde estão os ossos.
@@ -46,15 +52,15 @@ Grátis para jogar, sem anúncios, sem loot boxes e sem rastreamento. Todo dinos
 Disponível em 15 idiomas.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Visual totalmente novo! Cada imagem do jogo foi redesenhada.
+O museu cresceu!
 
-• Novas paisagens na costa, no deserto e no pântano
-• Esqueletos mais detalhados de T. rex, Triceratops e Stegosaurus
-• Um museu mais bonito, com novos visitantes, murais e uma nova Ruth
-• Novos ícones, novo mapa e botões maiores
-• Os textos da loja agora cabem em todos os idiomas
+• Dois novos sítios, o fundo do mar e os picos das nuvens, com quatro novos esqueletos: Plesiosaurus, Mosasaurus, Pteranodon e Quetzalcoatlus
+• Construa um parque com fonte, café, trenzinho e balão
+• Tarefas diárias, exposições de fim de semana e placas de ouro
+• Visite os museus dos seus amigos e dê a eles pequenos achados
+• Game Center: um ranking e 15 conquistas
 ```
 
 **Keywords** (max 100, commas without spaces)

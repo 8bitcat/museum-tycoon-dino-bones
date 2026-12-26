@@ -27,11 +27,17 @@ Cada yacimiento es una cuadrícula de tierra y roca. Retira la tierra con la pal
 MONTA EL ESQUELETO
 Lleva tus hallazgos al museo y mira cómo cada hueso encaja en su sitio. Cráneo, mandíbula, costillas, patas y cola: cuando están las ocho piezas, el esqueleto queda completo y los visitantes llegan en masa.
 
-TRES DINOSAURIOS, TRES YACIMIENTOS
+ONCE ESQUELETOS, SIETE YACIMIENTOS
 • Los Acantilados – Tyrannosaurus rex
 • Desierto Rojo – Triceratops
 • El Pantano – Stegosaurus
-Hay más lugares marcados en el mapa: El Glaciar e Isla Volcán están en camino.
+• El Glaciar – Mamut, Dientes de sable
+• Isla Volcán – Anquilosaurio, Espinosaurio
+• El fondo marino – Plesiosaurus, Mosasaurus
+• Picos de nubes – Pteranodon, Quetzalcoatlus
+
+TAREAS, EXPOSICIONES Y AMIGOS
+Tres tareas pequeñas cada día, una exposición de fin de semana en la que los visitantes te dan una pista y placas de oro para los esqueletos sin una sola grieta. Comparte tu código de amigo, pasea por los museos de tus amigos y dales un fósil que tengas repetido. Cuando las salas estén llenas, construye fuera un parque con una fuente, un tobogán dino y un tren.
 
 AMPLÍA TU MUSEO
 Los visitantes pagan en la entrada y la caja se llena mientras excavas. Gasta las monedas en carteles, una caja mayor, un guía y una tienda de recuerdos, y en mejores herramientas: un pico de acero, un pincel más fino y una sonda que muestra dónde están los huesos.
@@ -46,15 +52,15 @@ Gratis, sin anuncios, sin cajas de botín y sin rastreo. Puedes completar todos 
 Disponible en 15 idiomas.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-¡Un aspecto totalmente nuevo! Cada imagen del juego se ha vuelto a dibujar.
+¡El museo ha crecido!
 
-• Nuevos paisajes en la costa, el desierto y el pantano
-• Esqueletos más detallados de T. rex, Triceratops y Stegosaurus
-• Un museo más bonito, con nuevos visitantes, murales y una nueva Ruth
-• Nuevos iconos, nuevo mapa y botones más grandes
-• Los textos de la tienda ya caben en todos los idiomas
+• Dos yacimientos nuevos, el fondo marino y las cumbres de nubes, con cuatro esqueletos nuevos: Plesiosaurus, Mosasaurus, Pteranodon y Quetzalcoatlus
+• Construye un parque con fuente, café, tren y globo
+• Tareas diarias, exposiciones de fin de semana y placas de oro
+• Visita los museos de tus amigos y dales pequeños hallazgos
+• Game Center: una clasificación y 15 logros
 ```
 
 **Keywords** (max 100, commas without spaces)

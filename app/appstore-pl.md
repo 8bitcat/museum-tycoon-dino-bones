@@ -27,11 +27,17 @@ Każde stanowisko to siatka ziemi i skał. Usuwaj ziemię łopatą, rozbijaj twa
 ZŁÓŻ SZKIELET
 Zanieś znaleziska do muzeum i patrz, jak każda kość wskakuje na swoje miejsce. Czaszka, żuchwa, żebra, nogi i ogon: gdy wszystkie osiem części jest na miejscu, szkielet jest kompletny, a zwiedzający walą drzwiami i oknami.
 
-TRZY DINOZAURY, TRZY STANOWISKA
+JEDENAŚCIE SZKIELETÓW, SIEDEM STANOWISK
 • Klifowy brzeg – Tyrannosaurus rex
 • Ruda pustynia – Triceratops
 • Bagno – Stegosaurus
-Na mapie zaznaczono kolejne miejsca: Lodowiec i Wyspa Wulkanu są w drodze.
+• Lodowiec – Mamut, Szablozębny
+• Wyspa Wulkanu – Ankylozaur, Spinozaur
+• Dno morskie – Plesiosaurus, Mosasaurus
+• Szczyty chmur – Pteranodon, Quetzalcoatlus
+
+ZADANIA, WYSTAWY I ZNAJOMI
+Trzy małe zadania każdego dnia, weekendowa wystawa, do której goście dają ci wskazówkę, i złote tabliczki za szkielety bez ani jednego pęknięcia. Podaj swój kod znajomego, przejdź się po muzeach znajomych i podaruj im skamieniałość, którą masz podwójnie. Gdy sale są pełne, zbuduj na zewnątrz park z fontanną, dinozjeżdżalnią i kolejką.
 
 ROZBUDUJ MUZEUM
 Zwiedzający płacą przy wejściu, a kasa napełnia się, gdy kopiesz. Wydawaj monety na szyldy, większą kasę, przewodnika i sklep z pamiątkami oraz na lepsze narzędzia: stalowy kilof, delikatniejszy pędzel i sondę, która pokazuje, gdzie leżą kości.
@@ -46,15 +52,15 @@ Za darmo, bez reklam, bez skrzynek z łupami i bez śledzenia. Każdego dinozaur
 Dostępne w 15 językach.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Zupełnie nowy wygląd! Każdy obrazek w grze został narysowany od nowa.
+Muzeum się rozrosło!
 
-• Nowe krajobrazy: wybrzeże, pustynia i bagno
-• Nowe, dokładniejsze szkielety T. rexa, triceratopsa i stegozaura
-• Piękniejsze muzeum: nowi goście, malowidła ścienne i nowa Ruth
-• Nowe ikony, nowa mapa i większe przyciski
-• Teksty w sklepie mieszczą się teraz w każdym języku
+• Dwa nowe stanowiska, dno morza i podniebne szczyty, z czterema nowymi szkieletami: Plesiosaurus, Mosasaurus, Pteranodon i Quetzalcoatlus
+• Zbuduj park z fontanną, kawiarnią, kolejką i balonem
+• Codzienne zadania, weekendowe wystawy i złote tabliczki
+• Odwiedzaj muzea znajomych i dawaj im małe znaleziska
+• Game Center: ranking i 15 osiągnięć
 ```
 
 **Keywords** (max 100, commas without spaces)

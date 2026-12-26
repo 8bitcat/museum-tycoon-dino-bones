@@ -27,11 +27,17 @@ Setiap tapak galian ialah grid tanah dan batu. Buang tanah dengan sekop, pecahka
 CANTUMKAN RANGKA
 Bawa penemuan kamu pulang ke muzium dan lihat setiap tulang meluncur ke tempatnya. Tengkorak, rahang, rusuk, kaki dan ekor: apabila kesemua lapan bahagian sudah dipasang, rangka berdiri lengkap dan pengunjung datang berpusu-pusu.
 
-TIGA DINOSAUR, TIGA TAPAK GALIAN
+SEBELAS RANGKA, TUJUH TAPAK GALIAN
 • Pantai Tebing – Tyrannosaurus rex
 • Gurun Merah – Triceratops
 • Paya – Stegosaurus
-Ada lagi tempat yang ditanda di peta: Glasier dan Pulau Volkano akan datang.
+• Glasier – Mamot, Gigi pedang
+• Pulau Volkano – Ankylosaurus, Spinosaurus
+• Dasar Laut – Plesiosaurus, Mosasaurus
+• Puncak Awan – Pteranodon, Quetzalcoatlus
+
+TUGASAN, PAMERAN DAN RAKAN
+Tiga tugasan kecil setiap hari, pameran hujung minggu dengan petunjuk daripada pelawat, dan plak emas untuk rangka tanpa satu retakan pun. Kongsi kod rakan kamu, jelajahi muzium rakan-rakan kamu dan beri mereka fosil yang kamu ada dua. Apabila semua dewan penuh, bina taman di luar dengan air pancut, gelongsor dino dan kereta api.
 
 BESARKAN MUZIUM KAMU
 Pengunjung membayar di pintu dan kaunter dipenuhi syiling sementara kamu menggali. Belanjakan syiling untuk papan tanda, kaunter yang lebih luas, pemandu dan kedai cenderamata, serta alatan yang lebih baik: beliung keluli, berus yang lebih halus dan sonar yang menunjukkan di mana tulang tersembunyi.
@@ -46,15 +52,15 @@ Percuma untuk dimainkan, tanpa iklan, tanpa kotak rampasan dan tanpa penjejakan.
 Tersedia dalam 15 bahasa.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Rupa serba baharu! Setiap gambar dalam permainan ini dilukis semula.
+Muzium sudah membesar!
 
-• Pemandangan baharu di pantai, gurun dan paya
-• Rangka baharu yang lebih terperinci: T. rex, Triceratops dan Stegosaurus
-• Muzium lebih indah dengan pelawat baharu, lukisan dinding dan Ruth yang baharu
-• Ikon baharu, peta baharu dan butang yang lebih besar
-• Teks di kedai kini muat dalam semua bahasa
+• Dua tapak baharu, Dasar Laut dan Puncak Awan, dengan empat rangka baharu: Plesiosaurus, Mosasaurus, Pteranodon dan Quetzalcoatlus
+• Bina taman muzium dengan air pancut, kafe, kereta api dan belon
+• Tugasan harian, pameran hujung minggu dan plak emas
+• Lawati muzium rakan dan beri mereka jumpaan kecil
+• Game Center: papan kedudukan dan 15 pencapaian
 ```
 
 **Keywords** (max 100, commas without spaces)

@@ -27,11 +27,17 @@ Her kazı alanı toprak ve kayadan oluşan bir ızgara. Toprağı kürekle temiz
 İSKELETİ TAMAMLA
 Bulduklarını müzeye götür ve her kemiğin yerine oturuşunu izle. Kafatası, çene, kaburgalar, bacaklar ve kuyruk: sekiz parçanın hepsi yerine oturduğunda iskelet tamamlanır ve ziyaretçiler akın eder.
 
-ÜÇ DİNOZOR, ÜÇ KAZI ALANI
+ON BİR İSKELET, YEDİ KAZI ALANI
 • Kayalık Kıyı – Tyrannosaurus rex
 • Kızıl Çöl – Triceratops
 • Bataklık – Stegosaurus
-Haritada başka yerler de işaretli: Buzul ve Volkan Adası yolda.
+• Buzul – Mamut, Kılıç dişli
+• Volkan Adası – Ankylosaurus, Spinosaurus
+• Deniz Dibi – Plesiosaurus, Mosasaurus
+• Bulut Zirveleri – Pteranodon, Quetzalcoatlus
+
+GÖREVLER, SERGİLER VE ARKADAŞLAR
+Her gün üç küçük görev, ziyaretçilerin ipucu verdiği bir hafta sonu sergisi ve tek bir çatlağı bile olmayan iskeletler için altın plaketler. Arkadaş kodunu paylaş, arkadaşlarının müzelerini gez ve sende iki tane olan bir fosili onlara ver. Salonlar dolunca dışarıya fıskiyesi, dino kaydırağı ve treni olan bir park kur.
 
 MÜZENİ BÜYÜT
 Ziyaretçiler kapıda öder, sen kazarken kasa dolar. Paraları tabelalara, daha büyük bir kasaya, bir rehbere ve bir hediyelik eşya dükkânına, bir de daha iyi aletlere harca: çelik kazma, daha ince bir fırça ve kemiklerin yerini gösteren bir sonda.
@@ -46,15 +52,15 @@ Elle çizilmiş piksel grafikler, dikey ekranda tek elle oynanan kısa oturumlar
 15 dilde mevcut.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Yepyeni bir görünüm! Oyundaki her resim yeniden çizildi.
+Müze büyüdü!
 
-• Kıyı, çöl ve bataklık için yeni manzaralar
-• Daha ayrıntılı yeni iskeletler: T. rex, Triceratops ve Stegosaurus
-• Yeni ziyaretçiler, duvar resimleri ve yeni Ruth ile daha güzel bir müze
-• Yeni simgeler, yeni harita ve daha büyük düğmeler
-• Mağazadaki metinler artık her dilde sığıyor
+• İki yeni kazı alanı, Deniz Dibi ve Bulut Zirveleri, ve dört yeni iskelet: Plesiosaurus, Mosasaurus, Pteranodon ve Quetzalcoatlus
+• Fıskiyesi, kafesi, treni ve balonu olan bir müze parkı kur
+• Günlük görevler, hafta sonu sergileri ve altın plaketler
+• Arkadaşlarının müzelerini gez ve onlara küçük buluntular ver
+• Game Center: bir sıralama ve 15 başarı
 ```
 
 **Keywords** (max 100, commas without spaces)

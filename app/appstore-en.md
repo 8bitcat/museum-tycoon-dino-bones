@@ -1,7 +1,7 @@
 # Museum Tycoon: Dino Bones – the English App Store page (en-US, primary language)
 
 Read by `node asc/asc-app.mjs` (the code blocks under each bold heading). The Swedish page is `app/appstore.md`.
-The 13 other languages (`app/appstore-<locale>.md`) are translated from this file. **What's New** is for 1.1.
+The 13 other languages (`app/appstore-<locale>.md`) are translated from this file. **What's New** is for 1.6.
 
 **Name** (max 30)
 ```
@@ -28,11 +28,17 @@ Each dig site is a grid of soil and rock. Clear the soil with the shovel, break 
 FIT THE SKELETON
 Bring your finds home to the museum and watch each bone slide into place. Skull, jaw, ribs, legs and tail: when all eight parts are in, the skeleton stands complete and the visitors come pouring in.
 
-THREE DINOSAURS, THREE DIG SITES
+ELEVEN SKELETONS, SEVEN DIG SITES
 • Cliff Coast – Tyrannosaurus rex
 • Red Desert – Triceratops
 • The Swamp – Stegosaurus
-More sites are marked on the map: the Glacier and Volcano Isle are coming.
+• The Glacier – Mammoth, Sabertooth
+• Volcano Isle – Ankylosaurus, Spinosaurus
+• The Sea Floor – Plesiosaurus, Mosasaurus
+• Cloud Peaks – Pteranodon, Quetzalcoatlus
+
+TASKS, EXHIBITIONS AND FRIENDS
+Three small tasks every day, a weekend exhibition where visitors give you a clue, and gold plaques for skeletons without a single crack. Share your friend code, walk through your friends' museums and give them a fossil you have two of. When the halls are full, build a park outside with a fountain, a dino slide and a train.
 
 BUILD UP YOUR MUSEUM
 Visitors pay at the door and coins fill the till while you dig. Spend them on signs, a bigger till, a tour guide and a souvenir shop, and on better tools: a steel pick, a finer brush and a probe that shows where the bones are.
@@ -47,15 +53,15 @@ Free to play, with no ads, no loot boxes and no tracking. Every dinosaur can be 
 Available in 15 languages.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-A whole new look! Every picture in the game has been redrawn.
+The museum has grown!
 
-• New landscapes for Cliff Coast, the Red Desert and the Swamp
-• New, more detailed skeletons for T. rex, Triceratops and Stegosaurus
-• A grander museum with new visitors, wall paintings and a new Ruth
-• New icons, a new map and bigger buttons
-• Texts in the shop now fit in every language
+• Two new dig sites, the Sea Floor and Cloud Peaks, with four new skeletons: Plesiosaurus, Mosasaurus, Pteranodon and Quetzalcoatlus
+• Build a museum park with a fountain, a café, a train and a balloon
+• Daily tasks, weekend exhibitions and gold plaques
+• Visit your friends' museums and give them small finds
+• Game Center: a leaderboard and 15 achievements
 ```
 
 **Keywords** (max 100, commas without spaces – words already in the name and subtitle are indexed anyway)

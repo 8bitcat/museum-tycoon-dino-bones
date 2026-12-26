@@ -27,11 +27,17 @@ Varje grävplats är ett rutnät av jord och sten. Ta bort jorden med spaden, kn
 PUSSLA IHOP SKELETTET
 Ta hem fynden till museet och se varje ben glida på plats. Skalle, käke, revben, ben och svans: när alla åtta delar sitter står skelettet färdigt och besökarna strömmar in.
 
-TRE DINOSAURIER, TRE GRÄVPLATSER
+ELVA SKELETT, SJU GRÄVPLATSER
 • Klippkusten – Tyrannosaurus rex
 • Röda öknen – Triceratops
 • Träsket – Stegosaurus
-Fler platser finns på kartan: Glaciären och Vulkanön kommer.
+• Glaciären – Mammut, Sabeltand
+• Vulkanön – Ankylosaurus, Spinosaurus
+• Havsbotten – Plesiosaurus, Mosasaurus
+• Molntopparna – Pteranodon, Quetzalcoatlus
+
+UPPDRAG, UTSTÄLLNINGAR OCH VÄNNER
+Tre små uppdrag varje dag, en utställning på helgen där besökarna ger en ledtråd, och guldskyltar för skelett utan en enda spricka. Dela din kompiskod, gå runt i dina vänners museer och ge dem ett fossil du har två av. När salarna är fulla bygger du en park utanför med fontän, dinorutschkana och tåg.
 
 BYGG UT MUSEET
 Besökarna betalar i entrén och kassan fylls medan du gräver. Lägg mynten på skyltar, en större kassa, en guide och en souvenirbutik, och på bättre verktyg: en stålhacka, en finare pensel och en sond som visar var benen ligger.
@@ -46,15 +52,15 @@ Gratis att spela, utan reklam, utan slumplådor och utan spårning. Varje dinosa
 Finns på 15 språk.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Helt nytt utseende! Varje bild i spelet är omritad.
+Museet har vuxit!
 
-• Nya landskap vid Klippkusten, i Röda öknen och i Träsket
-• Nya, mer detaljerade skelett av T-rex, Triceratops och Stegosaurus
-• Ett finare museum med nya besökare, väggmålningar och en ny Ruth
-• Nya ikoner, ny karta och större knappar
-• Texterna i butiken får nu plats på alla språk
+• Två nya grävplatser, Havsbotten och Molntopparna, med fyra nya skelett: Plesiosaurus, Mosasaurus, Pteranodon och Quetzalcoatlus
+• Bygg en museipark med fontän, kafé, tåg och ballong
+• Dagliga uppdrag, helgens utställning och guldskyltar
+• Besök dina vänners museer och ge dem småfynd
+• Game Center: en topplista och 15 prestationer
 ```
 
 **Keywords** (högst 100, komma utan mellanslag)

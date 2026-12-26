@@ -27,11 +27,17 @@ Jokainen kaivauspaikka on ruudukko multaa ja kiveä. Poista multa lapiolla, riko
 KOKOA LUURANKO
 Vie löytösi kotiin museoon ja katso, kun jokainen luu liukuu paikalleen. Kallo, leuka, kylkiluut, jalat ja häntä: kun kaikki kahdeksan osaa ovat paikallaan, luuranko on valmis ja kävijöitä virtaa sisään.
 
-KOLME DINOSAURUSTA, KOLME KAIVAUSPAIKKAA
+YKSITOISTA LUURANKOA, SEITSEMÄN KAIVAUSPAIKKAA
 • Kalliorannikko – Tyrannosaurus rex
 • Punaerämaa – Triceratops
 • Suo – Stegosaurus
-Kartalla on jo merkitty lisää paikkoja: Jäätikkö ja Tulivuorisaari ovat tulossa.
+• Jäätikkö – Mammutti, Sapelihammas
+• Tulivuorisaari – Ankylosaurus, Spinosaurus
+• Merenpohja – Plesiosaurus, Mosasaurus
+• Pilvihuiput – Pteranodon, Quetzalcoatlus
+
+TEHTÄVIÄ, NÄYTTELYITÄ JA YSTÄVIÄ
+Kolme pientä tehtävää joka päivä, viikonlopun näyttely, johon kävijät antavat vihjeen, ja kultaisia kylttejä luurangoille, joissa ei ole yhtään halkeamaa. Jaa kaverikoodisi, kierrä ystäviesi museoita ja anna heille fossiili, joita sinulla on kaksi. Kun salit ovat täynnä, rakenna ulos puisto, jossa on suihkulähde, dinoliukumäki ja juna.
 
 LAAJENNA MUSEOTA
 Kävijät maksavat ovella, ja kassa täyttyy sillä aikaa, kun kaivat. Käytä kolikot kyltteihin, isompaan kassaan, oppaaseen ja lahjapuotiin sekä parempiin työkaluihin: teräshakkuun, hienompaan harjaan ja luotaimeen, joka näyttää, missä luut ovat.
@@ -46,15 +52,15 @@ Ilmainen pelata, ei mainoksia, ei loot boxeja eikä seurantaa. Jokaisen dinosaur
 Saatavilla 15 kielellä.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Täysin uusi ilme! Pelin jokainen kuva on piirretty uudelleen.
+Museo on kasvanut!
 
-• Uudet maisemat rannikolla, aavikolla ja suolla
-• Uudet, tarkemmat luurangot: T. rex, Triceratops ja Stegosaurus
-• Hienompi museo: uudet vieraat, seinämaalaukset ja uusi Ruth
-• Uudet kuvakkeet, uusi kartta ja isommat painikkeet
-• Kaupan tekstit mahtuvat nyt kaikilla kielillä
+• Kaksi uutta kaivauspaikkaa, merenpohja ja pilvihuiput, ja neljä uutta luurankoa: Plesiosaurus, Mosasaurus, Pteranodon ja Quetzalcoatlus
+• Rakenna museopuisto: suihkulähde, kahvila, juna ja ilmapallo
+• Päivittäisiä tehtäviä, viikonloppunäyttelyitä ja kultaisia kylttejä
+• Käy ystäviesi museoissa ja anna heille pieniä löytöjä
+• Game Center: tulostaulukko ja 15 saavutusta
 ```
 
 **Keywords** (max 100, commas without spaces)

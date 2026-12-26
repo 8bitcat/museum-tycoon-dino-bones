@@ -27,11 +27,17 @@ Elke opgraving is een raster van aarde en steen. Haal de aarde weg met de schep,
 ZET HET SKELET IN ELKAAR
 Breng je vondsten naar het museum en zie elk bot op zijn plek schuiven. Schedel, kaak, ribben, poten en staart: zodra alle acht delen erin zitten, staat het skelet compleet en stromen de bezoekers binnen.
 
-DRIE DINOSAURUSSEN, DRIE OPGRAVINGEN
+ELF SKELETTEN, ZEVEN OPGRAVINGEN
 • Kliffkust – Tyrannosaurus rex
 • Rode Woestijn – Triceratops
 • Het Moeras – Stegosaurus
-Er staan al meer plekken op de kaart: De Gletsjer en Vulkaaneiland komen eraan.
+• De Gletsjer – Mammoet, Sabeltand
+• Vulkaaneiland – Ankylosaurus, Spinosaurus
+• De zeebodem – Plesiosaurus, Mosasaurus
+• Wolkentoppen – Pteranodon, Quetzalcoatlus
+
+OPDRACHTEN, TENTOONSTELLINGEN EN VRIENDEN
+Elke dag drie kleine opdrachten, in het weekend een tentoonstelling waarvoor de bezoekers je een hint geven, en gouden plaquettes voor skeletten zonder één barst. Deel je vriendencode, wandel door de musea van je vrienden en geef ze een fossiel dat je dubbel hebt. Zijn de zalen vol, dan bouw je buiten een park met een fontein, een dinoglijbaan en een trein.
 
 BREID JE MUSEUM UIT
 Bezoekers betalen bij de deur en de kassa loopt vol terwijl jij graaft. Besteed de munten aan borden, een grotere kassa, een gids en een cadeauwinkel, en aan beter gereedschap: een stalen houweel, een fijnere kwast en een sonde die laat zien waar de botten liggen.
@@ -46,15 +52,15 @@ Gratis te spelen, zonder advertenties, zonder lootboxen en zonder tracking. Elke
 Beschikbaar in 15 talen.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Een compleet nieuwe look! Elke afbeelding in het spel is opnieuw getekend.
+Het museum is gegroeid!
 
-• Nieuwe landschappen voor de kust, de woestijn en het moeras
-• Nieuwe skeletten met meer detail: T. rex, Triceratops en Stegosaurus
-• Een mooier museum met nieuwe bezoekers, muurschilderingen en een nieuwe Ruth
-• Nieuwe iconen, een nieuwe kaart en grotere knoppen
-• De teksten in de winkel passen nu in elke taal
+• Twee nieuwe vindplaatsen, de zeebodem en de wolkentoppen, met vier nieuwe skeletten: Plesiosaurus, Mosasaurus, Pteranodon en Quetzalcoatlus
+• Bouw een museumpark met een fontein, een café, een trein en een ballon
+• Dagelijkse opdrachten, weekendtentoonstellingen en gouden plaquettes
+• Bezoek de musea van je vrienden en geef ze kleine vondsten
+• Game Center: een ranglijst en 15 prestaties
 ```
 
 **Keywords** (max 100, commas without spaces)

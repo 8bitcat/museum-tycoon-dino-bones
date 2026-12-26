@@ -12,7 +12,7 @@ try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* 
 //   node asc/asc-app.mjs pris        gratis (basland Sverige), alla länder utom Kina
 //   node asc/asc-app.mjs bygge       koppla senaste VALID-bygget till versionen
 //   node asc/asc-app.mjs inskick     bara läsning: inskicken till App Review
-//   node asc/asc-app.mjs skicka      Add for Review – körs BARA när Carl sagt till
+//   node asc/asc-app.mjs skicka [--forbered]      Add for Review; --forbered stannar vid utkastet
 //   node asc/asc-app.mjs avbryt      dra tillbaka ett inskick som väntar på granskning (för att byta bygge/bilder)
 //   --bundle <id>   annan app – bara för koll
 // App Privacy sätts med asc/apple-privacy.rb satt (hela deklarationen, inklusive stats8).
@@ -359,6 +359,8 @@ async function skicka() {
     try { await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', rs.id), inAppPurchaseVersion: rel('inAppPurchaseVersions', iv.id) } } }); console.log(`✓ köp med i inskicket: ${iap.attributes.productId}`); }
     catch (e) { throw new Error(`köpet ${iap.attributes.productId} kunde inte läggas i inskicket – skickar INTE: ${e.message.replace(/\s+/g, ' ').slice(0, 400)}`); }
   }
+  // --forbered: stannar här så att Game Center-posterna kan läggas i samma utkast (tools/asc-gamecenter.mjs skicka <id>)
+  if (process.argv.includes('--forbered')) { console.log(`✓ förberett, inte skickat: ${rs.id}`); return; }
   // 4. skicka
   await call('PATCH', `/v1/reviewSubmissions/${rs.id}`, { data: { type: 'reviewSubmissions', id: rs.id, attributes: { submitted: true } } });
   console.log(`✓ inskickad till App Review: ${v.attributes.versionString} med bygge ${b.data.attributes.version}`);

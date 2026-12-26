@@ -27,11 +27,17 @@ Ogni sito di scavo è una griglia di terra e roccia. Togli la terra con la pala,
 RICOMPONI LO SCHELETRO
 Porta i tuoi reperti al museo e guarda ogni osso scivolare al suo posto. Cranio, mandibola, costole, zampe e coda: quando ci sono tutti e otto i pezzi, lo scheletro è completo e i visitatori arrivano a frotte.
 
-TRE DINOSAURI, TRE SITI DI SCAVO
+UNDICI SCHELETRI, SETTE SITI DI SCAVO
 • Le Scogliere – Tyrannosaurus rex
 • Deserto Rosso – Triceratops
 • La Palude – Stegosaurus
-Sulla mappa sono segnati altri luoghi: Il Ghiacciaio e l'Isola del Vulcano sono in arrivo.
+• Il Ghiacciaio – Mammut, Denti a sciabola
+• Isola del Vulcano – Anchilosauro, Spinosauro
+• Il fondale – Plesiosaurus, Mosasaurus
+• Picchi di nuvole – Pteranodon, Quetzalcoatlus
+
+COMPITI, MOSTRE E AMICI
+Tre piccoli compiti ogni giorno, una mostra nel fine settimana per cui i visitatori ti danno un indizio e targhe d'oro per gli scheletri senza nemmeno una crepa. Condividi il tuo codice amico, passeggia nei musei dei tuoi amici e dona loro un fossile che hai doppio. Quando le sale sono piene, costruisci fuori un parco con una fontana, uno scivolo dino e un trenino.
 
 AMPLIA IL TUO MUSEO
 I visitatori pagano all'ingresso e la cassa si riempie mentre scavi. Spendi le monete in insegne, una cassa più grande, una guida e un negozio di souvenir, e in attrezzi migliori: un piccone forte, un pennello più fine e una sonda che mostra dove sono le ossa.
@@ -46,15 +52,15 @@ Gratis, senza pubblicità, senza loot box e senza tracciamento. Ogni dinosauro s
 Disponibile in 15 lingue.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Un look tutto nuovo! Ogni immagine del gioco è stata ridisegnata.
+Il museo è cresciuto!
 
-• Nuovi paesaggi per la costa, il deserto e la palude
-• Scheletri più dettagliati di T. rex, Triceratopo e Stegosauro
-• Un museo più bello, con nuovi visitatori, dipinti murali e una nuova Ruth
-• Nuove icone, una nuova mappa e pulsanti più grandi
-• I testi del negozio ora si leggono per intero in ogni lingua
+• Due nuovi siti di scavo, il fondale marino e le cime delle nuvole, con quattro nuovi scheletri: Plesiosaurus, Mosasaurus, Pteranodon e Quetzalcoatlus
+• Costruisci un parco con fontana, caffè, trenino e mongolfiera
+• Compiti giornalieri, mostre del fine settimana e targhe d'oro
+• Visita i musei dei tuoi amici e dona loro piccoli reperti
+• Game Center: una classifica e 15 obiettivi
 ```
 
 **Keywords** (max 100, commas without spaces)

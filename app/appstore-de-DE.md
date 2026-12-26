@@ -27,11 +27,17 @@ Jede Grabungsstelle ist ein Raster aus Erde und Stein. Räum die Erde mit dem Sp
 DAS SKELETT ZUSAMMENSETZEN
 Bring deine Funde ins Museum und sieh zu, wie jeder Knochen an seinen Platz gleitet. Schädel, Kiefer, Rippen, Beine und Schwanz: Sind alle acht Teile da, steht das Skelett komplett und die Besucher strömen herein.
 
-DREI DINOSAURIER, DREI GRABUNGSSTELLEN
+ELF SKELETTE, SIEBEN GRABUNGSSTELLEN
 • Klippenküste – Tyrannosaurus rex
 • Rote Wüste – Triceratops
 • Der Sumpf – Stegosaurus
-Weitere Orte sind schon auf der Karte markiert: Der Gletscher und die Vulkaninsel kommen noch.
+• Der Gletscher – Mammut, Säbelzahn
+• Vulkaninsel – Ankylosaurus, Spinosaurus
+• Der Meeresgrund – Plesiosaurus, Mosasaurus
+• Wolkengipfel – Pteranodon, Quetzalcoatlus
+
+AUFGABEN, AUSSTELLUNGEN UND FREUNDE
+Jeden Tag drei kleine Aufgaben, am Wochenende eine Ausstellung, zu der dir die Besucher einen Hinweis geben, und goldene Schilder für Skelette ohne einen einzigen Riss. Teile deinen Freundescode, geh durch die Museen deiner Freunde und schenke ihnen ein Fossil, das du doppelt hast. Sind die Säle voll, baust du draußen einen Park mit Brunnen, Dino-Rutsche und Zug.
 
 BAU DEIN MUSEUM AUS
 Die Besucher zahlen am Eingang, und die Kasse füllt sich, während du gräbst. Gib die Münzen für Schilder, eine größere Kasse, einen Museumsführer und einen Souvenirladen aus – und für besseres Werkzeug: eine Stahlhacke, einen feineren Pinsel und eine Sonde, die zeigt, wo die Knochen liegen.
@@ -46,15 +52,15 @@ Kostenlos spielbar, ohne Werbung, ohne Lootboxen und ohne Tracking. Jeder Dinosa
 In 15 Sprachen verfügbar.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Ein ganz neuer Look! Jedes Bild im Spiel wurde neu gezeichnet.
+Das Museum ist gewachsen!
 
-• Neue Landschaften für Klippenküste, Rote Wüste und Sumpf
-• Neue, detailreichere Skelette von T. rex, Triceratops und Stegosaurus
-• Ein schöneres Museum mit neuen Besuchern, Wandgemälden und einer neuen Ruth
-• Neue Symbole, eine neue Karte und größere Knöpfe
-• Die Texte im Shop passen jetzt in jeder Sprache
+• Zwei neue Grabungsstellen, Meeresgrund und Wolkengipfel, mit vier neuen Skeletten: Plesiosaurus, Mosasaurus, Pteranodon und Quetzalcoatlus
+• Baue einen Museumspark mit Brunnen, Café, Zug und Ballon
+• Tägliche Aufgaben, Ausstellungen am Wochenende und goldene Schilder
+• Besuche die Museen deiner Freunde und schenke ihnen kleine Funde
+• Game Center: eine Bestenliste und 15 Erfolge
 ```
 
 **Keywords** (max 100, commas without spaces)

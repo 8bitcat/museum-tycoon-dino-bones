@@ -27,11 +27,17 @@ Hvert udgravningssted er et gitter af jord og sten. Fjern jorden med spaden, knu
 SÆT SKELETTET SAMMEN
 Tag fundene med hjem til museet, og se hver knogle glide på plads. Kranie, kæbe, ribben, ben og hale: når alle otte dele sidder, står skelettet færdigt, og de besøgende strømmer ind.
 
-TRE DINOSAURER, TRE UDGRAVNINGSSTEDER
+ELLEVE SKELETTER, SYV UDGRAVNINGSSTEDER
 • Klippekysten – Tyrannosaurus rex
 • Den Røde Ørken – Triceratops
 • Sumpen – Stegosaurus
-Flere steder er allerede sat af på kortet: Gletsjeren og Vulkanøen er på vej.
+• Gletsjeren – Mammut, Sabeltiger
+• Vulkanøen – Ankylosaurus, Spinosaurus
+• Havbunden – Plesiosaurus, Mosasaurus
+• Skytinderne – Pteranodon, Quetzalcoatlus
+
+OPGAVER, UDSTILLINGER OG VENNER
+Tre små opgaver hver dag, en udstilling i weekenden, hvor gæsterne giver dig et spor, og guldskilte til skeletter uden en eneste revne. Del din vennekode, gå rundt i dine venners museer og giv dem et fossil, du har to af. Når salene er fulde, bygger du en park udenfor med springvand, dinorutsjebane og tog.
 
 UDBYG MUSEET
 De besøgende betaler ved indgangen, og kassen fyldes, mens du graver. Brug mønterne på skilte, en større kasse, en guide og en souvenirbutik – og på bedre redskaber: en stålhakke, en finere pensel og en sonde, der viser, hvor knoglerne ligger.
@@ -46,15 +52,15 @@ Gratis at spille, uden reklamer, uden lootbokse og uden sporing. Alle dinosaurer
 Fås på 15 sprog.
 ```
 
-**What's New** (1.1, max 4,000)
+**What's New** (1.6, max 4,000)
 ```
-Helt nyt udseende! Hvert billede i spillet er tegnet om.
+Museet er vokset!
 
-• Nye landskaber ved kysten, i ørkenen og i sumpen
-• Nye skeletter med flere detaljer: T. rex, Triceratops og Stegosaurus
-• Et flottere museum med nye gæster, vægmalerier og en ny Ruth
-• Nye ikoner, nyt kort og større knapper
-• Teksterne i butikken kan nu være der på alle sprog
+• To nye udgravningssteder, havbunden og skytoppene, med fire nye skeletter: Plesiosaurus, Mosasaurus, Pteranodon og Quetzalcoatlus
+• Byg en museumspark med springvand, café, tog og ballon
+• Daglige opgaver, weekendudstillinger og guldskilte
+• Besøg dine venners museer og giv dem småfund
+• Game Center: en rangliste og 15 præstationer
 ```
 
 **Keywords** (max 100, commas without spaces)
