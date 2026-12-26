@@ -1,7 +1,7 @@
 // Museum Tycoon: Dino Bones – i Pixel Heroes-stilen (en logisk skärm på 234×506 bildpunkter, allt ritat i kod).
 // Loopen: gräv fram ben (spade, pensel, hacka, sond) på en grävplats → åk hem och pussla in dem på skelettet i salen →
 // besökarna betalar entré i kassan → köp bättre verktyg i Fältbutiken och bygg ut museet → nya platser och djur öppnas
-// med stjärnorna. Fem platser och sju djur (djur.js), femton småfynd (smafynd.js). Siffrorna ligger i balans.js.
+// med stjärnorna. Sju platser och elva djur (djur.js, djur2.js), 21 småfynd (smafynd.js). Siffrorna ligger i balans.js.
 import * as G from './grafik.js';
 import { DJUR, DJUR_AV, skelett, FYND, SAL_X, SAL_Y } from './djur.js';
 import { L, LANG, LANGS, setLang, langName } from './i18n.js';
@@ -9,6 +9,7 @@ import { ljudStart, ljud, musik, harMusik, installning, satt as sattLjud } from 
 import * as P from './plattform.js';
 import { VERSION as VERSION_TEXT } from './config.js';
 import { SMAFYND } from './smafynd.js';
+import { gcFinns, gcStart, gcLage, gcVisa } from './gamecenter.js';
 import { STEG, GROP, SMA_CHANS, byggPris, kassaSek, korgPris, KISTA, DUBBLETT_SEK, VERKTYG, PARK } from './balans.js';
 import { ritaParkbild } from './park.js';
 import { UPPDRAG, LON, LEDTRAD, dagensUppdrag, helgId, onskan } from './idag.js';
@@ -157,6 +158,9 @@ const kassaMax = () => Math.round(Math.max((100 + 30 * totBen() + 150 * antalHel
 const stjarnor = () => DJUR.reduce((s, d) => s + Math.floor(antalBen(d.id) / 2) + (S.museum.hela[d.id] ? 2 : 0), 0) + antalSma();
 const SMA_ALLA = PLATSER.flatMap(p => p.sma);
 // sorterna i samlingen: femton småfynd, bärnsten och snäcka. Varje sort ger en stjärna.
+// Game Center: hur långt varje prestation har kommit i procent (id:na i app/gamecenter.json)
+const gcKoll = () => { const del = (n, av) => Math.min(100, Math.floor(n / av * 100)); gcLage({ stjarnor: stjarnor(), ach: { ...Object.fromEntries(DJUR.map(d => ['djur.' + d.id, S.museum.hela[d.id] ? 100 : del(antalBen(d.id), 9)])),
+  platser: del(PLATSER.filter(p => oppen(p.id)).length, PLATSER.length), samlingen: del(antalSma(), SMA_ALLA.length + 2), guld: del(Object.keys(S.museum.guld).length, DJUR.length), parken: del(antalPark(), Object.keys(PARK.pris).length) } }); };
 const antalSma = () => SMA_ALLA.filter(k => S.museum.sma[k]).length + (S.museum.barn ? 1 : 0) + (S.museum.snacka ? 1 : 0);
 // djuret är öppnat: stjärnorna räcker och expeditionen är utrustad
 const uppe = dj => stjarnor() >= STEG[dj].krav && (!STEG[dj].pris || !!S.exp[dj]);
@@ -367,7 +371,7 @@ function pusslaIn(){
   if(!i) ljud('kop'); else ljud('pussla');
   if(!S.sett.pussel1){ S.sett.pussel1 = 1; P.h('forsta_pussel'); }
   for(const d of DJUR) if(antalBen(d.id) === 8 && !S.museum.hela[d.id]){ S.museum.hela[d.id] = true; S.museum.sal = d.id; T.helDjur = d.id; T.helNar = T.tid + i * 0.55 + 1; P.h('skelett_klart', { plats: d.id }); }
-  guldKoll(); const efter = stjarnor();
+  guldKoll(); gcKoll(); const efter = stjarnor();
   for(const d of DJUR){ const ST = STEG[d.id], l = PLATS[d.plats].djur, i = l.indexOf(d.id), redo = !i || S.museum.hela[l[i - 1]]; if(efter >= ST.krav && redo && ST.krav && !S.exp[d.id] && !(S.sett.steg ||= {})[d.id]){ S.sett.steg[d.id] = 1; if(ST.pris || fore < ST.krav){ T.nyPlats = d.plats; T.nyDjur = d.id; P.h('plats_oppnad', { plats: d.id }); } } }
 }
 function tomKassa(){
@@ -406,7 +410,7 @@ const PARKNAMN = { fontan: ['Fountain', 'Fontän'], rutschkana: ['Dino slide', '
 function kopPark(k){
   const pris = PARK.pris[k]; if(S.museum.park[k] || stjarnor() < PARK.krav) return;
   if(S.mynt < pris) return saknarMynt(pris);
-  S.mynt -= pris; S.museum.park[k] = 1; rakna('bygg'); T.parkNy = { k, t: 0 }; ljud('fanfar'); P.h('park', { plats: k });
+  S.mynt -= pris; S.museum.park[k] = 1; gcKoll(); rakna('bygg'); T.parkNy = { k, t: 0 }; ljud('fanfar'); P.h('park', { plats: k });
   svara(L(['{0} is ready! More visitors are coming.', '{0} är klar! Fler besökare kommer.'], L(PARKNAMN[k])), { ok: true });
 }
 
@@ -986,15 +990,16 @@ function ritaMeny(){
     [L(['Language: {0}', 'Språk: {0}'], langName()), () => { T.modal = 'sprak'; }],
     [L(['Show the guide again', 'Visa guiden igen']), () => { S.guide = { steg: S.platsId === 'kust' && grav().nr === 1 && !kakeBorta() ? 0 : 4, klar: false }; S.verktyg = null; gaTill('grav'); T.modal = null; }],
     [L(['Friends', 'Vänner']), () => oppnaVanner()],
+    gcFinns() && ['Game Center', async () => { P.h('gamecenter'); T.modal = null; if(!(await gcVisa())) tips(L(['Sign in to Game Center in Settings.', 'Logga in på Game Center i Inställningar.'])); }],
     [L(['More games from 8bitcat', 'Fler spel från 8bitcat']), () => { T.modal = 'fler'; }],
     [L(['Rate the game', 'Betygsätt spelet']), () => P.betygKnapp()],
     [L(['Share with a friend', 'Dela med en vän']), () => P.dela()],
     [L(['Restore purchases', 'Återställ köp']), async () => { const n = await P.aterstall(false); tips(n === 'web' ? L(['Purchases work in the iPhone app.', 'Köp fungerar i iPhone-appen.']) : typeof n === 'number' ? L(['Restored: {0}', 'Återställda: {0}'], n) : L(['Could not reach the App Store.', 'Kunde inte nå App Store.'])); T.modal = null; }],
     [L(['Privacy', 'Integritet']), () => P.oppna(P.integritetUrl())],
   ].filter(Boolean);
-  const antal = menyRader.length, steg = antal > 9 ? 29 : 32;
+  const antal = menyRader.length, steg = Math.min(32, Math.floor(294 / antal)), hg = Math.min(24, steg - 2);
   ruta(20, 66, 194, 334, L(['Menu', 'Meny']));
-  menyRader.forEach(([s, fn], i) => knappRad(32, 90 + i * steg, 170, 24, s, i < antal - 6 ? 0x3e8c88 : 0x55669c, () => { ljud('klick'); fn(); }));
+  menyRader.forEach(([s, fn], i) => knappRad(32, 88 + i * steg, 170, hg, s, i < antal - 6 ? 0x3e8c88 : 0x55669c, () => { ljud('klick'); fn(); }));
   text(c, 'v' + VERSION_TEXT, 117, 385, { align: 'c', color: '#9aa8d8' });
 }
 function ritaFler(){
@@ -1193,6 +1198,7 @@ function loop(nu){
 P.startaStats(befintlig);
 P.startaUppdatering();
 P.startaButik(() => spara());
+gcStart(); gcKoll();
 P.startaNotiser({
   lage: () => {
     const fulla = S.spadar >= spadMax() ? null : S.spadT + (spadMax() - S.spadar) * spadSek() * 1000;
