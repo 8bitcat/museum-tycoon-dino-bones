@@ -11,6 +11,7 @@ import { VERSION as VERSION_TEXT } from './config.js';
 import { SMAFYND } from './smafynd.js';
 import { STEG, GROP, SMA_CHANS, byggPris, kassaSek, korgPris, KISTA, DUBBLETT_SEK, VERKTYG } from './balans.js';
 import { UPPDRAG, LON, LEDTRAD, dagensUppdrag, helgId, onskan } from './idag.js';
+import { vanner } from './vanner.js';
 const { A, W, H, FONT, fill, put, text, panel, pergament, kort, nisch, knapp, stapel, bubbla, IK, glimt, skugga, figur, NAT, GUL, K, BONE, FOSS, RUTA, GX, GY, N } = G;
 Object.assign(FOSS, FYND, SMAFYND);
 // stora tal kortas: 12 400 → 12,4k, 3 500 000 → 3,5M
@@ -691,6 +692,87 @@ function ritaIdag(){
   } else FONT.para(c, H ? L(['On show! Visitors pay 25% more until Sunday night.', 'Utställd! Besökarna betalar 25 % mer till söndag kväll.']) : helgId() ? L(['Fit four bones on a skeleton, and next weekend visitors come for it.', 'Sätt fyra ben på ett skelett, så kommer besökarna för det nästa helg.']) : L(['Opens on Saturday. {0} stamps give {1} shovels. Missing a weekend costs nothing.', 'Öppnar på lördag. {0} stämplar ger {1} spadar. En missad helg kostar inget.'], LON.stampel, LON.stampelSpadar), 23, 257, 188, { color: BR, lh: 10 });
 }
 
+// ---------- vänner: koden, vännens salar och småfynd i gåva (servern: museum.8bitcat.io) ----------
+const NAMN = ['Ada', 'Bo', 'Cleo', 'Dino', 'Echo', 'Fern', 'Gus', 'Hugo', 'Iris', 'Juno', 'Kit', 'Luna', 'Milo', 'Nova', 'Otto', 'Pip', 'Quinn', 'Rex', 'Sol', 'Tove', 'Uma', 'Vera', 'Wren', 'Ziggy'];
+const VANFEL = { kod: ['No museum has that code.', 'Inget museum har den koden.'], egen: ['That is your own code.', 'Det är din egen kod.'], full: ['The list is full. 30 friends is the limit.', 'Listan är full. 30 vänner är gränsen.'],
+  grans: ['Three gifts a day is the limit. Try again tomorrow.', 'Tre gåvor om dagen är gränsen. Försök igen i morgon.'], tomt: ['This friend has not opened the museum yet.', 'Den här vännen har inte öppnat sitt museum än.'], nat: ['No connection right now. Try again soon.', 'Ingen kontakt just nu. Försök igen snart.'] };
+const vanFel = f => svara(L(VANFEL[f] || VANFEL.nat));
+const dubbletter = () => SMA_ALLA.filter(k => (S.museum.sma[k] | 0) > 1);
+// det vännerna får se: delarna som bitar, guldskyltar, småfynd, stjärnor, affischer och skyltar
+const museumBild = () => ({ d: Object.fromEntries(DJUR.filter(d => antalBen(d.id)).map(d => [d.id, d.delId.reduce((n, del, i) => n | (harDel(d.id, del) ? 1 << i : 0), 0)])), g: Object.keys(S.museum.guld), s: SMA_ALLA.filter(k => S.museum.sma[k]), st: stjarnor(), a: Math.floor(S.affisch / LON.bitar), u: ub('skyltar') });
+async function skickaMuseum(){ if(!S.guide.klar || !vanner.kod()) return; const m = museumBild(), n = JSON.stringify(m); if(n !== T.senastMuseum && await vanner.sattMuseum(m)) T.senastMuseum = n; }
+async function taGavor(){
+  if(!S.guide.klar || !vanner.cachad()?.vanner.length) return; const l = (await vanner.hamtaGavor()).filter(g => SMA_ALLA.includes(g.sort)); if(!l.length) return;
+  for(const g of l) S.museum.sma[g.sort] = (S.museum.sma[g.sort] | 0) + 1; spara(); ljud('fanfar'); P.h('gava_fatt', { plats: l[0].sort });
+  tips(l.length === 1 ? L(['{0} gave you a find: {1}!', '{0} gav dig ett fynd: {1}!'], l[0].namn, smaNamn(l[0].sort)) : L(['Your friends gave you {0} finds!', 'Dina vänner gav dig {0} fynd!'], l.length), 7);
+}
+async function hamtaVanner(){ T.vanLaddar = true; await vanner.reg({ namn: S.namn, rang: stjarnor() }); T.vanLista = await vanner.lista(); T.vanLaddar = false; skickaMuseum(); }
+function oppnaVanner(){ S.namn ||= NAMN[Math.floor(Math.random() * NAMN.length)]; T.vanLista = vanner.cachad(); T.vanSida = 0; T.vanBort = null; oppnaModal('vanner'); hamtaVanner(); }
+async function laggTillVan(kod){
+  if(T.vanVantar) return; T.vanVantar = true; const r = await vanner.laggTill(kod); T.vanVantar = false; T.kodText = '';
+  if(!r.ok){ ljud('klonk'); return vanFel(r.fel); }
+  T.vanLista = vanner.cachad(); T.modal = 'vanner'; ljud('fanfar'); P.h('van_tillagd'); svara(L(['New friend! Tap Visit to look around.', 'Ny vän! Tryck på Besök för att titta in.']), { ok: true });
+}
+async function besok(v){
+  if(T.vanVantar) return; T.vanVantar = true; const r = await vanner.museum(v.kod); T.vanVantar = false; if(!r.ok) return vanFel(r.fel);
+  const L_ = fyllPa(nyttLage()), m = r.museum; L_.guide.klar = true;
+  for(const d of DJUR){ const n = m.d?.[d.id] | 0; if(!n) continue; L_.exp[d.id] = true; d.delId.forEach((del, i) => { if(n & (1 << i)) L_.museum.delar[d.id][del] = { sprickor: 0 }; }); if(n === 255) L_.museum.hela[d.id] = true; }
+  for(const k of m.s || []) if(SMA_ALLA.includes(k)) L_.museum.sma[k] = 1; for(const k of m.g || []) L_.museum.guld[k] = 1; L_.affisch = Math.min(PLATSER.length, m.a | 0) * LON.bitar; L_.museum.utbygg.skyltar = m.u | 0;
+  L_.museum.sal = (DJUR.filter(d => L_.museum.hela[d.id]).at(-1) || DJUR.find(d => m.d?.[d.id]) || DJUR[0]).id; T.hos = { ...v, namn: r.namn || v.namn, stj: m.st | 0, s: L_ }; T.modal = 'besok'; T.svarRad = null; ljud('klick'); P.h('van_besok');
+}
+async function geTill(sort){
+  const H = T.hos; if(!H || T.vanVantar || (S.museum.sma[sort] | 0) < 2) return; T.vanVantar = true; const r = await vanner.ge(H.kod, sort); T.vanVantar = false;
+  if(!r.ok) return vanFel(r.fel); S.museum.sma[sort]--; H.s.museum.sma[sort] = (H.s.museum.sma[sort] | 0) + 1; spara(); ljud('kop'); P.h('gava_skickad', { plats: sort }); svara(L(['Sent to {0}!', 'Skickat till {0}!'], H.namn), { ok: true });
+}
+// knappen i museet, spegelvänt mot kalendern
+function ritaVanKnapp(){ put(c, IK.vanner, 3, 84); yta(0, 79, 31, 30, oppnaVanner); }
+const kodMellan = k => k ? k.slice(0, 3) + ' ' + k.slice(3) : '... ...';
+function ritaVanner(){
+  ruta(7, 66, 220, 340, L(['Friends', 'Vänner'])); const l = T.vanLista?.vanner || [], per = 5, sidor = Math.max(1, Math.ceil(l.length / per)), kod = vanner.kod(); T.vanSida = Math.min(T.vanSida | 0, sidor - 1);
+  kort(c, 13, 84, 208, 58, 'guld'); text(c, L(['Your code', 'Din kod']), 20, 90, { color: BR }); text(c, kodMellan(kod), 20, 103, { color: BL, scale: 2 });
+  knappRad(132, 92, 84, 21, L(['Share', 'Dela']), 0xe8783c, async () => { if(!vanner.kod()) return vanFel('nat'); const r = await P.delaKod(); if(r === 'kopierad') svara(L(['The link is copied.', 'Länken är kopierad.']), { ok: true }); });
+  text(c, L(['Your name: {0}', 'Ditt namn: {0}'], S.namn), 20, 127, { color: BL }); knappRad(172, 120, 44, 18, L(['Change', 'Byt']), 0x55669c, () => { S.namn = NAMN[(NAMN.indexOf(S.namn) + 1) % NAMN.length]; ljud('klick'); clearTimeout(T.namnT); T.namnT = setTimeout(() => vanner.reg({ namn: S.namn }), 1200); });
+  knappRad(13, 148, 208, 23, L(['Add a friend with a code', 'Lägg till en vän med kod']), 0x3e9c92, () => { T.kodText = ''; T.modal = 'vankod'; ljud('klick'); });
+  if(!l.length) FONT.para(c, T.vanLaddar ? L(['Loading...', 'Hämtar...']) : L(['Share your code with a friend. Then you can look around in each other\'s museums and give away finds you have two of.', 'Dela din kod med en vän. Sedan kan ni titta in i varandras museer och ge bort fynd som ni har två av.']), 20, 184, 194, { color: '#dfe4f4', lh: 11 });
+  l.slice(T.vanSida * per, T.vanSida * per + per).forEach((v, i) => { const y = 177 + i * 37; kort(c, 13, y, 208, 34);
+    text(c, v.namn, 20, y + 6, MORK); put(c, IK.stjarna, 18, y + 16); text(c, String(v.rang ?? 0), 34, y + 21, { color: BR }); if(v.idag?.stjarnor) text(c, L(['Today: {0} bones', 'I dag: {0} ben'], v.idag.stjarnor), 58, y + 21, { color: TE });
+    if(T.vanBort === v.kod){ knappRad(134, y + 6, 82, 22, L(['Remove?', 'Ta bort?']), 0xb03c44, async () => { T.vanBort = null; const r = await vanner.taBort(v.kod); if(!r.ok) return vanFel(r.fel); T.vanLista = vanner.cachad(); }); }
+    else { knappRad(134, y + 6, 58, 22, L(['Visit', 'Besök']), 0x4aa8a0, () => besok(v)); knapp(c, 196, y + 6, 20, 22, 0x8a7c80); put(c, IK.kryss, 200, y + 11); yta(194, y + 3, 26, 28, () => { T.vanBort = v.kod; }, 1); } });
+  if(sidor > 1){ knappRad(82, 365, 30, 18, '<', 0x55669c, () => { T.vanSida = (T.vanSida + sidor - 1) % sidor; }); knappRad(122, 365, 30, 18, '>', 0x55669c, () => { T.vanSida = (T.vanSida + 1) % sidor; }); }
+  const nolla = T.vanNolla; knappRad(47, 385, 140, 16, nolla ? L(['Tap again to erase', 'Tryck igen för att radera']) : L(['Reset my friend code', 'Nollställ min kompiskod']), nolla ? 0xb03c44 : 0x3c4a7a, async () => { if(!T.vanNolla){ T.vanNolla = true; setTimeout(() => { T.vanNolla = false; }, 4000); return; } T.vanNolla = false; const r = await vanner.nollstall(); T.senastMuseum = null; if(!r.ok) return vanFel(r.fel); T.vanLista = vanner.cachad(); svara(L(['Done. You have a new code.', 'Klart. Du har en ny kod.']), { ok: true }); });
+}
+function ritaVanKod(){
+  ruta(37, 92, 160, 236, L(['Friend code', 'Kompiskod'])); const s = T.kodText || '';
+  for(let i = 0; i < 6; i++){ const x = 52 + i * 20 + (i > 2 ? 10 : 0); nisch(c, x, 116, 18, 24); text(c, s[i] || '', x + 9, 121, { align: 'c', color: '#f6d050', scale: 2 }); }
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].forEach((k, i) => { if(!k) return; const x = 52 + (i % 3) * 44, y = 152 + Math.floor(i / 3) * 34; knapp(c, x, y, 42, 30, k === '<' ? 0xb03c44 : 0x55669c); text(c, k, x + 21, y + 8, { align: 'c', scale: 2, shadow: '#1c2240' });
+    yta(x - 1, y - 2, 44, 34, () => { if(T.vanVantar) return; ljud('klick'); T.kodText = k === '<' ? s.slice(0, -1) : (s + k).slice(0, 6); if(T.kodText.length === 6 && k !== '<') laggTillVan(T.kodText); }, 1); });
+  text(c, T.vanVantar ? L(['Looking...', 'Letar...']) : L(['Six digits', 'Sex siffror']), 117, 300, { align: 'c', color: '#b8c4e8' });
+}
+// småfynd man har två eller fler av. De som vännen saknar kommer först
+function ritaGe(){
+  const H = T.hos; if(!H){ T.modal = 'vanner'; return; } const l = dubbletter().sort((a, b) => !!H.s.museum.sma[a] - !!H.s.museum.sma[b]).slice(0, 9);
+  ruta(7, 90, 220, 280, L(['Give a find', 'Ge ett fynd']));
+  FONT.para(c, l.length ? L(['Pick one of your duplicates for {0}.', 'Välj en av dina dubbletter till {0}.'], H.namn) : L(['You need two of a kind to give one away. Keep digging!', 'Du behöver två av samma sort för att ge bort en. Gräv vidare!']), 18, 112, 196, { color: '#dfe4f4', lh: 10 });
+  l.forEach((k, i) => { const x = 13 + (i % 3) * 70, y = 136 + Math.floor(i / 3) * 64, saknar = !H.s.museum.sma[k]; knapp(c, x, y, 67, 60, saknar ? 0x3e9c92 : 0x55669c, { ram: saknar }); put(c, SMAFYND[k].im, x + 33 - Math.round(SMAFYND[k].im.width / 2), y + 17 - Math.round(SMAFYND[k].im.height / 2));
+    FONT.wrap(smaNamn(k), 62).slice(0, 2).forEach((s, q) => text(c, s, x + 34, y + 32 + q * 9, { align: 'c', shadow: '#1c2240' })); if(saknar) text(c, L(['New!', 'Ny!']), x + 34, y + 50, { align: 'c', color: '#fff0a0', shadow: '#1c2240' }); yta(x, y, 67, 60, () => geTill(k), 1); });
+  knappRad(57, 338, 120, 22, L(['Back', 'Tillbaka']), 0x55669c, () => { T.modal = 'besok'; });
+}
+// hemma hos en vän: samma sal, ritad med vännens fynd. Egna knappar ligger ovanpå, resten går inte att trycka på
+function hosScen(){ const egen = S, bes = T.besok, pl = T.placera, bo = T.bonus; S = T.hos.s; T.besok = []; T.placera = []; T.bonus = []; try { ritaMuseum(); } finally { S = egen; T.besok = bes; T.placera = pl; T.bonus = bo; } }
+function ritaHos(){
+  const H = T.hos, M = H.s.museum, steg = n => { const i = DJUR.findIndex(d => d.id === M.sal); M.sal = DJUR[(i + n + DJUR.length) % DJUR.length].id; ljud('klick'); }; KN = []; lag(V.scen, hosScen); KN = [];
+  lag(V.topp, () => { bred(36, 22); text(c, L(['{0}\'s museum', '{0}: museet'], H.namn), 10, 44, { color: '#f6d050' }); put(c, IK.stjarna, 196, 40); text(c, String(H.stj), 211, 44, { color: '#f6d050' });
+    panel(c, 30, 62, 174, 15); text(c, L(['{0} hall', '{0}-salen'], djurNamn(M.sal)), 117, 66, { align: 'c', color: '#fff0a0' });
+    for(const [x, s, n] of [[10, '<', -1], [206, '>', 1]]){ knapp(c, x, 61, 18, 17, 0x55669c); text(c, s, x + 9, 66, { align: 'c', shadow: '#1c2240' }); yta(x - 6, 56, 28, 26, () => steg(n), 1); }
+    DJUR.forEach((d, i) => fill(c, 118 - Math.floor(DJUR.length * 9 / 2) + i * 9, 80, 6, 3, d.id === M.sal ? GUL[1] : M.hela[d.id] ? BONE[1] : NAT[3])); });
+  lag(V.pnl, () => { bred(404, panelBotten(), { guld: false }); fill(c, -V.ox, 404, V.cw, 1, GUL[2]); const n = Object.keys(M.delar[M.sal]).length;
+    lag(DY - 7, () => { fill(c, 4, 414, 226, 22, NAT[3]); fill(c, 4, 414, 226, 1, NAT[1]); put(c, IK.skalle, 6, 417); text(c, djurNamn(M.sal), 32, 416, { color: '#f6d050' }); text(c, L(['{0} of 8 bones', '{0} av 8 ben'], n), 228, 416, { align: 'r' });
+      DJUR_AV[M.sal].delId.forEach((d, i) => { const x = 32 + i * 24, pa = !!M.delar[M.sal][d]; fill(c, x, 427, 22, 6, K); fill(c, x + 1, 428, 20, 4, pa ? BONE[1] : 0x4a3a40); if(pa) fill(c, x + 1, 428, 20, 1, BONE[0]); }); });
+    knapp(c, 4, 437, 112, 40, 0xe8783c, { ram: true }); put(c, IK.gava, 10, 448); text(c, L(['Give a find', 'Ge ett fynd']), 70, 453, { align: 'c', shadow: '#2a1c1e' }); yta(4, 437, 112, 40, () => { T.modal = 'ge'; ljud('klick'); }, 1);
+    knapp(c, 120, 437, 110, 40, 0x4aa8a0); put(c, IK.museum, 125, 448); text(c, L(['Go home', 'Åk hem']), 183, 453, { align: 'c', shadow: '#2a1c1e' }); yta(120, 437, 110, 40, () => { T.modal = 'vanner'; ljud('klick'); }, 1); });
+  lag(V.mod, ritaSvar);
+}
+
 // ---------- ritning: museet ----------
 function ritaDisk(){ skugga(c, 208, 399, 26, 3); put(c, G.disk, 180, 350); for(let i = 0; i < Math.min(3, ub('souvenir')); i++){ const a = T.bygge?.k === 'souvenir' && T.bygge.n === i ? T.bygge.t : 9; if(a > 0.3) put(c, G.gosedino[i], 184 + i * 16, 382 - (a < 0.7 ? Math.round((0.7 - a) * 90) : a < 1.2 ? Math.round(Math.abs(Math.sin((a - 0.7) * 12)) * 4) : 0)); } }
 function ritaMuseum(){
@@ -739,7 +821,7 @@ function ritaMuseumTopp(){
   knapp(c, 10, 61, 18, 17, 0x55669c); text(c, '<', 19, 66, { align: 'c', shadow: '#1c2240' }); yta(4, 56, 28, 26, () => bytSal(-1));
   knapp(c, 206, 61, 18, 17, 0x55669c); text(c, '>', 215, 66, { align: 'c', shadow: '#1c2240' }); yta(202, 56, 28, 26, () => bytSal(1));
   DJUR.forEach((d, i) => fill(c, 118 - Math.floor(DJUR.length * 9 / 2) + i * 9, 80, 6, 3, d.id === dj ? GUL[1] : S.museum.hela[d.id] ? BONE[1] : NAT[3]));
-  if(S.guide.klar){ remsa(nastaMal(), 87); ritaKalender(); }
+  if(S.guide.klar){ remsa(nastaMal(), 87); ritaKalender(); ritaVanKnapp(); }
 }
 function ritaMuseumPanel(){
   bred(404, panelBotten(), { guld: false }); fill(c, -V.ox, 404, V.cw, 1, GUL[2]);
@@ -872,6 +954,7 @@ function ritaMeny(){
     [L(['Reminders: {0}', 'Påminnelser: {0}'], P.notisPa() ? L(['On', 'På']) : L(['Off', 'Av'])), () => P.satNotis(!P.notisPa())],
     [L(['Language: {0}', 'Språk: {0}'], langName()), () => { T.modal = 'sprak'; }],
     [L(['Show the guide again', 'Visa guiden igen']), () => { S.guide = { steg: S.platsId === 'kust' && grav().nr === 1 && !kakeBorta() ? 0 : 4, klar: false }; S.verktyg = null; gaTill('grav'); T.modal = null; }],
+    [L(['Friends', 'Vänner']), () => oppnaVanner()],
     [L(['More games from 8bitcat', 'Fler spel från 8bitcat']), () => { T.modal = 'fler'; }],
     [L(['Rate the game', 'Betygsätt spelet']), () => P.betygKnapp()],
     [L(['Share with a friend', 'Dela med en vän']), () => P.dela()],
@@ -1045,7 +1128,7 @@ function uppdatera(dt){
   guideSteg(); kollaErbjudanden();
   sparT += dt; if(sparT > 2){ sparT = 0; spara(); }
 }
-const MODALER = { butik: ritaButik, karta: ritaKarta, samling: ritaSamling, meny: ritaMeny, hel: ritaHel, bygg: ritaBygg, fler: ritaFler, oppnad: ritaOppnad, gava: ritaGava, erbj: ritaErbj, slut: ritaSlut, borta: ritaBorta, idag: ritaIdag, sprak: ritaSprak, nygrop: ritaNyGrop };
+const MODALER = { butik: ritaButik, karta: ritaKarta, samling: ritaSamling, meny: ritaMeny, hel: ritaHel, bygg: ritaBygg, fler: ritaFler, oppnad: ritaOppnad, gava: ritaGava, erbj: ritaErbj, slut: ritaSlut, borta: ritaBorta, idag: ritaIdag, vanner: ritaVanner, vankod: ritaVanKod, ge: ritaGe, sprak: ritaSprak, nygrop: ritaNyGrop };
 function ritaScen(){
   if(T.skak > 0) c.translate(Math.round((R_() - 0.5) * 3), Math.round((R_() - 0.5) * 3));
   if(S.vy === 'grav') ritaFalt(); else ritaMuseum();
@@ -1057,6 +1140,7 @@ function ritaScen(){
 function rita(){
   KN = []; DY = 0; XO = 0; bas();
   if(T.resa){ c.setTransform(1, 0, 0, 1, 0, 0); G.ritaResa(c, V.cw, V.ch, T.resa.id, T.resa.t / T.resa.tid, T.resa.hem, T.resa.last); return; }
+  if(T.modal === 'besok' && T.hos) return ritaHos();
   if(T.byt){ const k = T.byt.t / 0.24, e = 1 - (1 - k) * (1 - k); XO = Math.round(T.byt.dir * (1 - e) * V.cw); lag(V.scen, ritaScen); XO = 0; bas(); c.drawImage(T.byt.im, Math.round(-T.byt.dir * e * V.cw) - V.ox, 0); }
   else lag(V.scen, ritaScen);
   lag(V.topp, () => { ritaHud(); if(S.vy === 'grav') ritaFaltTopp(); else ritaMuseumTopp(); });
@@ -1084,10 +1168,12 @@ P.startaNotiser({
     const nastan = DJUR.map(d => ({ d, n: 8 - antalBen(d.id) })).find(x => uppe(x.d.id) && x.n > 0 && x.n <= 3);
     return { spadarFulla: fulla, kassaFull, platsNamn: platsNamn(S.platsId), saknas: nastan ? { djur: djurNamn(nastan.d.id), antal: nastan.n } : null };
   },
-  serverInfo: () => ({ stjarnor: stjarnor(), ben: totBen(), svit: S.dag.svit, idag: S.dag.fyndDag === idag() ? S.dag.fynd | 0 : 0 }),
+  serverInfo: () => ({ namn: S.namn, stjarnor: stjarnor(), ben: totBen(), svit: S.dag.svit, idag: S.dag.fyndDag === idag() ? S.dag.fynd | 0 : 0 }),
   oppnad: () => { if(S.vy !== 'museum') gaTill('museum'); },
 });
 nySession();
-document.addEventListener('visibilitychange', () => { if(document.hidden) spara(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden){ spara(); skickaMuseum(); } else setTimeout(taGavor, 1500); });
+setTimeout(() => { skickaMuseum(); taGavor(); }, 5000);
+P.lyssnaLank(kod => { if(S.guide.klar){ oppnaVanner(); laggTillVan(kod); } });
 requestAnimationFrame(loop);
-window.SPEL = { S: () => S, T, V, dag: nyaUppdrag, PLATSER, ny: () => { S = fyllPa(nyttLage()); T.modal = null; T.resa = null; ruthHem(); T.besok = []; T.placera = []; T.bonus = []; T.visaMynt = S.mynt; }, satt: (f) => { f(S); }, nyPlats: (id) => { S.gravning[id] = nyPlats(id, 1); }, stjarnor, inkomst, platsDjur, djur: () => DJUR.map(d => ({ id: d.id, delar: d.delId })) };
+window.SPEL = { S: () => S, T, V, dag: nyaUppdrag, besok, vannerApi: vanner, PLATSER, ny: () => { S = fyllPa(nyttLage()); T.modal = null; T.resa = null; ruthHem(); T.besok = []; T.placera = []; T.bonus = []; T.visaMynt = S.mynt; }, satt: (f) => { f(S); }, nyPlats: (id) => { S.gravning[id] = nyPlats(id, 1); }, stjarnor, inkomst, platsDjur, djur: () => DJUR.map(d => ({ id: d.id, delar: d.delId })) };

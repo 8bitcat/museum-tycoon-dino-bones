@@ -138,6 +138,17 @@ export function dela(){
   return Promise.resolve('avbruten');
 }
 
+// min kompislänk: museum.8bitcat.io/v/<kod>
+export async function delaKod(){
+  const url = vanner.delaLank(), text = L(['Visit my dinosaur museum! My friend code is {0}.', 'Besök mitt dinosauriemuseum! Min kompiskod är {0}.'], vanner.kod()); if(!url) return false; h('kod_delad');
+  try { const S = plug('Share'); if(S){ await S.share({ title: 'Museum Tycoon: Dino Bones', text, url }); return true; } if(navigator.share){ await navigator.share({ text, url }); return true; } await navigator.clipboard?.writeText(url); return 'kopierad'; } catch { return false; }
+}
+// appen öppnades med en kompislänk (museumtycoon://v/123456)
+export function lyssnaLank(fn){
+  const A = plug('App'), ta = u => { const k = vanner.kodUrLank(u); if(k) fn(k); }; if(!A) return;
+  try { A.addListener('appUrlOpen', e => ta(e?.url)); A.getLaunchUrl?.().then(r => ta(r?.url)).catch(() => {}); } catch { /* ok */ }
+}
+
 // ---------- notiser ----------
 // Lokala, schemalagda när appen går i bakgrunden: spadarna är fulla, kassan är full, dagens gåva, och en påminnelse
 // efter 3 och 7 dagar. Högst 2 per dag, aldrig 21–08, inget efter 14 dagar. Push-koden skickas till vår server.
@@ -179,7 +190,7 @@ let senastDag = '';
 export function tillServern(){
   try {
     const i = serverInfo() || {};
-    vanner.reg({ sprak: LANG, token: N.token && !N.av ? N.token : null, rang: i.stjarnor | 0, streak: i.svit | 0 }).then(() => {
+    vanner.reg({ ...(i.namn ? { namn: i.namn } : {}), sprak: LANG, token: N.token && !N.av ? N.token : null, rang: i.stjarnor | 0, streak: i.svit | 0 }).then(() => {
       if(i.idag > 0){ const d = new Date(), dag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         const nyckel = dag + ':' + i.idag; if(nyckel !== senastDag){ senastDag = nyckel; vanner.rapportera({ dag, stjarnor: Math.min(99, i.idag), streak: i.svit | 0, rang: i.stjarnor | 0 }); } }
     }).catch(() => {});

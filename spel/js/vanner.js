@@ -154,6 +154,12 @@ export const vanner = {
     } catch { return { ok: false, fel: 'nat' }; }
   },
 
+  // salarna som vännerna får se, vännens museum och småfynd i gåva
+  async sattMuseum(museum) { const j = await anrop('POST', '/museum', { id: this.id(), museum }); return !!j?.ok; },
+  async museum(kod) { const j = await anrop('GET', `/museum?id=${encodeURIComponent(this.id())}&kod=${siffror(kod)}`); return j || { ok: false, fel: 'nat' }; },
+  async ge(kod, sort) { const j = await anrop('POST', '/gava', { id: this.id(), kod: siffror(kod), sort }); return j || { ok: false, fel: 'nat' }; },
+  async hamtaGavor() { const j = await anrop('POST', '/gava/hamta', { id: this.id() }); return Array.isArray(j?.gavor) ? j.gavor : []; },
+
   delaLank() { const k = this.kod(); return k ? `${SERVER}/v/${k}` : null; },
   kodUrLank(text) {
     const s = String(text ?? ''), m = s.match(/\/v\/(\d{6})(?!\d)/) || s.trim().match(/^(\d{3})[\s-]?(\d{3})$/);
