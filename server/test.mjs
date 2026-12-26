@@ -168,6 +168,22 @@ try {
   check((await post('/van/bort', { id: A.id, kod: B.kod })).ok, '/van/bort svarar ok');
   check(!(await get(`/vanner?id=${A.id}`)).vanner.some((x) => x.kod === B.kod) && !(await get(`/vanner?id=${B.id}`)).vanner.some((x) => x.kod === A.kod), '… och relationen är borta åt båda håll');
 
+  // ---- vännens museum och gåvor ----
+  const V1 = await ny('Museum One', 'sv', TZ_DAG), V2 = await ny('Museum Two', 'en', TZ_DAG), V3 = await ny('Museum Three', 'en', TZ_DAG);
+  check((await post('/museum', { id: V1.id, museum: { d: { trex: 255, trike: 999, 'x<y': 3 }, g: ['trex', '<b>'], s: ['ammonit', 'agg', 'agg'], st: 14, a: 2, u: 5 } })).ok, '/museum sparar salarna');
+  check((await get(`/museum?id=${V2.id}&kod=${V1.kod}`)).fel === 'van', 'bara vänner får titta in');
+  check((await post('/gava', { id: V2.id, kod: V1.kod, sort: 'agg' })).fel === 'van', 'bara vänner får ge');
+  await post('/van', { id: V2.id, kod: V1.kod });
+  const mu = await get(`/museum?id=${V2.id}&kod=${V1.kod}`);
+  check(mu.ok && mu.namn === 'Museum One' && mu.museum.d.trex === 255 && mu.museum.d.trike === 255 && !('x<y' in mu.museum.d) && mu.museum.g.join() === 'trex' && mu.museum.s.join() === 'ammonit,agg' && mu.museum.st === 14, 'vännen ser museet, tvättat');
+  check((await get(`/museum?id=${V1.id}&kod=${V2.kod}`)).fel === 'tomt', "en vän utan sparat museum ger fel:'tomt'");
+  const g3 = []; for (let i = 0; i < 4; i++) g3.push(await post('/gava', { id: V2.id, kod: V1.kod, sort: 'kotte' }));
+  check(g3.slice(0, 3).every((x) => x.ok) && g3[3].fel === 'grans', 'tre gåvor per dygn, den fjärde nekas');
+  check((await post('/gava', { id: V1.id, kod: V2.kod, sort: 'A<b' })).fel === 'sort', 'trasig sort nekas');
+  const gh = await post('/gava/hamta', { id: V1.id }), gh2 = await post('/gava/hamta', { id: V1.id });
+  check(gh.gavor?.length === 3 && gh.gavor[0].sort === 'kotte' && gh.gavor[0].namn === 'Museum Two' && gh2.gavor?.length === 0, 'gåvorna hämtas en gång');
+  check((await post('/gava/hamta', { id: V3.id })).gavor?.length === 0, 'ingen gåva: tom lista');
+
   // ---- högst 30 kompisar ----
   const M = await ny('Crowded Raven', 'en', TZ_DAG);
   const manga = await Promise.all(Array.from({ length: 31 }, (_, i) => ny('Extra Rook', 'en', TZ_DAG)));

@@ -71,3 +71,10 @@
 - Rättat: spelet slutade rita om första bildrutan fick negativ tid (långsam telefon).
 - Mätt med balansagenten före släppet: 16 av 20 mål klaras, 4 är inte aktuella, 6 av 6 gränser. Allt upplåst dag 23 (målet är tidigast dag 21), något nytt 14 av 14 dagar, köparen kommer fram högst 1,4 gånger fortare.
 - Provat: spelprovet på sv och de utan fel, bilder i 390×844, SE, mini och Pro Max. Köpskyddet är version 3 från kopkollen.
+
+## 2026-12-26 – 1.4.0: dagens uppdrag, helgens utställning och guldskyltar (s1, s2, s3)
+- Kalendern uppe till höger öppnar «I dag». Tre uppdrag om dagen ger 10 spadar och en bit till en affisch: fem affischer med sex bitar var. Gårdagens lön hämtas av sig själv om man glömde den.
+- Helgens utställning: besökarna ger en ledtråd, rätt djur eller småfynd ger 25 % mer entré till söndag kväll och en stämpel. Fyra stämplar ger 25 spadar. En missad helg kostar ingenting, och fel svar kostar ingenting.
+- Guldskylt för ett helt skelett utan sprickor, 10 spadar en gång per djur. Spruckna ben kan grävas fram igen och byts ut. De syns i benraden och på knappen «Gräv: 2 spruckna».
+- Mätt före släppet, adaptern hämtar nu uppdragen och ställer ut: I BALANS, 16 av 20 mål klaras och 4 är inte aktuella. Allt upplåst dag 21 (målet är tidigast dag 21, alltså utan marginal), något nytt 14 av 14 dagar. Lägg inte på fler gratis spadar utan ny mätning.
+- Servern (museum.8bitcat.io) har fått vännernas museer och gåvor, 102 kontroller godkända. Skärmen i spelet kommer i nästa version.

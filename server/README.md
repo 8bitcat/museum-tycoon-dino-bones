@@ -25,6 +25,10 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://museum.8bitca
 | `POST /lana` (oanvänd) | `{ id, hjalte: { namn, klass, niva } \| null }` | `{ ok }` |
 | `POST /tack` (oanvänd) | `{ id, kod, guld, klass, namn }` | `{ ok }` eller `{ ok:false, fel }` |
 | `POST /tack/hamta` (oanvänd) | `{ id }` | `{ guld, fran:[{ namn, klass, guld, hjalte, t }] }` |
+| `POST /museum` | `{ id, museum:{ d, g, s, st, a, u } }` | `{ ok }` – salarna som vännerna får se |
+| `GET /museum?id=&kod=` | | `{ ok, namn, museum, t }` eller `fel:'van'`/`'tomt'` |
+| `POST /gava` | `{ id, kod, sort }` | `{ ok }` eller `fel:'van'`/`'grans'` (3 per dygn)/`'full'` |
+| `POST /gava/hamta` | `{ id }` | `{ ok, gavor:[{ namn, kod, sort, t }] }` |
 | `POST /bort` | `{ id }` | `{ ok }` – tar bort allt om installationen |
 | `GET /v/<kod>` | | landningssida med «Open Museum Tycoon» → `museumtycoon://v/<kod>` + App Store-länk (id 6849155141) |
 | `GET /handelse` | | `{ "id":"none", "start":"2099-12-30", "end":"2099-12-31" }` – ingen händelse i 1.0 (datumen ligger långt fram, så den är aldrig aktiv) |
