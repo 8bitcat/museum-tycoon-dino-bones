@@ -97,4 +97,6 @@ https://8bitcat.github.io/museum-tycoon-dino-bones/
 5) Notifications: the game asks with its own explanation first, then Apple's prompt. Local notifications say when the shovels are full, when the till is full or when the find of the day is ready, at most twice a day and never at night. If allowed, the push token, language, time zone and the number of stars are sent to our own server museum.8bitcat.io, which sends a reminder after 3, 7 and 14 days away. No personal information. Can be turned off in the menu or in iOS Settings.
 
 6) Anonymous statistics (no tracking, no IDFA, no App Tracking Transparency prompt): a random install id and game events go to stats.8bitcat.io to measure retention. No ads of any kind.
+
+7) New in 1.6: Game Center. Open the menu (the button at the top right) and tap "Game Center" to see the "Museum stars" leaderboard and 15 achievements. Signing in is optional and the whole game works without it. Two new dig sites, The Sea Floor and Cloud Peaks, and the museum park are late-game content that opens after many museum stars.
 ```

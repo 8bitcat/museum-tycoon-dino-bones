@@ -11,3 +11,6 @@
 - 2026-12-20 Version 1.0: releaseType AFTER_APPROVAL, copyright «2026 8bitcat». Integritets-URL (en-US) https://8bitcat.github.io/museum-tycoon-dino-bones/spel/privacy.html; support-URL för texterna: …/spel/support.html (båda svarar 200 på GitHub Pages, repot 8bitcat/museum-tycoon-dino-bones, Pages från master /).
 - 2026-12-20 TestFlight: intern grupp «Intern» (alla byggen) med Carl (bara ACCOUNT_HOLDER). Inbjudan kunde inte skickas än (409 NO_INSTALLABLE_BUILDS): kör `node asc/asc-testflight.mjs` igen när första bygget är VALID.
 - 2026-12-20 Inte gjort (enligt uppdraget): texter, undertitel, nyckelord, skärmbilder, köp (asc/asc-iap.mjs har tom PRODUKTER), granskningsnoter. `node asc/asc-app.mjs grund` kör allt ovan igen utan texter.
+- 2026-12-26 **1.6 bygge 4 inskickad** (inskick `d96802ad-3c77-4274-8939-ce7fe5155b37`, AFTER_APPROVAL, WAITING_FOR_REVIEW): versionen + Game Center (1 topplista, 15 prestationer), texter på 15 språk, 120 nya skärmbilder, granskningsnot 7 om Game Center. `bilder` måste köras med `--om`, annars följer förra versionens bilder med.
+- 2026-12-26 **Händelsen «Sea Floor 2026-12» inskickad** i eget inskick (`cae7aaaa-0582-4832-be2d-e64d3ae74fcd`), 30 dec–27 jan.
+- 2026-12-26 Ikontestet (p6) startas när 1.6 är READY_FOR_SALE: `node asc/asc-ppo.mjs skapa`, `skicka`, `starta`.

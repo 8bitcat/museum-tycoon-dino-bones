@@ -2,11 +2,12 @@
 
 ## Läget 26 december 2026 (gäller före äldre text nedan)
 
-- App Store: 1.1 är ute sedan 23 dec. Självuppdatering 1.2.1 är live. Nästa måste ha högre nummer.
-- Apprapporten på 1.2.1 är klar: https://kingensdator.taildec823.ts.net/rapport/museum-tycoon-dino-bones/
-- Nästa steg: bygg rapportens förslag när tornet skickar listan (inte p7, ljudet, utan Carls ja). Mät om balansen för s1, s2, s3, p1 och p2.
-- `asc/asc-app.mjs` och `asc/asc-iap.mjs` har ocommittade ändringar från en annan session. Låt dem vara.
-- Lokala master innehåller origin/master men är inte pushad.
+- Rapportens förslag är byggda. Självuppdatering 1.6.0 är live.
+- App Store: 1.1 är ute. **1.6 bygge 4 väntar på granskning** (`d96802ad`), med Game Center i samma inskick. Händelsen om Havsbotten väntar i ett eget inskick (`cae7aaaa`).
+- Medan 1.6 granskas: ingen självuppdatering. Nya ändringar byggs till TestFlight som 1.6 bygge 5.
+- **När 1.6 är ute (READY_FOR_SALE):** starta ikontestet (p6) med `node asc/asc-ppo.mjs skapa`, `skicka` och, när det är godkänt, `starta`. Markera s6, p5 och p6 med framsteg.mjs `--klar`.
+- **Väntar på Carls ja:** musik och ljud (p7). Slå inte på AI-ljudet innan dess.
+- Balansagentens adapter och kopia för spelet är ändrade men inte committade i `C:\GamesProjects\balansagenten`.
 
 ## Balansrundan 2026-12-23
 - **Väntar hos Apple:** 1.1 bygge 3 (inskickad 23 dec). Självuppdateringen 1.2.0 går ut först när 1.1 är godkänd. `tools/slapp.mjs` stoppar annars.

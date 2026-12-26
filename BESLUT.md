@@ -95,3 +95,5 @@
 - App Store-versionen heter 1.6 så att den följer spelets nummer. Nya skärmbilder (åtta), ny beskrivning och Nytt i versionen på 15 språk. NAMNVAL.md har ingen rad för appen, så namnet är kvar.
 - Händelsen i App Store (p5) handlar om Havsbotten i stället för Glaciären. Apple avvisar händelser om innehåll som redan fanns, och Glaciären kom i 1.2.
 - Ikontestet (p6): T-rexens skalle nära och T-rexen halvt framgrävd, mot dagens ikon. Ikonerna följer med i 1.6, så testet kan skapas först när 1.6 är ute.
+
+- 2026-12-26 App Store 1.6 (bygge 4) och händelsen om Havsbotten är inskickade till Apple. Rekommenderade val: händelsen handlar om Havsbotten i stället för Glaciären (nyast), namnet behålls (ingen rad i NAMNVAL.md). Musik och ljud (p7) är fortfarande avstängda och väntar på Carls ja.
