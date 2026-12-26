@@ -62,3 +62,12 @@
   `kontrolltorn/app/rapporter/_verktyg/museum/`). Balansen: I BALANS, 16 av 20 mål klaras och 4 är inte aktuella.
   Alla förslag byggs när tornet skickar listan, utom musik och ljud (p7) som väntar på Carls ja. Förslag som ändrar
   ekonomin (s1, s2, s3, p1, p2) mäts om före släpp.
+
+## 2026-12-26 – 1.3.0: apprapportens första del (u1–u9, m1–m2, a1–a6, p1–p4)
+- UX: spelet fyller hela skärmen på alla telefoner, knapparna sitter lågt, nästa mål syns alltid, butiken svarar på varje tryck och säger hur många mynt som saknas, språket går att välja, rutan «Välkommen tillbaka» visar vad kassan har samlat.
+- Spelmoment: guiden räknar benen («1 av 4 ben») och pekar med en hand. T-rexens firande och nästa plats ligger i samma ruta. En påbörjad grop kastas aldrig utan fråga.
+- Animationer: Ruth går till rutan och gräver, jeepen kör mellan gropen och museet, ben går i bitar, hackan bryts, det man bygger syns i salen, salarna glider.
+- Köp: Fältväskan visas efter första hela skelettet, Dubbla spadar andra passet spadarna tar slut. Fortfarande högst ett erbjudande per pass. Inga priser är ändrade.
+- Rättat: spelet slutade rita om första bildrutan fick negativ tid (långsam telefon).
+- Mätt med balansagenten före släppet: 16 av 20 mål klaras, 4 är inte aktuella, 6 av 6 gränser. Allt upplåst dag 23 (målet är tidigast dag 21), något nytt 14 av 14 dagar, köparen kommer fram högst 1,4 gånger fortare.
+- Provat: spelprovet på sv och de utan fel, bilder i 390×844, SE, mini och Pro Max. Köpskyddet är version 3 från kopkollen.

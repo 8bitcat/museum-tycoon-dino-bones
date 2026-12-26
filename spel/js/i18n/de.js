@@ -77,7 +77,7 @@ export default {
   "Steel pick": "Stahlhacke",
   "25 blows, and rocks break in a single blow.": "25 Schläge, und Steine zerbrechen mit einem Schlag.",
   "Brush level {0}": "Pinsel Stufe {0}",
-  "Fewer strokes per layer, and glitter shows one layer earlier.": "Weniger Striche pro Schicht, und das Glitzern zeigt sich eine Schicht früher.",
+  "Fewer strokes per layer, and glitter shows one layer earlier.": "Weniger Striche pro Schicht, und Funde glitzern früher.",
   "One stroke per layer: the gold brush.": "Ein Strich pro Schicht: der Goldpinsel.",
   "Gold brush": "Goldpinsel",
   "The best brush. One stroke per layer.": "Der beste Pinsel. Ein Strich pro Schicht.",
